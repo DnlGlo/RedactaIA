@@ -26,7 +26,9 @@ import {
     Globe,
     FileText,
     HelpCircle,
-    X
+    X,
+    Cookie,
+    Scale
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
@@ -34,9 +36,11 @@ import { GoogleOAuthProvider, GoogleLogin, useGoogleLogin } from '@react-oauth/g
 import { supabase } from './supabaseClient';
 import { Analytics } from '@vercel/analytics/react';
 
-const adminEmail = 'redactaia9@gmail.com'; // Cambia esto por tu email real de admin
+const adminEmails = ['hola.redactaia@gmail.com', 'redactaia9@gmail.com'];
+const adminEmail = 'hola.redactaia@gmail.com';
 
 const premiumUsers = [
+    'hola.redactaia@gmail.com',
     'redactaia9@gmail.com',
     'cliente-ejemplo@gmail.com'
 ];
@@ -59,7 +63,18 @@ const translations = {
         },
         testimonials: { title: 'Lo que dicen nuestros usuarios', subtitle: 'Más de 2.000 profesionales ya confían en RedactaIA para sus proyectos más importantes.' },
         contact: { title: '¿Alguna duda o problema?', subtitle: 'Nuestro equipo está listo para ayudarte a llevar tu redacción al siguiente nivel.', name: 'Nombre', email: 'Email', message: 'Mensaje', btn: 'Enviar Mensaje', placeholder_name: 'Tu nombre', placeholder_email: 'correo@ejemplo.com', placeholder_msg: '¿En qué podemos ayudarte?' },
-        footer: { desc: 'Revolucionando la escritura creativa con inteligencia artificial de última generación. Únete a la nueva era del contenido.', legal: 'Legal', networks: 'Redes', rights: '© 2026 RedactaIA. Todos los derechos reservados. Diseñado para brillar.' },
+        footer: { 
+            desc: 'Revolucionando la escritura creativa y profesional con inteligencia artificial de última generación. Únete a la nueva era del contenido.', 
+            legal: 'Legal', 
+            privacy: 'Privacidad',
+            terms: 'Términos',
+            cookies: 'Cookies',
+            notice: 'Aviso Legal',
+            networks: 'Contacto y Redes',
+            contact_link: 'Email de Soporte',
+            rights: '© 2026 RedactaIA. Todos los derechos reservados. Diseñado para brillar.',
+            updated: 'Septiembre 2026'
+        },
         limit_modal: { title: 'Límite Alcanzado', desc_1: 'Has usado tus', desc_2: '5 generaciones gratis', desc_3: 'de este mes.', premium_pitch: 'Los usuarios Premium disfrutan de generaciones ilimitadas y acceso a todos los modelos avanzados.', unlock_btn: 'Desbloquear Todo', maybe_later: 'Quizás luego', reset_note: 'Tu contador se reiniciará el mes que viene.' },
         features_section: {
             title: 'Potencia tu Creatividad',
@@ -107,33 +122,53 @@ const translations = {
         },
         legal_content: {
             privacy: {
-                title: 'Política de Privacidad',
-                intro: 'En RedactaIA, tu privacidad es nuestra prioridad absoluta. Aquí te explicamos cómo tratamos tus datos:',
+                title: 'Política de Privacidad y Protección de Datos (RGPD)',
+                intro: 'En RedactaIA (redactaia.com) nos comprometemos a proteger y respetar tu privacidad de acuerdo con el Reglamento General de Protección de Datos (RGPD UE 2016/679) y la LOPDGDD 3/2018.',
                 items: [
-                    { b: 'Datos de Registro:', t: 'Solo guardamos tu nombre y email cuando inicias sesión con Google para personalizar tu experiencia.' },
-                    { b: 'Tus Generaciones:', t: 'Los textos que creas no se comparten con terceros ni se utilizan para entrenar otros modelos públicos.' },
-                    { b: 'Seguridad:', t: 'Utilizamos encriptación de grado bancario para proteger toda la comunicación entre tu navegador y Groq.' },
-                    { b: 'Publicidad:', t: 'NO vendemos tus datos a anunciantes ni a ninguna otra empresa.' }
+                    { b: '1. Responsable del Tratamiento:', t: 'RedactaIA. Para cualquier consulta o ejercicio de derechos ARCO, puedes escribir a hola.redactaia@gmail.com.' },
+                    { b: '2. Datos que Recopilamos:', t: 'Nombre, correo electrónico y foto de perfil procedentes de la autenticación segura con Google OAuth, así como los prompts y temas introducidos para procesar las peticiones.' },
+                    { b: '3. Finalidad y Base Jurídica:', t: 'Los datos se tratan conforme al art. 6.1.b del RGPD para la ejecución del servicio SaaS contratado, la gestión de cuotas de generación gratuitas y el soporte técnico solicitado.' },
+                    { b: '4. Confidencialidad de la IA:', t: 'Tus redacciones e ideas no se venden, no se comparten con terceros para fines comerciales y NO se utilizan para entrenar modelos públicos de inteligencia artificial.' },
+                    { b: '5. Encargados y Proveedores de Confianza:', t: 'Colaboramos únicamente con entidades de primer nivel que garantizan el cumplimiento de normativas de seguridad: Google LLC (identidad), Supabase Inc. (base de datos relacional cifrada), Groq Inc. (computación de inferencia de IA), Vercel Inc. (alojamiento en la nube) y PayPal (gestión de cobros bajo estándar PCI-DSS).' },
+                    { b: '6. Conservación de los Datos:', t: 'Conservaremos tus datos mientras mantengas activa tu cuenta o durante los plazos legalmente obligatorios para obligaciones tributarias y de facturación.' },
+                    { b: '7. Derechos del Usuario (ARCO):', t: 'Puedes ejercer tus derechos de Acceso, Rectificación, Supresión (derecho al olvido), Limitación, Portabilidad y Oposición en cualquier momento escribiendo a hola.redactaia@gmail.com. Tienes derecho a reclamar ante la Agencia Española de Protección de Datos (AEPD).' },
+                    { b: '8. Seguridad:', t: 'Implementamos cifrado SSL/TLS de 256 bits en todo el tráfico. Nunca comercializamos tus datos con redes de anuncios o brokers de información.' }
                 ]
             },
             terms: {
-                title: 'Términos del Servicio',
-                intro: 'Al utilizar RedactaIA, aceptas las siguientes condiciones:',
+                title: 'Términos y Condiciones de Uso',
+                intro: 'El acceso y uso de RedactaIA implica la aceptación plena de las presentes condiciones legales de contratación y servicio:',
                 items: [
-                    { b: 'Uso Responsable:', t: 'Te comprometes a no usar la IA para generar contenido de odio, ilegal o fraudulento.' },
-                    { b: 'Propiedad:', t: 'El texto generado es tuyo. Puedes usarlo para fines comerciales o personales sin restricciones.' },
-                    { b: 'Suscripciones:', t: 'Los pagos se procesan vía PayPal. Puedes cancelar tu suscripción en cualquier momento desde tu panel.' },
-                    { b: 'Limitación:', t: 'Aunque usamos lo último en IA (Llama 3.3), revisa siempre el contenido para asegurar su exactitud profesional.' }
+                    { b: '1. Objeto de la Plataforma:', t: 'RedactaIA ofrece un servicio de software en la nube (SaaS) para la asistencia, generación y optimización de contenidos escritos mediante inteligencia artificial.' },
+                    { b: '2. Propiedad de las Generaciones:', t: 'El usuario conserva el 100% de la propiedad y los derechos de explotación sobre todos los textos que genere en la plataforma, pudiendo utilizarlos con fines personales o comerciales sin regalías ni atribución obligatoria.' },
+                    { b: '3. Uso Aceptable y Restricciones:', t: 'El usuario se compromete a no emplear la plataforma para crear contenidos difamatorios, de odio, violentos, fraudulentos, que vulneren derechos de autor ajenos o que contravengan la legalidad vigente.' },
+                    { b: '4. Cuota Gratuita y Suscripciones:', t: 'El plan gratuito incluye 5 generaciones cada mes natural. Los planes Premium otorgan generaciones ilimitadas y funciones extendidas mediante facturación mensual o anual a través de PayPal.' },
+                    { b: '5. Cancelación y Reembolsos:', t: 'Puedes cancelar tu plan en cualquier momento desde tu panel o PayPal sin compromisos de permanencia. Ofrecemos 7 días naturales de garantía de reembolso en tu primera suscripción.' },
+                    { b: '6. Responsabilidad sobre el Contenido:', t: 'La inteligencia artificial es una herramienta de asistencia; el usuario es el responsable final de revisar y validar la idoneidad, precisión técnica y veracidad de los textos generados antes de su uso o publicación.' },
+                    { b: '7. Ley y Jurisdicción:', t: 'Estas condiciones se rigen por la legislación española y europea. Para la resolución de controversias, las partes se someten a los juzgados y tribunales competentes conforme a la normativa de consumidores.' }
                 ]
             },
             cookies: {
-                title: 'Política de Cookies',
-                intro: 'Usamos cookies esenciales para que la plataforma funcione correctamente:',
+                title: 'Política de Cookies y Almacenamiento Local',
+                intro: 'En RedactaIA apostamos por una experiencia limpia y respetuosa con tu privacidad. Solo utilizamos elementos técnicos indispensables para el funcionamiento:',
                 items: [
-                    { b: 'Sesión:', t: 'Para mantener tu cuenta activa mientras navegas.' },
-                    { b: 'Preferencias:', t: 'Para recordar si prefieres el modo oscuro o tu idioma seleccionado.' },
-                    { b: 'Rendimiento:', t: 'Usamos Vercel Analytics de forma anónima para entender cómo mejorar la velocidad del sitio.' },
-                    { b: 'No rastreo:', t: 'No usamos cookies de rastreo publicitario de terceros.' }
+                    { b: '1. ¿Qué son las Cookies?:', t: 'Son pequeños fragmentos de información o claves de almacenamiento local (localStorage) que permiten al navegador recordar tu sesión y preferencias de visualización.' },
+                    { b: '2. Cookies Técnicas Esenciales:', t: 'Necesarias para mantener tu inicio de sesión activo con Google, validar tu cuota de generación y asegurar el panel.' },
+                    { b: '3. Cookies de Personalización:', t: 'Almacenan de forma local tu preferencia de Modo Oscuro o Claro y el idioma seleccionado (Español, Inglés, Portugués).' },
+                    { b: '4. Analítica de Rendimiento Anónima:', t: 'Utilizamos Vercel Analytics para medir la velocidad del sitio y detectar errores de forma puramente agregada y sin identificadores personales ni rastreo entre páginas.' },
+                    { b: '5. Cero Cookies Publicitarias:', t: 'NO utilizamos cookies de seguimiento publicitario, píxeles de retargeting ni compartimos historiales con anunciantes.' },
+                    { b: '6. Gestión de Cookies:', t: 'Puedes consultar, bloquear o borrar las cookies en cualquier momento en los ajustes de privacidad de tu navegador (Chrome, Safari, Firefox, Edge).' }
+                ]
+            },
+            notice: {
+                title: 'Aviso Legal e Información de la Empresa',
+                intro: 'En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI-CE) de Servicios de la Sociedad de la Información y de Comercio Electrónico:',
+                items: [
+                    { b: '1. Titularidad del Servicio:', t: 'Plataforma digital RedactaIA (dominios: redactaia.vercel.app y asociados). Correo de contacto legal y técnico: hola.redactaia@gmail.com.' },
+                    { b: '2. Finalidad del Sitio Web:', t: 'Proveer herramientas de productividad y software como servicio (SaaS) para la redacción creativa y profesional asistida por modelos de lenguaje de inteligencia artificial.' },
+                    { b: '3. Propiedad Intelectual e Industrial:', t: 'El diseño gráfico, código fuente, logotipos, arquitectura de software, marcas y contenidos explicativos de este portal pertenecen a RedactaIA y están protegidos por las leyes de propiedad intelectual.' },
+                    { b: '4. Exención de Responsabilidad:', t: 'RedactaIA no se hace responsable de las opiniones, inexactitudes o usos indebidos que terceras partes puedan realizar a partir de los textos generados mediante la inteligencia artificial.' },
+                    { b: '5. Contacto Legal:', t: 'Para cualquier notificación legal, reclamación o consulta respecto a estos avisos, contacta directamente a hola.redactaia@gmail.com.' }
                 ]
             }
         }
@@ -155,7 +190,18 @@ const translations = {
         },
         testimonials: { title: 'O que dizem nossos usuários', subtitle: 'Mais de 2.000 profissionais já confiam na RedactaIA para seus projetos mais importantes.' },
         contact: { title: 'Alguma dúvida ou problema?', subtitle: 'Nossa equipe está pronta para ajudar você a levar sua redação para o próximo nível.', name: 'Nome', email: 'Email', message: 'Mensagem', btn: 'Enviar Mensagem', placeholder_name: 'Seu nome', placeholder_email: 'email@exemplo.com', placeholder_msg: 'Como podemos ajudar?' },
-        footer: { desc: 'Revolucionando a escrita criativa com inteligência artificial de última geração. Junte-se à nova era do conteúdo.', legal: 'Legal', networks: 'Redes', rights: '© 2026 RedactaIA. Todos os direitos reservados. Projetado para brilhar.' },
+        footer: { 
+            desc: 'Revolucionando a escrita criativa e profissional com inteligência artificial de última geração. Junte-se à nova era do conteúdo.', 
+            legal: 'Legal', 
+            privacy: 'Privacidade',
+            terms: 'Termos',
+            cookies: 'Cookies',
+            notice: 'Aviso Legal',
+            networks: 'Contato e Redes',
+            contact_link: 'Email de Suporte',
+            rights: '© 2026 RedactaIA. Todos os direitos reservados. Projetado para brilhar.',
+            updated: 'Setembro 2026'
+        },
         limit_modal: { title: 'Limite Alcançado', desc_1: 'Você usou suas', desc_2: '5 gerações gratuitas', desc_3: 'neste mês.', premium_pitch: 'Usuários Premium desfrutam de gerações ilimitadas e acesso a todos os modelos avançados.', unlock_btn: 'Desbloquear Tudo', maybe_later: 'Talvez depois', reset_note: 'Seu contador será reiniciado no próximo mês.' },
         features_section: {
             title: 'Aumente sua Criatividade',
@@ -203,33 +249,48 @@ const translations = {
         },
         legal_content: {
             privacy: {
-                title: 'Política de Privacidade',
-                intro: 'Na RedactaIA, sua privacidade é nossa prioridade absoluta. Aqui explicamos como tratamos seus dados:',
+                title: 'Política de Privacidade e Proteção de Dados (RGPD)',
+                intro: 'Na RedactaIA (redactaia.com), sua privacidade e segurança são prioridades absolutas. Cumprimos rigorosamente as normas de proteção de dados vigentes (RGPD UE 2016/679).',
                 items: [
-                    { b: 'Dados de Registro:', t: 'Apenas guardamos seu nome e email quando você faz login com o Google para personalizar sua experiência.' },
-                    { b: 'Suas Gerações:', t: 'Os textos que você cria não são compartilhados com terceiros nem usados para treinar outros modelos públicos.' },
-                    { b: 'Segurança:', t: 'Usamos criptografia de nível bancário para proteger toda a comunicação entre seu navegador e o Groq.' },
-                    { b: 'Publicidade:', t: 'NÃO vendemos seus dados para anunciantes ou qualquer outra empresa.' }
+                    { b: '1. Responsável pelo Tratamento:', t: 'RedactaIA. Contato oficial para privacidade e suporte: hola.redactaia@gmail.com.' },
+                    { b: '2. Dados Coletados:', t: 'Nome, email e foto de perfil fornecidos via Google OAuth seguro, além dos tópicos e prompts enviados para geração de texto.' },
+                    { b: '3. Finalidade do Tratamento:', t: 'Gerenciar sua conta de usuário, fornecer a geração e download de textos, contabilizar cotas gratuitas e processar assinaturas com segurança.' },
+                    { b: '4. Confidencialidade da IA:', t: 'Seus textos e ideias nunca são vendidos nem utilizados para treinar modelos públicos de inteligência artificial.' },
+                    { b: '5. Provedores de Confiança:', t: 'Trabalhamos com os mais altos padrões de segurança: Google LLC (autenticação), Supabase Inc. (banco de dados seguro), Groq Inc. (processamento de IA), Vercel Inc. (hospedagem em nuvem) e PayPal (pagamentos seguros sob padrão PCI-DSS).' },
+                    { b: '6. Seus Direitos:', t: 'Você pode solicitar o acesso, retificação ou exclusão completa de seus dados a qualquer momento enviando um email para hola.redactaia@gmail.com.' },
+                    { b: '7. Segurança:', t: 'Toda a comunicação conta com criptografia SSL/TLS de 256 bits. Nunca comercializamos seus dados com terceiros.' }
                 ]
             },
             terms: {
-                title: 'Termos de Serviço',
-                intro: 'Ao usar a RedactaIA, você aceita as seguintes condições:',
+                title: 'Termos e Condições de Serviço',
+                intro: 'Ao utilizar a RedactaIA, você aceita os seguintes termos e condições de serviço:',
                 items: [
-                    { b: 'Uso Responsável:', t: 'Você se compromete a não usar a IA para gerar conteúdo de ódio, ilegal ou fraudulento.' },
-                    { b: 'Propriedade:', t: 'O texto gerado é seu. Você pode usá-lo para fins comerciais ou pessoais sem restrições.' },
-                    { b: 'Assinaturas:', t: 'Os pagamentos são processados via PayPal. Você pode cancelar sua assinatura a qualquer momento no seu painel.' },
-                    { b: 'Limitação:', t: 'Embora usemos o que há de mais moderno em IA (Llama 3.3), sempre revise o conteúdo para garantir sua precisão profissional.' }
+                    { b: '1. Objeto do Serviço:', t: 'A RedactaIA é uma plataforma SaaS de geração e assistência de escrita com inteligência artificial para criadores, estudantes e profissionais.' },
+                    { b: '2. Propriedade do Conteúdo:', t: 'Você detém 100% dos direitos autorais e de exploração comercial sobre os textos gerados por você na plataforma.' },
+                    { b: '3. Uso Responsável:', t: 'É proibido utilizar a ferramenta para gerar conteúdo ilegal, fraudulento, difamatório, violento ou que viole direitos de terceiros.' },
+                    { b: '4. Plano Gratuito e Premium:', t: 'O plano gratuito inclui 5 gerações por mês. Os planos Premium oferecem gerações ilimitadas via cobrança mensal ou anual pelo PayPal.' },
+                    { b: '5. Cancelamento e Reembolso:', t: 'Cancele a qualquer momento sem taxas adicionais. Oferecemos 7 dias de garantia de reembolso em sua primeira assinatura.' },
+                    { b: '6. Limitação de Responsabilidade:', t: 'A inteligência artificial é uma ferramenta assistiva; o usuário é responsável por verificar a exatidão dos textos antes do uso.' }
                 ]
             },
             cookies: {
-                title: 'Política de Cookies',
-                intro: 'Usamos cookies essenciais para que a plataforma funcione corretamente:',
+                title: 'Política de Cookies e Armazenamento',
+                intro: 'Utilizamos apenas cookies técnicos e itens de armazenamento essenciais para o funcionamento da plataforma:',
                 items: [
-                    { b: 'Sessão:', t: 'Para manter sua conta ativa enquanto navega.' },
-                    { b: 'Preferências:', t: 'Para lembrar se você prefere o modo escuro ou o idioma selecionado.' },
-                    { b: 'Desempenho:', t: 'Usamos Vercel Analytics de forma anônima para entender como melhorar a velocidade do site.' },
-                    { b: 'Sem rastreamento:', t: 'Não usamos cookies de rastreamento publicitário de terceiros.' }
+                    { b: '1. O que são Cookies?:', t: 'Pequenos arquivos que permitem lembrar suas preferências de visualização e manter sua sessão segura.' },
+                    { b: '2. Cookies Técnicos Essenciais:', t: 'Indispensáveis para manter seu login ativo com o Google e gerenciar suas cotas de geração.' },
+                    { b: '3. Cookies de Personalização:', t: 'Salvam localmente sua preferência de Modo Escuro/Claro e o idioma selecionado.' },
+                    { b: '4. Métricas Anônimas:', t: 'Utilizamos o Vercel Analytics para medir a velocidade do site de forma totalmente anônima, sem rastreamento publicitário.' },
+                    { b: '5. Zero Rastreamento Publicitário:', t: 'NÃO utilizamos cookies de rastreamento para anúncios nem vendemos dados para terceiros.' }
+                ]
+            },
+            notice: {
+                title: 'Aviso Legal e Informações Corporativas',
+                intro: 'Informações legais e institucionais sobre a plataforma RedactaIA:',
+                items: [
+                    { b: '1. Titular do Serviço:', t: 'Plataforma digital RedactaIA (redactaia.vercel.app). Contato geral: hola.redactaia@gmail.com.' },
+                    { b: '2. Propriedade Intelectual:', t: 'Marca, código-fonte, arquitetura, design e logotipos são de propriedade exclusiva da RedactaIA.' },
+                    { b: '3. Contato Legal:', t: 'Para qualquer dúvida ou solicitação legal, entre em contato através de hola.redactaia@gmail.com.' }
                 ]
             }
         }
@@ -251,7 +312,18 @@ const translations = {
         },
         testimonials: { title: 'What our users say', subtitle: 'More than 2,000 professionals already trust RedactaIA for their most important projects.' },
         contact: { title: 'Any questions or issues?', subtitle: 'Our team is ready to help you take your writing to the next level.', name: 'Name', email: 'Email', message: 'Message', btn: 'Send Message', placeholder_name: 'Your name', placeholder_email: 'email@example.com', placeholder_msg: 'How can we help you?' },
-        footer: { desc: 'Revolutionizing creative writing with state-of-the-art artificial intelligence. Join the new era of content.', legal: 'Legal', networks: 'Networks', rights: '© 2026 RedactaIA. All rights reserved. Designed to shine.' },
+        footer: { 
+            desc: 'Revolutionizing creative and professional writing with state-of-the-art artificial intelligence. Join the new era of content creation.', 
+            legal: 'Legal', 
+            privacy: 'Privacy',
+            terms: 'Terms',
+            cookies: 'Cookies',
+            notice: 'Legal Notice',
+            networks: 'Contact & Social',
+            contact_link: 'Support Email',
+            rights: '© 2026 RedactaIA. All rights reserved. Designed to shine.',
+            updated: 'September 2026'
+        },
         limit_modal: { title: 'Limit Reached', desc_1: 'You have used your', desc_2: '5 free generations', desc_3: 'this month.', premium_pitch: 'Premium users enjoy unlimited generations and access to all advanced models.', unlock_btn: 'Unlock All', maybe_later: 'Maybe later', reset_note: 'Your counter will reset next month.' },
         features_section: {
             title: 'Boost Your Creativity',
@@ -299,33 +371,48 @@ const translations = {
         },
         legal_content: {
             privacy: {
-                title: 'Privacy Policy',
-                intro: 'At RedactaIA, your privacy is our top priority. Here we explain how we handle your data:',
+                title: 'Privacy Policy & Data Protection (GDPR)',
+                intro: 'At RedactaIA (redactaia.com), your privacy and data security are our top priorities. We strictly adhere to the General Data Protection Regulation (EU GDPR 2016/679) and international standards.',
                 items: [
-                    { b: 'Registration Data:', t: 'We only save your name and email when you log in with Google to personalize your experience.' },
-                    { b: 'Your Generations:', t: 'The texts you create are not shared with third parties or used to train other public models.' },
-                    { b: 'Security:', t: 'We use bank-grade encryption to protect all communication between your browser and Groq.' },
-                    { b: 'Advertising:', t: 'We do NOT sell your data to advertisers or any other company.' }
+                    { b: '1. Data Controller:', t: 'RedactaIA. Official contact for privacy and data rights: hola.redactaia@gmail.com.' },
+                    { b: '2. Data We Collect:', t: 'Basic profile information provided via secure Google OAuth (name, email, profile photo) and prompts entered for text generation.' },
+                    { b: '3. Purpose & Legal Basis:', t: 'Data is processed under GDPR Art. 6.1.b for providing the SaaS writing service, managing free quotas, and handling secure subscriptions.' },
+                    { b: '4. AI Confidentiality:', t: 'Your generated texts and prompts are private, never sold or shared with third parties, and NOT used to train public AI models.' },
+                    { b: '5. Trusted Subprocessors:', t: 'We partner only with industry-leading providers: Google LLC (authentication), Supabase Inc. (encrypted database), Groq Inc. (fast AI inference), Vercel Inc. (global hosting), and PayPal (PCI-DSS compliant payments).' },
+                    { b: '6. Your Rights:', t: 'You can exercise your rights of Access, Rectification, Erasure (Right to be Forgotten), Restriction, and Data Portability at any time by emailing hola.redactaia@gmail.com.' },
+                    { b: '7. Security:', t: 'End-to-end 256-bit SSL/TLS encryption. We never sell or monetize your data with advertising brokers.' }
                 ]
             },
             terms: {
-                title: 'Terms of Service',
-                intro: 'By using RedactaIA, you accept the following conditions:',
+                title: 'Terms and Conditions of Service',
+                intro: 'By accessing or using RedactaIA, you agree to be bound by the following Terms and Conditions:',
                 items: [
-                    { b: 'Responsible Use:', t: 'You commit not to use AI to generate hate, illegal, or fraudulent content.' },
-                    { b: 'Ownership:', t: 'The generated text is yours. You can use it for commercial or personal purposes without restrictions.' },
-                    { b: 'Subscriptions:', t: 'Payments are processed via PayPal. You can cancel your subscription at any time from your dashboard.' },
-                    { b: 'Limitation:', t: 'Although we use the latest in AI (Llama 3.3), always review the content to ensure its professional accuracy.' }
+                    { b: '1. Service Scope:', t: 'RedactaIA provides cloud-based software (SaaS) for AI-assisted writing, drafting, and content creation for students, creators, and professionals.' },
+                    { b: '2. Content Ownership:', t: 'You retain 100% full ownership and intellectual property rights over all texts and content generated by you on the platform for personal or commercial use.' },
+                    { b: '3. Acceptable Use:', t: 'You agree not to use the platform to generate hateful, illegal, defamatory, fraudulent, or infringing material.' },
+                    { b: '4. Plans & Billing:', t: 'The Free Tier includes 5 generations per calendar month. Premium plans grant unlimited access and are billed monthly or annually via PayPal.' },
+                    { b: '5. Cancellation & Refunds:', t: 'Cancel anytime from your dashboard or PayPal with no lock-in fees. We offer a 7-day money-back guarantee on your initial subscription.' },
+                    { b: '6. AI Disclaimers:', t: 'AI is an assistive tool; users are responsible for reviewing and verifying the factual and technical accuracy of generated content before publishing.' }
                 ]
             },
             cookies: {
-                title: 'Cookie Policy',
-                intro: 'We use essential cookies for the platform to work correctly:',
+                title: 'Cookie & Local Storage Policy',
+                intro: 'We believe in a clean, privacy-first web experience. We only use essential technical storage necessary for platform functionality:',
                 items: [
-                    { b: 'Session:', t: 'To keep your account active while you browse.' },
-                    { b: 'Preferences:', t: 'To remember if you prefer dark mode or your selected language.' },
-                    { b: 'Performance:', t: 'We use Vercel Analytics anonymously to understand how to improve site speed.' },
-                    { b: 'No tracking:', t: 'We do not use third-party advertising tracking cookies.' }
+                    { b: '1. What are Cookies?:', t: 'Small data files and localStorage keys stored in your browser to remember preferences and keep your session secure.' },
+                    { b: '2. Essential Technical Cookies:', t: 'Required to keep your Google session active, verify subscription status, and track monthly free generation quotas.' },
+                    { b: '3. Preference Cookies:', t: 'Remember your selected Dark/Light mode and preferred interface language.' },
+                    { b: '4. Anonymous Performance Metrics:', t: 'We use Vercel Analytics to monitor page speed and uptime in a purely aggregated, privacy-safe manner without cross-site tracking.' },
+                    { b: '5. Zero Ad Tracking:', t: 'We do NOT use advertising tracking cookies, retargeting pixels, or third-party marketing trackers.' }
+                ]
+            },
+            notice: {
+                title: 'Legal Notice & Corporate Information',
+                intro: 'Corporate and legal identification regarding the RedactaIA platform:',
+                items: [
+                    { b: '1. Service Provider:', t: 'RedactaIA Digital Platform (domains: redactaia.vercel.app and affiliated). Official contact: hola.redactaia@gmail.com.' },
+                    { b: '2. Intellectual Property:', t: 'The RedactaIA brand, software architecture, UI design, trademarks, and logos are exclusive property of RedactaIA.' },
+                    { b: '3. Legal Inquiries:', t: 'For any legal queries, notices, or formal communications, contact hola.redactaia@gmail.com.' }
                 ]
             }
         }
@@ -803,7 +890,7 @@ const App = () => {
                                             )}
                                         </div>
                                         <img src={user.picture} className={`w-8 h-8 rounded-full ${premiumUsers.includes(user.email) ? 'ring-2 ring-amber-500' : 'ring-2 ring-indigo-500/20'}`} alt="avatar" />
-                                        {user.email === adminEmail && (
+                                        {(user.email === adminEmail || adminEmails.includes(user.email)) && (
                                             <button
                                                 onClick={() => setShowAdminPanel(true)}
                                                 className="p-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-all shadow-sm"
@@ -1716,13 +1803,30 @@ const App = () => {
                                 {activeLegalModal === 'cookies' && (
                                     <div className="space-y-6">
                                         <div className="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-500 mb-6">
-                                            <Moon size={32} />
+                                            <Cookie size={32} />
                                         </div>
                                         <h2 className="text-3xl font-black tracking-tighter">{t.legal_content.cookies.title}</h2>
                                         <div className="space-y-4 text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
                                             <p>{t.legal_content.cookies.intro}</p>
                                             <ul className="list-disc pl-5 space-y-2">
                                                 {t.legal_content.cookies.items.map((item, i) => (
+                                                    <li key={i}><span className="font-bold text-slate-900 dark:text-white">{item.b}</span> {item.t}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {activeLegalModal === 'notice' && (
+                                    <div className="space-y-6">
+                                        <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center text-emerald-500 mb-6">
+                                            <Scale size={32} />
+                                        </div>
+                                        <h2 className="text-3xl font-black tracking-tighter">{t.legal_content.notice.title}</h2>
+                                        <div className="space-y-4 text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
+                                            <p>{t.legal_content.notice.intro}</p>
+                                            <ul className="list-disc pl-5 space-y-2">
+                                                {t.legal_content.notice.items.map((item, i) => (
                                                     <li key={i}><span className="font-bold text-slate-900 dark:text-white">{item.b}</span> {item.t}</li>
                                                 ))}
                                             </ul>
@@ -1866,16 +1970,17 @@ const App = () => {
                             <div>
                                 <h4 className="font-black mb-8 uppercase tracking-widest text-xs opacity-50">{t.footer.legal}</h4>
                                 <ul className="space-y-4 text-sm font-bold text-slate-500">
-                                    <li><button onClick={() => setActiveLegalModal('privacy')} className="hover:text-primary-600">Privacidad</button></li>
-                                    <li><button onClick={() => setActiveLegalModal('terms')} className="hover:text-primary-600">Términos</button></li>
-                                    <li><button onClick={() => setActiveLegalModal('cookies')} className="hover:text-primary-600">Cookies</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('privacy')} className="hover:text-primary-600">{t.footer.privacy}</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('terms')} className="hover:text-primary-600">{t.footer.terms}</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('cookies')} className="hover:text-primary-600">{t.footer.cookies}</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('notice')} className="hover:text-primary-600">{t.footer.notice}</button></li>
                                 </ul>
                             </div>
                             <div>
                                 <h4 className="font-black mb-8 uppercase tracking-widest text-xs opacity-50">{t.footer.networks}</h4>
                                 <ul className="space-y-4 text-sm font-bold text-slate-500">
                                     <li><a href="https://www.tiktok.com/@redactaia" target="_blank" rel="noopener noreferrer" className="hover:text-primary-600">TikTok</a></li>
-                                    <li><a href="mailto:contacto@redactaia.com" className="hover:text-primary-600">Gmail</a></li>
+                                    <li><a href="mailto:hola.redactaia@gmail.com" className="hover:text-primary-600">hola.redactaia@gmail.com</a></li>
                                     <li><a href="https://www.linkedin.com/in/daniel-gallego-8778593a8" target="_blank" rel="noopener noreferrer" className="hover:text-primary-600">LinkedIn</a></li>
                                 </ul>
                             </div>
