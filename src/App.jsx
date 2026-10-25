@@ -75,6 +75,13 @@ const translations = {
             rights: '© 2026 RedactaIA. Todos los derechos reservados. Diseñado para brillar.',
             updated: 'Septiembre 2026'
         },
+        cookie_banner: {
+            title: 'Valoramos tu privacidad',
+            desc: 'Utilizamos cookies técnicas y almacenamiento local esenciales para garantizar el correcto funcionamiento del servicio y analizar el rendimiento de forma anónima.',
+            policy_link: 'Más información',
+            accept_all: 'Aceptar todas',
+            only_essential: 'Solo necesarias'
+        },
         limit_modal: { title: 'Límite Alcanzado', desc_1: 'Has usado tus', desc_2: '5 generaciones gratis', desc_3: 'de este mes.', premium_pitch: 'Los usuarios Premium disfrutan de generaciones ilimitadas y acceso a todos los modelos avanzados.', unlock_btn: 'Desbloquear Todo', maybe_later: 'Quizás luego', reset_note: 'Tu contador se reiniciará el mes que viene.' },
         features_section: {
             title: 'Potencia tu Creatividad',
@@ -202,6 +209,13 @@ const translations = {
             rights: '© 2026 RedactaIA. Todos os direitos reservados. Projetado para brilhar.',
             updated: 'Setembro 2026'
         },
+        cookie_banner: {
+            title: 'Valorizamos sua privacidade',
+            desc: 'Utilizamos cookies técnicos e armazenamento local essenciais para garantir o funcionamento correto da plataforma e analisar o desempenho de forma anônima.',
+            policy_link: 'Mais informações',
+            accept_all: 'Aceitar todas',
+            only_essential: 'Apenas necessárias'
+        },
         limit_modal: { title: 'Limite Alcançado', desc_1: 'Você usou suas', desc_2: '5 gerações gratuitas', desc_3: 'neste mês.', premium_pitch: 'Usuários Premium desfrutam de gerações ilimitadas e acesso a todos os modelos avançados.', unlock_btn: 'Desbloquear Tudo', maybe_later: 'Talvez depois', reset_note: 'Seu contador será reiniciado no próximo mês.' },
         features_section: {
             title: 'Aumente sua Criatividade',
@@ -324,6 +338,13 @@ const translations = {
             rights: '© 2026 RedactaIA. All rights reserved. Designed to shine.',
             updated: 'September 2026'
         },
+        cookie_banner: {
+            title: 'We value your privacy',
+            desc: 'We use essential technical cookies and local storage to ensure platform functionality and analyze performance anonymously.',
+            policy_link: 'Learn more',
+            accept_all: 'Accept all',
+            only_essential: 'Essential only'
+        },
         limit_modal: { title: 'Limit Reached', desc_1: 'You have used your', desc_2: '5 free generations', desc_3: 'this month.', premium_pitch: 'Premium users enjoy unlimited generations and access to all advanced models.', unlock_btn: 'Unlock All', maybe_later: 'Maybe later', reset_note: 'Your counter will reset next month.' },
         features_section: {
             title: 'Boost Your Creativity',
@@ -445,6 +466,23 @@ const App = () => {
     });
     const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' or 'annual'
     const [activeFaq, setActiveFaq] = useState(null);
+    const [showCookieBanner, setShowCookieBanner] = useState(false);
+
+    // Cookie consent check
+    useEffect(() => {
+        const consent = localStorage.getItem('redactaia_cookie_consent');
+        if (!consent) {
+            const timer = setTimeout(() => {
+                setShowCookieBanner(true);
+            }, 800);
+            return () => clearTimeout(timer);
+        }
+    }, []);
+
+    const handleCookieConsent = (type) => {
+        localStorage.setItem('redactaia_cookie_consent', type);
+        setShowCookieBanner(false);
+    };
 
     // Theme logic
     useEffect(() => {
@@ -2052,6 +2090,63 @@ const App = () => {
                                 </div>
                             </motion.div>
                         </motion.div>
+                    )}
+                </AnimatePresence>
+
+                {/* Cookie Consent Banner */}
+                <AnimatePresence>
+                    {showCookieBanner && (
+                        <motion.aside
+                            initial={{ y: 80, opacity: 0, scale: 0.95 }}
+                            animate={{ y: 0, opacity: 1, scale: 1 }}
+                            exit={{ y: 80, opacity: 0, scale: 0.95 }}
+                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                            role="region"
+                            aria-label="Aviso de cookies"
+                            className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-[90] p-6 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800 shadow-2xl shadow-indigo-950/25"
+                        >
+                            <div className="flex items-start gap-3.5 mb-4">
+                                <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0 mt-0.5">
+                                    <Cookie size={22} />
+                                </div>
+                                <div className="flex-1 min-w-0 pr-6">
+                                    <h4 className="font-black text-slate-900 dark:text-white text-sm tracking-tight mb-1">
+                                        {t.cookie_banner.title}
+                                    </h4>
+                                    <p className="text-xs text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
+                                        {t.cookie_banner.desc}{' '}
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveLegalModal('cookies')}
+                                            className="text-primary-600 dark:text-primary-400 font-bold underline hover:text-primary-700 underline-offset-2 ml-1"
+                                        >
+                                            {t.cookie_banner.policy_link}
+                                        </button>
+                                    </p>
+                                </div>
+                                <button
+                                    onClick={() => handleCookieConsent('essential')}
+                                    className="absolute top-4 right-4 p-1.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                                    aria-label="Cerrar aviso de cookies"
+                                >
+                                    <X size={16} />
+                                </button>
+                            </div>
+                            <div className="flex items-center gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                                <button
+                                    onClick={() => handleCookieConsent('essential')}
+                                    className="flex-1 py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-center"
+                                >
+                                    {t.cookie_banner.only_essential}
+                                </button>
+                                <button
+                                    onClick={() => handleCookieConsent('all')}
+                                    className="flex-1 py-2.5 px-3 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white text-xs font-bold shadow-md shadow-primary-500/25 transition-all text-center"
+                                >
+                                    {t.cookie_banner.accept_all}
+                                </button>
+                            </div>
+                        </motion.aside>
                     )}
                 </AnimatePresence>
             </div >
