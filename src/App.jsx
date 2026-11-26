@@ -1776,138 +1776,295 @@ const App = () => {
                 </section>
 
                 {/* Features Section - Apple / Linear Bento Grid */}
-                <section id="features" className="py-32 px-4 relative bg-white dark:bg-slate-950">
-                    <div className="max-w-7xl mx-auto">
+                <section id="features" className="py-32 px-4 relative bg-slate-950 text-white overflow-hidden border-t border-white/[0.06]">
+                    {/* Background glow & subtle tech grid */}
+                    <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:32px_32px] pointer-events-none"></div>
+                    <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary-600/10 blur-[160px] pointer-events-none rounded-full -z-10"></div>
+                    <div className="absolute bottom-20 right-10 w-[450px] h-[350px] bg-emerald-500/10 blur-[140px] pointer-events-none rounded-full -z-10"></div>
+
+                    <div className="max-w-7xl mx-auto relative z-10">
+                        {/* Section Header */}
                         <div className="text-center max-w-3xl mx-auto mb-20">
-                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-black uppercase tracking-widest mb-6">
-                                <Cpu size={14} className="text-primary-500" />
-                                <span>Tecnología de Élite</span>
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-black uppercase tracking-widest mb-6">
+                                <Cpu size={14} className="text-primary-400" />
+                                <span>ARQUITECTURA & TECNOLOGÍA PROPIETARIA</span>
                             </div>
-                            <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight">
                                 {t.features_section.title}
                             </h2>
-                            <p className="text-base md:text-lg text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                            <p className="text-base md:text-lg text-slate-400 font-medium leading-relaxed max-w-2xl mx-auto">
                                 {t.features_section.subtitle}
                             </p>
                         </div>
 
-                        {/* Executive Bento Grid */}
-                        <div className="grid md:grid-cols-3 gap-6">
-                            {/* Bento 1: Large Col Span 2 */}
+                        {/* Executive High-Density Bento Grid */}
+                        <div className="grid lg:grid-cols-3 gap-6">
+                            {/* Bento 1: Large Col Span 2 (Anti-Detection Engine & Cliché Stripper) */}
                             <motion.div
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 0, y: 25 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="md:col-span-2 p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/40 text-white border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col justify-between group"
+                                transition={{ duration: 0.5 }}
+                                className="lg:col-span-2 p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-emerald-950/20 border border-white/10 hover:border-emerald-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
                             >
-                                <div className="absolute top-0 right-0 w-80 h-80 bg-primary-600/20 blur-[100px] pointer-events-none rounded-full"></div>
-                                <div className="relative z-10">
-                                    <div className="w-14 h-14 rounded-2xl bg-primary-500/20 border border-primary-500/30 flex items-center justify-center mb-8 text-primary-400 group-hover:scale-110 transition-transform">
-                                        <ShieldCheck size={28} />
-                                    </div>
-                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-widest mb-4">
-                                        Motor Propietario Anti-Detección
-                                    </div>
-                                    <h3 className="text-2xl md:text-3xl font-black mb-4">
-                                        {t.features_section.f1_title}
-                                    </h3>
-                                    <p className="text-slate-300 text-base leading-relaxed max-w-xl font-medium mb-8">
-                                        {t.features_section.f1_desc}
-                                    </p>
-                                </div>
-                                <div className="relative z-10 pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-300">
-                                    <span className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-1.5">
-                                        <Check size={14} className="text-emerald-400" /> Burstiness Sintáctico
-                                    </span>
-                                    <span className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-1.5">
-                                        <Check size={14} className="text-emerald-400" /> Cero Muletillas de Chatbot
-                                    </span>
-                                    <span className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-1.5">
-                                        <Check size={14} className="text-emerald-400" /> Turnitin & GPTZero Safe
-                                    </span>
-                                </div>
-                            </motion.div>
+                                <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-[110px] pointer-events-none rounded-full"></div>
 
-                            {/* Bento 2: Speed / Groq Engine */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.1 }}
-                                className="p-10 rounded-[2.5rem] bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none flex flex-col justify-between group hover:border-primary-500/40 transition-all"
-                            >
                                 <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                                        <Zap size={28} />
-                                    </div>
-                                    <div className="inline-flex items-center gap-1.5 text-xs font-black text-amber-500 uppercase tracking-widest mb-3">
-                                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
-                                        Sub-Segundo
-                                    </div>
-                                    <h3 className="text-xl font-bold mb-3">{t.features_section.f4_title}</h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                                        {t.features_section.f4_desc}
-                                    </p>
-                                </div>
-                                <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-xs font-mono text-slate-400">
-                                    ~450 tokens/s • Llama 3.3 70B
-                                </div>
-                            </motion.div>
-
-                            {/* Bento 3: Export Formats */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.2 }}
-                                className="p-10 rounded-[2.5rem] bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none flex flex-col justify-between group hover:border-primary-500/40 transition-all"
-                            >
-                                <div>
-                                    <div className="w-14 h-14 rounded-2xl bg-rose-500/10 dark:bg-rose-500/20 text-rose-500 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                                        <Download size={28} />
-                                    </div>
-                                    <div className="inline-flex items-center gap-1.5 text-xs font-black text-rose-500 uppercase tracking-widest mb-3">
-                                        Exportación Ejecutiva
-                                    </div>
-                                    <h3 className="text-xl font-bold mb-3">{t.features_section.f2_title}</h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-                                        {t.features_section.f2_desc}
-                                    </p>
-                                </div>
-                                <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-                                    <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">PDF Limpio</span>
-                                    <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">TXT Sin Formato</span>
-                                </div>
-                            </motion.div>
-
-                            {/* Bento 4: Privacy Span 2 */}
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.3 }}
-                                className="md:col-span-2 p-10 rounded-[2.5rem] bg-gradient-to-br from-indigo-50/50 via-white to-primary-50/30 dark:from-slate-900/90 dark:via-slate-900/60 dark:to-indigo-950/30 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none flex flex-col justify-between group hover:border-indigo-500/40 transition-all"
-                            >
-                                <div>
+                                    {/* Top Bar */}
                                     <div className="flex items-center justify-between mb-8">
-                                        <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-500 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                            <Lock size={28} />
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-emerald-500/10">
+                                                <ShieldCheck size={26} />
+                                            </div>
+                                            <div>
+                                                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-bold block mb-1">
+                                                    PATRÓN DE SINTAXIS ORGÁNICA
+                                                </span>
+                                                <h3 className="text-2xl md:text-3xl font-black text-white">
+                                                    {t.features_section.f1_title}
+                                                </h3>
+                                            </div>
                                         </div>
-                                        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                            100% Blindado RGPD
+                                        <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
+                                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                            0.0% Turnitin Flag
                                         </span>
                                     </div>
-                                    <h3 className="text-2xl font-black mb-3">{t.features_section.f3_title}</h3>
-                                    <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium max-w-xl">
-                                        {t.features_section.f3_desc}
+
+                                    <p className="text-slate-300 text-sm md:text-base leading-relaxed font-medium mb-8 max-w-2xl">
+                                        {t.features_section.f1_desc} Mediante varianza de longitud de frases (Burstiness) y vocabulario no robótico, neutraliza los detectores algorítmicos sin sacrificar rigor académico.
                                     </p>
+
+                                    {/* Visual interactive comparison inside Card: Cliché Stripper */}
+                                    <div className="grid md:grid-cols-2 gap-4 mb-8">
+                                        <div className="p-5 rounded-2xl bg-black/40 border border-rose-500/20 space-y-2.5">
+                                            <div className="text-[10px] font-mono uppercase tracking-wider text-rose-400 font-bold flex items-center gap-1.5">
+                                                <AlertTriangle size={12} />
+                                                <span>Patrones Cliché de ChatGPT (Eliminados)</span>
+                                            </div>
+                                            <ul className="space-y-2 text-xs text-slate-400 font-mono">
+                                                <li className="line-through text-rose-400/80">"En el vertiginoso tapiz del mundo..."</li>
+                                                <li className="line-through text-rose-400/80">"Es menester e imperativo recalcar..."</li>
+                                                <li className="line-through text-rose-400/80">"En conclusión, es crucial reflexionar..."</li>
+                                            </ul>
+                                        </div>
+
+                                        <div className="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 space-y-2.5">
+                                            <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-bold flex items-center gap-1.5">
+                                                <CheckCircle2 size={12} />
+                                                <span>Redacción RedactaIA (Sintaxis Real)</span>
+                                            </div>
+                                            <ul className="space-y-2 text-xs text-slate-200 font-sans">
+                                                <li className="flex items-center gap-1.5"><Check size={12} className="text-emerald-400 shrink-0" /> "En la práctica actual, los datos indican..."</li>
+                                                <li className="flex items-center gap-1.5"><Check size={12} className="text-emerald-400 shrink-0" /> "Resulta prioritario evaluar el impacto..."</li>
+                                                <li className="flex items-center gap-1.5"><Check size={12} className="text-emerald-400 shrink-0" /> "La evidencia confirma la hipótesis de que..."</li>
+                                            </ul>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div className="mt-8 pt-4 border-t border-slate-200/60 dark:border-slate-800/80 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                                    <span>🔒 Cero almacenamiento para entrenamiento</span>
-                                    <span>•</span>
-                                    <span>🇪🇺 Servidores con normativa europea</span>
-                                    <span>•</span>
-                                    <span>🛡️ Borrado inmediato bajo petición</span>
+
+                                {/* Footer Indicators */}
+                                <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 font-semibold">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/5 text-slate-300 font-mono text-[11px]">
+                                            Perplejidad: 94.8 (Alta)
+                                        </span>
+                                        <span className="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/5 text-slate-300 font-mono text-[11px]">
+                                            Burstiness: 8.9 (Humano)
+                                        </span>
+                                    </div>
+                                    <span className="text-emerald-400 font-bold flex items-center gap-1">
+                                        <Check size={14} /> Turnitin, GPTZero & Copyleaks Safe
+                                    </span>
+                                </div>
+                            </motion.div>
+
+                            {/* Bento 2: Col 1 (Speed & Inferencia Groq 450 t/s) */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 25 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.1 }}
+                                className="p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-white/10 hover:border-amber-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                            >
+                                <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 blur-[90px] pointer-events-none rounded-full"></div>
+
+                                <div>
+                                    <div className="flex items-center justify-between mb-8">
+                                        <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-amber-500/10">
+                                            <Zap size={26} />
+                                        </div>
+                                        <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold">
+                                            ⚡ Sub-Segundo
+                                        </span>
+                                    </div>
+
+                                    <h3 className="text-2xl font-black text-white mb-2">
+                                        {t.features_section.f4_title}
+                                    </h3>
+                                    <p className="text-slate-400 text-sm leading-relaxed font-medium mb-6">
+                                        {t.features_section.f4_desc}
+                                    </p>
+
+                                    {/* Visual Speed Telemetry Gauge */}
+                                    <div className="p-5 rounded-2xl bg-black/40 border border-white/10 space-y-4 mb-6">
+                                        <div className="space-y-1.5">
+                                            <div className="flex justify-between text-xs font-mono">
+                                                <span className="text-emerald-400 font-bold flex items-center gap-1.5">
+                                                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                                    RedactaIA (Groq LPU)
+                                                </span>
+                                                <span className="text-white font-bold">450 t/s</span>
+                                            </div>
+                                            <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                                <div className="bg-gradient-to-r from-emerald-500 to-amber-400 h-2.5 rounded-full w-[95%]"></div>
+                                            </div>
+                                        </div>
+
+                                        <div className="space-y-1.5">
+                                            <div className="flex justify-between text-xs font-mono">
+                                                <span className="text-slate-400">ChatGPT 4o / Claude</span>
+                                                <span className="text-slate-500">~35 t/s</span>
+                                            </div>
+                                            <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                                                <div className="bg-slate-600 h-2.5 rounded-full w-[12%]"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400 font-mono">
+                                    <span>Llama 3.3 70B Versatile</span>
+                                    <span className="text-amber-400 font-bold">12.8x Más Rápido</span>
+                                </div>
+                            </motion.div>
+
+                            {/* Bento 3: Col 1 (Exportación Ejecutiva y Formatos) */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 25 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.2 }}
+                                className="p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/20 border border-white/10 hover:border-primary-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                            >
+                                <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-[90px] pointer-events-none rounded-full"></div>
+
+                                <div>
+                                    <div className="flex items-center justify-between mb-8">
+                                        <div className="w-14 h-14 rounded-2xl bg-primary-500/15 border border-primary-500/30 text-primary-400 flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-primary-500/10">
+                                            <Download size={26} />
+                                        </div>
+                                        <span className="px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/30 text-primary-400 text-xs font-mono font-bold">
+                                            1-Clic
+                                        </span>
+                                    </div>
+
+                                    <h3 className="text-2xl font-black text-white mb-2">
+                                        {t.features_section.f2_title}
+                                    </h3>
+                                    <p className="text-slate-400 text-sm leading-relaxed font-medium mb-6">
+                                        {t.features_section.f2_desc}
+                                    </p>
+
+                                    {/* Visual Mini Document Card Mockup */}
+                                    <div className="p-4 rounded-2xl bg-black/40 border border-white/10 space-y-3 mb-6 relative">
+                                        <div className="flex items-center justify-between pb-2 border-b border-white/10 text-[11px] font-mono text-slate-400">
+                                            <span className="flex items-center gap-1.5 text-white font-bold">
+                                                <FileText size={13} className="text-primary-400" /> Documento_Oficial.pdf
+                                            </span>
+                                            <span className="text-emerald-400">Listo</span>
+                                        </div>
+                                        <div className="space-y-1.5 opacity-70">
+                                            <div className="h-2 bg-slate-700 rounded-full w-full"></div>
+                                            <div className="h-2 bg-slate-700 rounded-full w-4/5"></div>
+                                            <div className="h-2 bg-slate-800 rounded-full w-2/3"></div>
+                                        </div>
+                                        <div className="flex gap-2 pt-1">
+                                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-primary-500/20 text-primary-300 border border-primary-500/30">
+                                                PDF Formateado
+                                            </span>
+                                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                                                TXT Limpio
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400 font-semibold">
+                                    <span>Formato Editorial</span>
+                                    <span className="text-primary-400 font-bold">Sin Marcas de Agua</span>
+                                </div>
+                            </motion.div>
+
+                            {/* Bento 4: Large Col Span 2 (Security, Privacy & RGPD) */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 25 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.3 }}
+                                className="lg:col-span-2 p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/25 border border-white/10 hover:border-indigo-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                            >
+                                <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 blur-[110px] pointer-events-none rounded-full"></div>
+
+                                <div>
+                                    <div className="flex items-center justify-between mb-8">
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-indigo-500/10">
+                                                <Lock size={26} />
+                                            </div>
+                                            <div>
+                                                <span className="text-[10px] font-mono uppercase tracking-widest text-indigo-400 font-bold block mb-1">
+                                                    CONFIDENCIALIDAD ESTRICTA
+                                                </span>
+                                                <h3 className="text-2xl md:text-3xl font-black text-white">
+                                                    {t.features_section.f3_title}
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold">
+                                            🛡️ 100% Blindado RGPD
+                                        </span>
+                                    </div>
+
+                                    <p className="text-slate-300 text-sm md:text-base leading-relaxed font-medium mb-8 max-w-2xl">
+                                        {t.features_section.f3_desc} Garantía contractual de Cero Entrenamiento: tus redacciones, esquemas e ideas no se almacenan en servidores externos ni se usan para alimentar modelos de IA públicos.
+                                    </p>
+
+                                    {/* Cybernetic Pipeline Graphic */}
+                                    <div className="p-5 rounded-2xl bg-black/40 border border-white/10 mb-8">
+                                        <div className="grid sm:grid-cols-3 gap-3 text-center">
+                                            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5 space-y-1">
+                                                <div className="text-[10px] font-mono text-slate-400 uppercase">Cifrado en Tránsito</div>
+                                                <div className="text-xs font-bold text-white flex items-center justify-center gap-1">
+                                                    <Lock size={12} className="text-emerald-400" /> TLS 1.3 / SSL 256-Bit
+                                                </div>
+                                            </div>
+                                            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5 space-y-1">
+                                                <div className="text-[10px] font-mono text-slate-400 uppercase">Enclave de Procesamiento</div>
+                                                <div className="text-xs font-bold text-white flex items-center justify-center gap-1">
+                                                    <ShieldCheck size={12} className="text-primary-400" /> Zero Data Retention
+                                                </div>
+                                            </div>
+                                            <div className="p-3.5 rounded-xl bg-slate-900/80 border border-white/5 space-y-1">
+                                                <div className="text-[10px] font-mono text-slate-400 uppercase">Marco Jurídico</div>
+                                                <div className="text-xs font-bold text-white flex items-center justify-center gap-1">
+                                                    <Scale size={12} className="text-emerald-400" /> RGPD UE 2016/679
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-slate-400">
+                                    <span className="flex items-center gap-1.5">
+                                        <Check size={14} className="text-emerald-400" /> Cero almacenamiento para entrenamiento
+                                    </span>
+                                    <span className="flex items-center gap-1.5">
+                                        <Check size={14} className="text-emerald-400" /> Servidores en la Unión Europea
+                                    </span>
+                                    <span className="flex items-center gap-1.5">
+                                        <Check size={14} className="text-emerald-400" /> Borrado inmediato tras sesión
+                                    </span>
                                 </div>
                             </motion.div>
                         </div>
