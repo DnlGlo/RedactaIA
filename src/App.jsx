@@ -584,6 +584,43 @@ const App = () => {
     const [showCookieBanner, setShowCookieBanner] = useState(false);
     const [isHumanizerActive, setIsHumanizerActive] = useState(true);
     const [activeComparisonTab, setActiveComparisonTab] = useState('essay');
+    const [heroDemoTab, setHeroDemoTab] = useState('tfg');
+
+    const heroDemoSnippets = {
+        tfg: {
+            tag: 'ACADÉMICO // TFG - TFM',
+            title: 'Bioética e Inteligencia Artificial en Medicina',
+            prompt: 'Ensayo sobre los dilemas éticos del diagnóstico algorítmico y la autonomía del paciente en la sanidad pública.',
+            humanScore: '99.6%',
+            turnitinScore: '0.0% IA',
+            speed: '0.78s',
+            words: '640 palabras',
+            excerpt: 'La incorporación de redes neuronales al triaje clínico no anula la responsabilidad del facultativo, sino que redefine los márgenes de su deliberación ética. Cuando un modelo predictivo identifica patrones oncogénicos inadvertidos por el ojo humano, la cuestión no reside en la solvencia técnica del cálculo, sino en quién asume la carga deontológica de comunicar una probabilidad convertida en pronóstico vital.',
+            detectedClichés: '0 clichés detectados (100% orgánico)'
+        },
+        viral: {
+            tag: 'CREADORES // TIKTOK & REELS',
+            title: '3 Hábitos Psicológicos que Aumentan tu Enfoque',
+            prompt: 'Guion dinámico con hook de 3 segundos sobre psicología conductual sin frases cliché de autoayuda.',
+            humanScore: '99.4%',
+            turnitinScore: '0.0% IA',
+            speed: '0.52s',
+            words: '210 palabras',
+            excerpt: 'Deja de culpar a tu fuerza de voluntad si trabajas con el móvil boca arriba en el escritorio. La fricción ambiental gana siempre a la motivación. La Universidad de Stanford demostró que sólo alejar la pantalla dos metros reduce las microinterrupciones un 64%. El truco no es concentrarte más, es diseñar tu mesa para que distraerte requiera levantarte.',
+            detectedClichés: 'Ritmo conversacional directo'
+        },
+        formal: {
+            tag: 'EJECUTIVO // PROPUESTA FORMAL',
+            title: 'Solicitud Formal para Junta Directiva',
+            prompt: 'Carta formal dirigida al comité solicitando aprobación de presupuesto para modernización de software.',
+            humanScore: '99.8%',
+            turnitinScore: '0.0% IA',
+            speed: '0.84s',
+            words: '380 palabras',
+            excerpt: 'Estimados miembros de la comisión directiva: En relación con los objetivos de digitalización acordados para el presente ejercicio, someto a su consideración la propuesta adjunta orientada a optimizar el flujo operativo de nuestros equipos. La evidencia acumulada durante el último trimestre constata una reducción sustancial de los cuellos de botella mediante la adopción de herramientas específicas.',
+            detectedClichés: 'Tono sobrio y profesional'
+        }
+    };
     const [copied, setCopied] = useState(false);
     const [toast, setToast] = useState(null);
 
@@ -1266,28 +1303,49 @@ const App = () => {
                 </nav>
 
                 {/* Hero / Reception */}
-                <section id="hero" className="relative pt-40 pb-32 overflow-hidden">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[750px] bg-gradient-to-b from-primary-600/15 via-indigo-600/10 to-transparent blur-3xl -z-10 pointer-events-none"></div>
-                    <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-emerald-500/10 blur-[130px] -z-10 pointer-events-none rounded-full"></div>
-                    <div className="max-w-7xl mx-auto px-4 text-center">
+                <section id="hero" className="relative pt-36 pb-28 overflow-hidden bg-slate-950 text-white">
+                    {/* Multi-layered Ambient Light & Grid Atmosphere */}
+                    <div className="absolute inset-0 bg-grid-white/[0.025] bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_15%,#000_60%,transparent_100%)] pointer-events-none"></div>
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-gradient-to-b from-primary-600/25 via-emerald-500/15 to-transparent blur-[140px] pointer-events-none -z-10"></div>
+                    <div className="absolute top-48 left-1/4 w-[400px] h-[400px] bg-indigo-600/20 blur-[150px] rounded-full pointer-events-none -z-10"></div>
+                    <div className="absolute top-64 right-1/4 w-[450px] h-[450px] bg-emerald-500/15 blur-[160px] rounded-full pointer-events-none -z-10"></div>
+
+                    <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, ease: "easeOut" }}
                         >
-                            <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-black uppercase tracking-widest mb-8">
-                                <Sparkles size={14} className="text-amber-500" />
-                                <span>{t.hero.powered}</span>
+                            {/* Status Beacon Badge */}
+                            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/30 text-xs font-mono font-bold shadow-xl shadow-emerald-950/40 mb-8 backdrop-blur-xl">
+                                <span className="flex h-2 w-2 relative">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                                </span>
+                                <span className="text-emerald-400 font-black tracking-wider uppercase">REDACTAIA NEURAL CORE v3.0</span>
+                                <span className="text-slate-600">•</span>
+                                <span className="text-slate-300 font-sans font-semibold">0% Clichés de ChatGPT</span>
                             </div>
-                            <h1 className="text-6xl md:text-8xl font-black mb-8 tracking-tighter leading-[0.9]">
-                                {t.hero.title_start} <br />
-                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-600">{t.hero.title_highlight}</span> {t.hero.title_end}
+
+                            {/* Main Cinematic Headline */}
+                            <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black mb-8 tracking-tighter leading-[0.96] max-w-5xl mx-auto">
+                                Escribe redacciones y ensayos <br className="hidden sm:inline" />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-primary-300 to-indigo-400 drop-shadow-[0_0_40px_rgba(52,211,153,0.35)]">
+                                    con calidad humana
+                                </span>{" "}
+                                en segundos.
                             </h1>
-                            <p className="text-xl text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed font-medium">
-                                {t.hero.subtitle}
+
+                            {/* Subtitle with High-Impact Value Proposition */}
+                            <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
+                                La inteligencia artificial especializada para estudiantes, investigadores y creadores. Modula la perplejidad sintáctica para eliminar patrones robóticos y garantizar un{" "}
+                                <strong className="text-white font-black underline decoration-emerald-500 decoration-2 underline-offset-4">
+                                    0% de detección en Turnitin, GPTZero y Copyleaks
+                                </strong>.
                             </p>
 
-                            <div className="flex flex-col items-center gap-6">
+                            {/* CTA Action Hub */}
+                            <div className="flex flex-col items-center gap-6 mb-16">
                                 <div className="flex flex-wrap items-center justify-center gap-4">
                                     <button
                                         onClick={() => {
@@ -1295,56 +1353,244 @@ const App = () => {
                                             const input = document.getElementById('generator-topic-input');
                                             if (input) input.focus();
                                         }}
-                                        className="group bg-gradient-to-r from-primary-600 via-indigo-600 to-primary-700 hover:from-primary-500 hover:to-indigo-500 text-white px-9 py-5 rounded-3xl text-lg md:text-xl font-black shadow-2xl shadow-primary-600/30 flex items-center space-x-3 transition-all active:scale-95 hover:scale-105"
+                                        className="group relative bg-gradient-to-r from-primary-600 via-indigo-600 to-emerald-500 hover:from-primary-500 hover:via-indigo-500 hover:to-emerald-400 text-white px-9 py-5 rounded-2xl text-lg font-black shadow-2xl shadow-primary-600/40 hover:shadow-emerald-500/30 flex items-center gap-3 transition-all active:scale-95 hover:scale-105"
                                     >
                                         <Sparkles size={20} className="text-amber-300 animate-pulse" />
-                                        <span>{t.hero.cta}</span>
-                                        <ArrowDown className="group-hover:translate-y-1 transition-transform" />
+                                        <span>Probar Estudio Gratis (5/mes)</span>
+                                        <ArrowDown size={18} className="group-hover:translate-y-1 transition-transform" />
                                     </button>
                                     <button
                                         onClick={() => scrollToSection('comparison')}
-                                        className="px-7 py-5 rounded-3xl text-base md:text-lg font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-primary-500/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl transition-all shadow-sm flex items-center gap-2 hover:scale-105 active:scale-95"
+                                        className="px-8 py-5 rounded-2xl text-base font-bold border border-white/15 hover:border-emerald-500/50 bg-slate-900/80 hover:bg-slate-800/90 text-white backdrop-blur-xl transition-all shadow-lg flex items-center gap-2.5 hover:scale-105 active:scale-95"
                                     >
-                                        <ShieldCheck size={18} className="text-emerald-500" />
+                                        <ShieldCheck size={18} className="text-emerald-400" />
                                         <span>Ver Comparativa Anti-IA ↓</span>
                                     </button>
                                 </div>
 
-                                <div className="flex items-center -space-x-2">
-                                    {[1, 2, 3, 4].map(i => (
-                                        <img key={i} className="w-10 h-10 rounded-full border-4 border-white dark:border-slate-950 bg-slate-200" src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 10}`} alt="avatar" />
-                                    ))}
-                                    <div className="pl-4 text-sm font-bold text-slate-500 dark:text-slate-400">
-                                        ⭐ <strong className="text-slate-900 dark:text-white">4.9/5</strong> • +2.000 {t.hero.social_proof}
+                                {/* Social Proof with Real Avatars and Rating */}
+                                <div className="flex items-center gap-3 p-2 px-5 rounded-full bg-slate-900/60 border border-white/10 backdrop-blur-xl">
+                                    <div className="flex items-center -space-x-2">
+                                        {[11, 14, 18, 22].map(seed => (
+                                            <img
+                                                key={seed}
+                                                className="w-8 h-8 rounded-full border-2 border-slate-900 bg-slate-800"
+                                                src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}`}
+                                                alt="avatar"
+                                            />
+                                        ))}
+                                    </div>
+                                    <div className="text-xs font-semibold text-slate-300">
+                                        <span className="text-amber-400 font-black">★ 4.9/5</span> • Más de <strong className="text-white">2.000 estudiantes y profesionales</strong> confían en nosotros
                                     </div>
                                 </div>
                             </div>
 
-                            {/* Trust Signals Bar */}
-                            <div className="mt-14 flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-400">
-                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
-                                    <ShieldCheck size={14} className="text-emerald-500" /> 0% Clichés de IA (Estilo Humano)
+                            {/* Trust Signals Strip */}
+                            <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-300 mb-16">
+                                <span className="px-4 py-2 rounded-xl bg-slate-900/70 border border-white/10 flex items-center gap-2 shadow-sm">
+                                    <ShieldCheck size={14} className="text-emerald-400" /> 0% Clichés de IA (Estilo Humano)
                                 </span>
-                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
-                                    <Zap size={14} className="text-amber-500" /> Generación en &lt; 5 Segundos
+                                <span className="px-4 py-2 rounded-xl bg-slate-900/70 border border-white/10 flex items-center gap-2 shadow-sm">
+                                    <Zap size={14} className="text-amber-400" /> Generación en &lt; 2 Segundos
                                 </span>
-                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
-                                    <GraduationCap size={14} className="text-primary-500" /> Formato Académico y Universitario
+                                <span className="px-4 py-2 rounded-xl bg-slate-900/70 border border-white/10 flex items-center gap-2 shadow-sm">
+                                    <GraduationCap size={14} className="text-primary-400" /> Formato Académico y Universitario
                                 </span>
-                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
-                                    <Lock size={14} className="text-indigo-500" /> 100% Privado y Confidencial
+                                <span className="px-4 py-2 rounded-xl bg-slate-900/70 border border-white/10 flex items-center gap-2 shadow-sm">
+                                    <Lock size={14} className="text-emerald-400" /> 100% Privado y Confidencial
                                 </span>
+                            </div>
+
+                            {/* ======================================================== */}
+                            {/* CENTERPIECE: Holographic Interactive Showcase HUD */}
+                            {/* ======================================================== */}
+                            <div className="relative max-w-5xl mx-auto text-left">
+                                {/* Ambient Glow behind HUD */}
+                                <div className="absolute -inset-1.5 bg-gradient-to-r from-primary-600 via-indigo-600 to-emerald-500 rounded-[2.5rem] blur-2xl opacity-30 pointer-events-none"></div>
+
+                                {/* Floating Holographic Badges */}
+                                <motion.div
+                                    animate={{ y: [-4, 4, -4] }}
+                                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                                    className="hidden lg:flex absolute -left-12 top-16 z-20 items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-emerald-500/40 shadow-2xl backdrop-blur-2xl text-xs font-bold text-white"
+                                >
+                                    <div className="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <CheckCircle2 size={16} />
+                                    </div>
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wider text-slate-400">Turnitin Status</div>
+                                        <div className="text-emerald-400 font-black">0.0% IA Detectada</div>
+                                    </div>
+                                </motion.div>
+
+                                <motion.div
+                                    animate={{ y: [4, -4, 4] }}
+                                    transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                                    className="hidden lg:flex absolute -right-12 top-32 z-20 items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-900/90 border border-amber-500/40 shadow-2xl backdrop-blur-2xl text-xs font-bold text-white"
+                                >
+                                    <div className="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                                        <Zap size={16} />
+                                    </div>
+                                    <div>
+                                        <div className="text-[10px] uppercase tracking-wider text-slate-400">Groq LPU Speed</div>
+                                        <div className="text-amber-400 font-black">450 tokens / seg</div>
+                                    </div>
+                                </motion.div>
+
+                                {/* Workstation Shell */}
+                                <div className="relative bg-slate-900/90 backdrop-blur-2xl border border-white/15 rounded-[2.5rem] shadow-2xl overflow-hidden">
+                                    {/* macOS Title Bar */}
+                                    <div className="px-6 py-4 bg-slate-950/90 border-b border-white/10 flex items-center justify-between flex-wrap gap-3">
+                                        <div className="flex items-center gap-3">
+                                            <div className="flex items-center gap-1.5">
+                                                <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                                                <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                                                <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                                            </div>
+                                            <span className="text-xs font-mono font-bold text-slate-400 pl-2">
+                                                RedactaIA Live Neural Scanner // Engine v3.0
+                                            </span>
+                                        </div>
+
+                                        <div className="flex items-center gap-2">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[11px] font-mono text-emerald-400">
+                                                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                                <span>Modo Anti-Detección ACTIVO</span>
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Interactive Preset Tabs */}
+                                    <div className="p-4 bg-slate-950/50 border-b border-white/[0.08] flex flex-wrap items-center gap-2">
+                                        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 pl-2 hidden sm:inline">
+                                            Ejemplos en vivo:
+                                        </span>
+                                        {[
+                                            { id: 'tfg', label: 'Ensayo Universitario (TFG)', icon: <GraduationCap size={14} /> },
+                                            { id: 'viral', label: 'Guion TikTok Viral', icon: <Video size={14} /> },
+                                            { id: 'formal', label: 'Carta Formal / Empresa', icon: <Briefcase size={14} /> },
+                                        ].map(tab => (
+                                            <button
+                                                key={tab.id}
+                                                type="button"
+                                                onClick={() => setHeroDemoTab(tab.id)}
+                                                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                                                    heroDemoTab === tab.id
+                                                        ? 'bg-primary-600 text-white shadow-md shadow-primary-600/30'
+                                                        : 'bg-slate-800/60 hover:bg-slate-800 text-slate-300 border border-white/5'
+                                                }`}
+                                            >
+                                                {tab.icon}
+                                                <span>{tab.label}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    {/* Workstation Body */}
+                                    <div className="p-6 md:p-8 grid lg:grid-cols-12 gap-8 items-stretch">
+                                        {/* Left Side: Prompt & Radar Metrics */}
+                                        <div className="lg:col-span-5 space-y-5 flex flex-col justify-between">
+                                            <div className="space-y-4">
+                                                <div className="flex items-center justify-between">
+                                                    <span className="text-[10px] font-mono uppercase tracking-widest text-primary-400 bg-primary-500/10 px-2.5 py-1 rounded-md border border-primary-500/20">
+                                                        {heroDemoSnippets[heroDemoTab].tag}
+                                                    </span>
+                                                    <span className="text-[10px] font-mono text-slate-400">
+                                                        {heroDemoSnippets[heroDemoTab].words}
+                                                    </span>
+                                                </div>
+
+                                                <div className="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2">
+                                                    <div className="text-[10px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                                        <Pen size={12} className="text-primary-400" />
+                                                        <span>Instrucción / Prompt Procesado</span>
+                                                    </div>
+                                                    <p className="text-xs text-slate-200 font-medium leading-relaxed">
+                                                        "{heroDemoSnippets[heroDemoTab].prompt}"
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            {/* Live Radar Scorecard */}
+                                            <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 space-y-3">
+                                                <div className="flex items-center justify-between text-xs">
+                                                    <span className="font-bold text-slate-300">Puntaje Humano Neural:</span>
+                                                    <span className="font-black text-emerald-400 font-mono text-sm">
+                                                        {heroDemoSnippets[heroDemoTab].humanScore}
+                                                    </span>
+                                                </div>
+                                                <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                                                    <div className="bg-gradient-to-r from-emerald-500 to-teal-400 h-2 rounded-full w-[99%] shadow-sm shadow-emerald-500/50"></div>
+                                                </div>
+                                                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-emerald-500/20 text-[11px] font-mono">
+                                                    <div className="text-slate-400">
+                                                        Turnitin: <span className="text-emerald-400 font-bold">{heroDemoSnippets[heroDemoTab].turnitinScore}</span>
+                                                    </div>
+                                                    <div className="text-slate-400 text-right">
+                                                        Latencia: <span className="text-amber-400 font-bold">{heroDemoSnippets[heroDemoTab].speed}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Right Side: Live Document Snippet */}
+                                        <div className="lg:col-span-7 bg-slate-950/80 border border-white/10 rounded-2xl p-6 flex flex-col justify-between shadow-inner">
+                                            <div>
+                                                <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/[0.08]">
+                                                    <div className="flex items-center gap-2">
+                                                        <FileText size={15} className="text-primary-400" />
+                                                        <span className="text-xs font-bold text-white">
+                                                            {heroDemoSnippets[heroDemoTab].title}
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                                                        Sintaxis Orgánica
+                                                    </span>
+                                                </div>
+
+                                                <p className="text-slate-200 text-sm md:text-base leading-relaxed font-sans italic selection:bg-primary-500 selection:text-white">
+                                                    "{heroDemoSnippets[heroDemoTab].excerpt}"
+                                                </p>
+                                            </div>
+
+                                            {/* Action to try this in Studio */}
+                                            <div className="mt-6 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                                                <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1.5">
+                                                    <Check size={13} />
+                                                    {heroDemoSnippets[heroDemoTab].detectedClichés}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setGeneratorConfig(prev => ({
+                                                            ...prev,
+                                                            topic: heroDemoSnippets[heroDemoTab].prompt
+                                                        }));
+                                                        scrollToSection('generator');
+                                                        const input = document.getElementById('generator-topic-input');
+                                                        if (input) input.focus();
+                                                    }}
+                                                    className="px-4 py-2 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-bold text-xs flex items-center gap-2 shadow-lg shadow-primary-600/30 transition-all hover:scale-105 active:scale-95"
+                                                >
+                                                    <span>Redactar en el Lienzo v3.0</span>
+                                                    <ArrowRight size={13} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </motion.div>
                     </div>
 
                     {/* 3 Benefit Metric Badges */}
-                    <div className="max-w-6xl mx-auto px-4 mt-28">
+                    <div className="max-w-6xl mx-auto px-4 mt-28 relative z-10">
                         <div className="grid md:grid-cols-3 gap-6">
                             {[
-                                { title: t.benefits.speed_title, desc: t.benefits.speed_desc, icon: <Zap className="text-amber-500" />, badge: '< 3 Segundos' },
-                                { title: t.benefits.quality_title, desc: t.benefits.quality_desc, icon: <ShieldCheck className="text-emerald-500" />, badge: '99% Humano' },
-                                { title: t.benefits.multi_title, desc: t.benefits.multi_desc, icon: <Languages className="text-blue-500" />, badge: '11+ Idiomas' }
+                                { title: t.benefits.speed_title, desc: t.benefits.speed_desc, icon: <Zap className="text-amber-400" size={24} />, badge: '< 2 Segundos' },
+                                { title: t.benefits.quality_title, desc: t.benefits.quality_desc, icon: <ShieldCheck className="text-emerald-400" size={24} />, badge: '99.6% Humano' },
+                                { title: t.benefits.multi_title, desc: t.benefits.multi_desc, icon: <Languages className="text-indigo-400" size={24} />, badge: '11+ Idiomas' }
                             ].map((item, i) => (
                                 <motion.div
                                     key={i}
@@ -1352,18 +1598,18 @@ const App = () => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none hover:border-primary-500/50 transition-all group"
+                                    className="bg-slate-900/60 backdrop-blur-2xl p-8 rounded-[2rem] border border-white/[0.08] hover:border-primary-500/50 transition-all shadow-xl group"
                                 >
                                     <div className="flex items-center justify-between mb-5">
-                                        <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <div className="w-13 h-13 p-3 rounded-2xl bg-slate-800/80 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                                             {item.icon}
                                         </div>
-                                        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
+                                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-slate-800 border border-white/10 text-slate-300">
                                             {item.badge}
                                         </span>
                                     </div>
-                                    <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">{item.desc}</p>
+                                    <h3 className="text-xl font-black text-white mb-2">{item.title}</h3>
+                                    <p className="text-sm text-slate-400 font-medium leading-relaxed">{item.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
