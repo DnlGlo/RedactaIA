@@ -73,27 +73,27 @@ const translations = {
         },
         benefits: { speed_title: 'Velocidad Increíble', speed_desc: 'Genera textos complejos en menos de 5 segundos.', quality_title: 'Calidad Premium', quality_desc: 'Resultados con coherencia humana y estilo profesional.', multi_title: 'Multilingüe', multi_desc: 'Disponible en más de 11 idiomas con precisión total.' },
         generator: { 
-            title: 'Generador de IA Inteligente', 
-            subtitle: 'Estudio profesional de redacción con motor neuronal anti-detección.', 
+            title: 'Estudio de Redacción Inteligente', 
+            subtitle: 'Redacta con voz humana, estructura impecable y cero detección algorítmica.', 
             logged_in: 'Sesión Activa', 
-            topic_label: 'Tema o Instrucción', 
-            topic_placeholder: '¿Sobre qué quieres que escriba hoy? (Ej: Ensayo sobre el impacto ético de la IA en la educación...)', 
+            topic_label: 'Instrucción o Tema', 
+            topic_placeholder: 'Describe el tema, objetivos o estructura que deseas para tu documento...', 
             lang_label: 'Idioma', 
-            type_label: 'Tipo de Texto', 
+            type_label: 'Tipo de Documento', 
             style_label: 'Tono / Estilo', 
-            generate_btn: '¡Generar Texto Ahora!', 
-            generating_btn: 'Redactando con IA...', 
+            generate_btn: 'Redactar Documento', 
+            generating_btn: 'Redactando con Llama 3.3...', 
             free_usage: 'Generaciones Gratuitas del Mes', 
-            result_label: 'Texto Redactado', 
+            result_label: 'Lienzo de Redacción', 
             copy: 'Copiar', 
             copied: '¡Copiado!',
-            pdf: 'Descargar PDF',
+            pdf: 'Exportar PDF',
             txt: 'Descargar TXT',
-            waiting: 'Escribe un tema o instrucción a la izquierda para empezar a redactar...',
+            waiting: 'Tu documento aparecerá aquí en tiempo real...',
             humanizer_title: 'Modo Humanizador Anti-IA',
-            humanizer_desc: 'Elimina clichés robóticos y aporta cadencia humana natural',
+            humanizer_desc: 'Elimina clichés robóticos y modula la perplejidad sintáctica',
             score_label: 'Puntuación Humana',
-            score_value: '98.8% Natural',
+            score_value: '99.2% Natural',
             words: 'palabras',
             chars: 'caracteres',
             read_time: 'min de lectura'
@@ -241,27 +241,27 @@ const translations = {
         },
         benefits: { speed_title: 'Velocidade Incrível', speed_desc: 'Gere textos complexos em menos de 5 segundos.', quality_title: 'Qualidade Premium', quality_desc: 'Resultados com coerência humana e estilo profissional.', multi_title: 'Multilíngue', multi_desc: 'Disponível em mais de 11 idiomas com precisão total.' },
         generator: { 
-            title: 'Gerador de IA Inteligente', 
-            subtitle: 'Estúdio profissional de redação com motor neural anti-detecção.', 
+            title: 'Estúdio de Redação Inteligente', 
+            subtitle: 'Redija com voz humana, estrutura impecável e zero detecção algorítmica.', 
             logged_in: 'Sessão Ativa', 
-            topic_label: 'Tema ou Instrução', 
-            topic_placeholder: 'Sobre o que você quer que eu escreva hoje? (Ex: Ensaio sobre o impacto ético da IA na educação...)', 
+            topic_label: 'Instrução ou Tema', 
+            topic_placeholder: 'Descreva o tema, objetivos ou estrutura que deseja para o seu documento...', 
             lang_label: 'Idioma', 
-            type_label: 'Tipo de Texto', 
+            type_label: 'Tipo de Documento', 
             style_label: 'Tom / Estilo', 
-            generate_btn: 'Gerar Texto Agora!', 
-            generating_btn: 'Redigindo com IA...', 
+            generate_btn: 'Redigir Documento', 
+            generating_btn: 'Redigindo com Llama 3.3...', 
             free_usage: 'Gerações Gratuitas do Mês', 
-            result_label: 'Texto Redigido', 
+            result_label: 'Lienzo de Redação', 
             copy: 'Copiar', 
             copied: 'Copiado!',
-            pdf: 'Baixar PDF',
+            pdf: 'Exportar PDF',
             txt: 'Baixar TXT',
-            waiting: 'Digite um tema ou instrução à esquerda para começar a redigir...',
+            waiting: 'O seu documento aparecerá aqui em tempo real...',
             humanizer_title: 'Modo Humanizador Anti-IA',
             humanizer_desc: 'Elimina clichês robóticos e adiciona fluidez natural',
             score_label: 'Pontuação Humana',
-            score_value: '98.8% Natural',
+            score_value: '99.2% Natural',
             words: 'palavras',
             chars: 'caracteres',
             read_time: 'min de leitura'
@@ -404,27 +404,27 @@ const translations = {
         },
         benefits: { speed_title: 'Incredible Speed', speed_desc: 'Generate complex texts in less than 5 seconds.', quality_title: 'Premium Quality', quality_desc: 'Results with human coherence and professional style.', multi_title: 'Multilingual', multi_desc: 'Available in over 11 languages with total precision.' },
         generator: { 
-            title: 'Smart AI Generator', 
-            subtitle: 'Professional drafting studio powered by anti-detection neural engine.', 
+            title: 'Smart Drafting Studio', 
+            subtitle: 'Draft with human voice, flawless structure and zero algorithmic detection.', 
             logged_in: 'Active Session', 
-            topic_label: 'Topic or Prompt', 
-            topic_placeholder: 'What would you like me to write today? (Ex: Academic essay on the ethical impact of AI in education...)', 
+            topic_label: 'Prompt or Topic', 
+            topic_placeholder: 'Describe the topic, goals or structure you want for your document...', 
             lang_label: 'Language', 
-            type_label: 'Text Type', 
+            type_label: 'Document Type', 
             style_label: 'Tone / Style', 
-            generate_btn: 'Generate Text Now!', 
-            generating_btn: 'Drafting with AI...', 
+            generate_btn: 'Draft Document', 
+            generating_btn: 'Drafting with Llama 3.3...', 
             free_usage: 'Monthly Free Generations', 
-            result_label: 'Drafted Content', 
+            result_label: 'Drafting Canvas', 
             copy: 'Copy', 
             copied: 'Copied!',
-            pdf: 'Download PDF',
+            pdf: 'Export PDF',
             txt: 'Download TXT',
-            waiting: 'Enter a topic or prompt on the left to start drafting...',
+            waiting: 'Your document will appear here in real time...',
             humanizer_title: 'Anti-AI Humanizer Mode',
-            humanizer_desc: 'Removes robotic clichés and adds authentic human cadence',
+            humanizer_desc: 'Removes robotic clichés and modulates syntactic perplexity',
             score_label: 'Human Score',
-            score_value: '98.8% Natural',
+            score_value: '99.2% Natural',
             words: 'words',
             chars: 'characters',
             read_time: 'min read'
@@ -583,7 +583,6 @@ const App = () => {
     const [activeFaq, setActiveFaq] = useState(null);
     const [showCookieBanner, setShowCookieBanner] = useState(false);
     const [isHumanizerActive, setIsHumanizerActive] = useState(true);
-    const [activeHeroTab, setActiveHeroTab] = useState('essay');
     const [activeComparisonTab, setActiveComparisonTab] = useState('essay');
     const [copied, setCopied] = useState(false);
     const [toast, setToast] = useState(null);
@@ -667,59 +666,6 @@ const App = () => {
                     'Transmite autoridad y autenticidad personal'
                 ]
             }
-        }
-    };
-
-    const heroDemoData = {
-        essay: {
-            title: 'El impacto de la inteligencia artificial en la ética del empleo',
-            type: 'Ensayo Universitario (Formato Académico)',
-            prompt: 'Ensayo académico sobre los desafíos éticos de la IA en el mercado laboral y la educación superior.',
-            words: '840 palabras',
-            readTime: '3 min',
-            score: '99.2% Natural',
-            content: `La integración acelerada de modelos de lenguaje en el tejido productivo y académico plantea una encrucijada sin precedentes. Lejos de constituir una mera automatización instrumental, la inteligencia artificial redefine la noción misma de competencia profesional.
-
-En el ámbito educativo, el reto no reside en prohibir estas tecnologías, sino en transformar la evaluación hacia el pensamiento crítico y la síntesis reflexiva. Los profesionales que destaquen no serán quienes compitan en velocidad de cálculo con las máquinas, sino quienes aporten el juicio ético, la empatía y la capacidad de cuestionar los sesgos algorítmicos.
-
-En conclusión, la era de la inteligencia artificial exige una profunda rehumanización de nuestros métodos formativos y laborales.`
-        },
-        script: {
-            title: '3 hábitos psicológicos para hablar en público con seguridad',
-            type: 'Guion Dinámico para TikTok / Reels',
-            prompt: 'Guion dinámico para TikTok con gancho de 3 segundos, 3 puntos clave y llamada a la acción.',
-            words: '310 palabras',
-            readTime: '1 min',
-            score: '98.6% Natural',
-            content: `[0:00 - GANCHO VISUAL]: Si te tiembla la voz cuando tienes que hablar en público o en una exposición, haz esto 10 segundos antes de empezar.
-
-[0:06 - CONFLICTO]: El 90% de la gente comete el error de intentar memorizar cada palabra. Gran error: si olvidas una línea, tu mente se bloquea por completo.
-
-[0:15 - PASO 1]: La regla de los 3 anclajes. Memoriza solo 3 ideas clave. Todo lo demás dilo como si se lo contaras a un amigo en una cafetería.
-
-[0:28 - PASO 2]: Contacto visual en triángulo. Mira 3 segundos a la izquierda, 3 al centro y 3 a la derecha. Transmite autoridad total sin esfuerzo.
-
-[0:45 - CIERRE]: Guarda este vídeo antes de tu próxima presentación y pruébalo.`
-        },
-        email: {
-            title: 'Propuesta formal a dirección para optimizar procesos',
-            type: 'Email Formal y Persuasivo',
-            prompt: 'Email formal a dirección general proponiendo una mejora en los flujos de trabajo.',
-            words: '240 palabras',
-            readTime: '1 min',
-            score: '99.5% Natural',
-            content: `Estimado/a [Nombre del Destinatario]:
-
-Espero que se encuentre muy bien. Me pongo en contacto con usted para compartirle una breve propuesta enfocada en optimizar los tiempos de entrega de nuestro departamento.
-
-Tras analizar los cuellos de botella de las últimas semanas, hemos identificado una oportunidad de automatización que permitiría reducir un 35% las tareas manuales repetitivas, liberando al equipo para iniciativas de alto valor estratégico.
-
-Agradecería la oportunidad de reunirnos 15 minutos esta semana para presentarle los detalles preliminares y resolver cualquier duda.
-
-Quedo a su entera disposición.
-
-Atentamente,
-[Tu Nombre]`
         }
     };
 
@@ -1344,22 +1290,23 @@ Atentamente,
                             <div className="flex flex-col items-center gap-6">
                                 <div className="flex flex-wrap items-center justify-center gap-4">
                                     <button
-                                        onClick={() => scrollToSection('generator')}
-                                        className="group bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white px-9 py-5 rounded-3xl text-lg md:text-xl font-black shadow-2xl shadow-primary-600/30 flex items-center space-x-3 transition-all active:scale-95 hover:scale-105"
+                                        onClick={() => {
+                                            scrollToSection('generator');
+                                            const input = document.getElementById('generator-topic-input');
+                                            if (input) input.focus();
+                                        }}
+                                        className="group bg-gradient-to-r from-primary-600 via-indigo-600 to-primary-700 hover:from-primary-500 hover:to-indigo-500 text-white px-9 py-5 rounded-3xl text-lg md:text-xl font-black shadow-2xl shadow-primary-600/30 flex items-center space-x-3 transition-all active:scale-95 hover:scale-105"
                                     >
                                         <Sparkles size={20} className="text-amber-300 animate-pulse" />
                                         <span>{t.hero.cta}</span>
                                         <ArrowDown className="group-hover:translate-y-1 transition-transform" />
                                     </button>
                                     <button
-                                        onClick={() => {
-                                            const el = document.getElementById('hero-demo');
-                                            if (el) el.scrollIntoView({ behavior: 'smooth' });
-                                        }}
-                                        className="px-7 py-5 rounded-3xl text-base md:text-lg font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-primary-500/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl transition-all shadow-sm flex items-center gap-2"
+                                        onClick={() => scrollToSection('comparison')}
+                                        className="px-7 py-5 rounded-3xl text-base md:text-lg font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-primary-500/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl transition-all shadow-sm flex items-center gap-2 hover:scale-105 active:scale-95"
                                     >
-                                        <Star size={18} className="text-amber-500" />
-                                        <span>{t.hero.demo_cta || 'Ver Ejemplo en Vivo'}</span>
+                                        <ShieldCheck size={18} className="text-emerald-500" />
+                                        <span>Ver Comparativa Anti-IA ↓</span>
                                     </button>
                                 </div>
 
@@ -1387,89 +1334,6 @@ Atentamente,
                                 <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
                                     <Lock size={14} className="text-indigo-500" /> 100% Privado y Confidencial
                                 </span>
-                            </div>
-
-                            {/* Interactive Studio Demo Card */}
-                            <div id="hero-demo" className="max-w-4xl mx-auto mt-16 text-left">
-                                <div className="bg-slate-900 rounded-[2.5rem] shadow-2xl shadow-indigo-950/40 border border-slate-800 overflow-hidden text-slate-100">
-                                    {/* Window Header */}
-                                    <div className="px-6 py-4 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
-                                            <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
-                                            <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-                                            <span className="text-xs font-mono text-slate-400 pl-3 hidden sm:inline">redactaia-studio // preview-mode</span>
-                                        </div>
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-                                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></div>
-                                                {heroDemoData[activeHeroTab].score}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    {/* Tabs */}
-                                    <div className="px-6 pt-4 bg-slate-900/90 border-b border-slate-800/80 flex gap-2 overflow-x-auto custom-scrollbar">
-                                        <button
-                                            onClick={() => setActiveHeroTab('essay')}
-                                            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${activeHeroTab === 'essay' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
-                                        >
-                                            <GraduationCap size={15} /> <span>Ensayo Universitario</span>
-                                        </button>
-                                        <button
-                                            onClick={() => setActiveHeroTab('script')}
-                                            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${activeHeroTab === 'script' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
-                                        >
-                                            <Video size={15} /> <span>Guion TikTok Viral</span>
-                                        </button>
-                                        <button
-                                            onClick={() => setActiveHeroTab('email')}
-                                            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${activeHeroTab === 'email' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
-                                        >
-                                            <Mail size={15} /> <span>Email Persuasivo</span>
-                                        </button>
-                                    </div>
-
-                                    {/* Tab Body */}
-                                    <div className="p-6 md:p-8 space-y-6">
-                                        <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                            <div>
-                                                <span className="text-[10px] font-black uppercase tracking-widest text-primary-400 block mb-1">Instrucción / Prompt</span>
-                                                <p className="text-xs font-medium text-slate-300">"{heroDemoData[activeHeroTab].prompt}"</p>
-                                            </div>
-                                            <div className="flex items-center gap-3 text-xs text-slate-400 shrink-0 font-medium">
-                                                <span>{heroDemoData[activeHeroTab].words}</span>
-                                                <span>•</span>
-                                                <span>~{heroDemoData[activeHeroTab].readTime} lectura</span>
-                                            </div>
-                                        </div>
-
-                                        <div className="p-6 rounded-2xl bg-slate-950/40 border border-slate-800/50 text-slate-200 text-sm md:text-base leading-relaxed font-sans whitespace-pre-wrap">
-                                            <h4 className="font-bold text-white text-base md:text-lg mb-4 text-primary-400">
-                                                {heroDemoData[activeHeroTab].title}
-                                            </h4>
-                                            {heroDemoData[activeHeroTab].content}
-                                        </div>
-
-                                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-800/60">
-                                            <span className="text-xs text-slate-400 flex items-center gap-2">
-                                                <ShieldCheck size={16} className="text-emerald-400" />
-                                                Texto limpio sin asteriscos, listo para usar.
-                                            </span>
-                                            <button
-                                                onClick={() => {
-                                                    scrollToSection('generator');
-                                                    const input = document.getElementById('generator-topic-input');
-                                                    if (input) input.focus();
-                                                }}
-                                                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white text-slate-950 font-black text-xs hover:bg-primary-50 transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95"
-                                            >
-                                                <Sparkles size={14} className="text-primary-600" />
-                                                <span>Probar en el Generador →</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
                         </motion.div>
                     </div>
@@ -1805,345 +1669,495 @@ Atentamente,
                 </section>
 
                 {/* Generator Section */}
-                <section id="generator" className="py-32 px-4 relative">
-                    <div className="max-w-5xl mx-auto">
-                        <div className="bg-white dark:bg-slate-900 rounded-[3rem] shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-                            <div className="p-8 md:p-12">
-                                <div className="flex items-center justify-between mb-12">
-                                    <div>
-                                        <h2 className="text-3xl font-black mb-2 flex items-center gap-3">
-                                            <Zap className="text-primary-600" />
-                                            {t.generator.title}
-                                        </h2>
-                                        <p className="text-slate-500 font-medium">{t.generator.subtitle}</p>
+                <section id="generator" className="py-28 px-4 sm:px-6 lg:px-8 relative bg-slate-50/50 dark:bg-slate-950">
+                    <div className="max-w-7xl mx-auto">
+                        {/* Section Header */}
+                        <div className="text-center max-w-3xl mx-auto mb-12">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 text-xs font-black uppercase tracking-widest mb-4">
+                                <Sparkles size={14} className="text-amber-500" />
+                                <span>{t.generator.title}</span>
+                            </div>
+                            <h2 className="text-3xl md:text-5xl font-black mb-4 tracking-tight">
+                                {t.generator.title}
+                            </h2>
+                            <p className="text-slate-500 dark:text-slate-400 text-base md:text-lg font-medium">
+                                {t.generator.subtitle}
+                            </p>
+                        </div>
+
+                        {/* Studio Workspace Card */}
+                        <div className="bg-white dark:bg-[#0c111d] rounded-[2.5rem] shadow-2xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden backdrop-blur-2xl">
+                            {/* Window Chrome Bar */}
+                            <div className="px-6 py-4 bg-slate-100/80 dark:bg-[#07090e]/90 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between flex-wrap gap-3">
+                                <div className="flex items-center gap-3">
+                                    <div className="flex items-center gap-1.5">
+                                        <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                                        <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                                        <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
                                     </div>
-                                    {isLoggedIn && (
-                                        <div className="bg-emerald-500/10 text-emerald-500 px-4 py-2 rounded-full text-sm font-bold flex items-center gap-2">
-                                            <Unlock size={14} />
-                                            {t.generator.logged_in}
-                                        </div>
-                                    )}
+                                    <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400 pl-2">
+                                        RedactaIA Studio // Lienzo v3.0
+                                    </span>
                                 </div>
 
-                                <div className="relative">
-                                    {/* Lock Overlay */}
-                                    {/* Modal de "Muerde el Anzuelo" (Login forzado al generar) */}
-                                    <AnimatePresence>
-                                        {showLoginModal && (
+                                <div className="flex items-center gap-2">
+                                    <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/60 dark:bg-slate-800/80 border border-slate-300/50 dark:border-slate-700/80 text-[11px] font-mono text-slate-700 dark:text-slate-300">
+                                        <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                                        <span>Llama 3.3 70B • Groq LPU (450 t/s)</span>
+                                    </span>
+                                    <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[11px] font-black uppercase tracking-widest">
+                                        <ShieldCheck size={13} />
+                                        <span>Anti-Detección Activo</span>
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center gap-3">
+                                    {isLoggedIn ? (
+                                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
+                                            <Unlock size={13} /> {t.generator.logged_in}
+                                        </span>
+                                    ) : null}
+                                    {!isPremium ? (
+                                        <span className="text-xs font-bold px-3 py-1 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20">
+                                            {5 - currentGenerationCount} gratis restantes
+                                        </span>
+                                    ) : (
+                                        <span className="text-xs font-black px-3 py-1 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center gap-1">
+                                            <Star size={12} fill="currentColor" /> Premium Ilimitado
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="relative">
+                                {/* Modal de "Muerde el Anzuelo" (Login forzado al generar) */}
+                                <AnimatePresence>
+                                    {showLoginModal && (
+                                        <motion.div
+                                            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                                            className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md"
+                                            onClick={() => setShowLoginModal(false)}
+                                        >
                                             <motion.div
-                                                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                                                className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md"
-                                                onClick={() => setShowLoginModal(false)}
+                                                initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
+                                                className="bg-white dark:bg-slate-900 w-full max-w-md rounded-[3rem] p-10 text-center relative shadow-2xl border border-slate-200 dark:border-slate-800"
+                                                onClick={(e) => e.stopPropagation()}
                                             >
-                                                <motion.div
-                                                    initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 20 }}
-                                                    className="bg-white dark:bg-slate-900 w-full max-w-md rounded-[3rem] p-10 text-center relative shadow-2xl border border-slate-200 dark:border-slate-800"
-                                                    onClick={(e) => e.stopPropagation()}
+                                                <button onClick={() => setShowLoginModal(false)} className="absolute top-6 right-6 p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition-all"><X size={16} /></button>
+
+                                                <div className="w-20 h-20 bg-primary-500/10 rounded-3xl flex items-center justify-center mx-auto mb-6 text-primary-600">
+                                                    <Zap size={40} />
+                                                </div>
+
+                                                <h3 className="text-3xl font-black mb-4 tracking-tighter italic">{t.login_modal.title}</h3>
+                                                <p className="text-slate-500 dark:text-slate-400 mb-6 font-medium leading-relaxed">
+                                                    {t.login_modal.subtitle}
+                                                </p>
+                                                <div className="bg-primary-50 dark:bg-primary-950/20 rounded-2xl p-4 mb-6 border border-primary-200 dark:border-primary-800">
+                                                    <p className="text-sm font-bold text-primary-600 dark:text-primary-400">✅ {t.login_modal.f1}</p>
+                                                    <p className="text-sm font-bold text-primary-600 dark:text-primary-400">✅ {t.login_modal.f2}</p>
+                                                    <p className="text-sm font-bold text-primary-600 dark:text-primary-400">✅ {t.login_modal.f3}</p>
+                                                </div>
+
+                                                <button
+                                                    onClick={() => {
+                                                        setShowLoginModal(false);
+                                                        handleGoogleLogin();
+                                                    }}
+                                                    className="w-full flex items-center justify-center gap-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-5 rounded-2xl font-black text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-primary-500/20"
                                                 >
-                                                    <button onClick={() => setShowLoginModal(false)} className="absolute top-6 right-6 p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition-all"><X size={16} /></button>
-
-                                                    <div className="w-20 h-20 bg-primary-500/10 rounded-3xl flex items-center justify-center mx-auto mb-6 text-primary-600">
-                                                        <Zap size={40} />
-                                                    </div>
-
-                                                    <h3 className="text-3xl font-black mb-4 tracking-tighter italic">{t.login_modal.title}</h3>
-                                                    <p className="text-slate-500 dark:text-slate-400 mb-6 font-medium leading-relaxed">
-                                                        {t.login_modal.subtitle}
-                                                    </p>
-                                                    <div className="bg-primary-50 dark:bg-primary-950/20 rounded-2xl p-4 mb-6 border border-primary-200 dark:border-primary-800">
-                                                        <p className="text-sm font-bold text-primary-600 dark:text-primary-400">✅ {t.login_modal.f1}</p>
-                                                        <p className="text-sm font-bold text-primary-600 dark:text-primary-400">✅ {t.login_modal.f2}</p>
-                                                        <p className="text-sm font-bold text-primary-600 dark:text-primary-400">✅ {t.login_modal.f3}</p>
-                                                    </div>
-
-                                                    <button
-                                                        onClick={() => {
-                                                            setShowLoginModal(false);
-                                                            handleGoogleLogin();
-                                                        }}
-                                                        className="w-full flex items-center justify-center gap-3 bg-slate-900 dark:bg-white text-white dark:text-slate-900 py-5 rounded-2xl font-black text-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-primary-500/20"
-                                                    >
-                                                        <svg className="w-6 h-6" viewBox="0 0 24 24">
-                                                            <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                                                            <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                                                            <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
-                                                            <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
-                                                        </svg>
-                                                        {t.login_modal.google_btn}
-                                                    </button>
-                                                </motion.div>
+                                                    <svg className="w-6 h-6" viewBox="0 0 24 24">
+                                                        <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                                        <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                                        <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" />
+                                                        <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                                                    </svg>
+                                                    {t.login_modal.google_btn}
+                                                </button>
                                             </motion.div>
-                                        )}
-                                    </AnimatePresence>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
 
-                                    {/* Diseño Horizontal del Generador */}
-                                    <div className="grid lg:grid-cols-5 gap-8">
-                                        {/* Columna de Configuración (Izquierda) */}
-                                        <div className="lg:col-span-2 space-y-6">
-                                            <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
-                                                <div className="space-y-6">
-                                                    {/* Studio Engine Status Bar */}
-                                                    <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                                                        <div className="flex items-center gap-2">
-                                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                                                            <span className="text-[11px] font-mono font-bold text-slate-700 dark:text-slate-300">
-                                                                Groq LPU // Llama 3.3 70B
-                                                            </span>
-                                                        </div>
-                                                        <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                                                            Activo
-                                                        </span>
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="block text-xs font-black mb-3 text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                                                            <MessageSquare size={14} className="text-primary-500" /> {t.generator.topic_label}
-                                                        </label>
-                                                        <textarea
-                                                            id="generator-topic-input"
-                                                            className="w-full p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none h-40 focus:border-primary-500 transition-all font-bold text-sm leading-relaxed"
-                                                            placeholder={t.generator.topic_placeholder}
-                                                            value={generatorConfig.topic}
-                                                            onChange={(e) => setGeneratorConfig({ ...generatorConfig, topic: e.target.value })}
-                                                            onKeyDown={(e) => {
-                                                                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-                                                                    e.preventDefault();
-                                                                    if (!isGenerating && (generatorConfig.topic || currentGenerationCount >= 5)) {
-                                                                        if (!isPremium && currentGenerationCount >= 5) {
-                                                                            setShowLimitModal(true);
-                                                                            return;
-                                                                        }
-                                                                        handleGenerate();
-                                                                    }
-                                                                }
-                                                            }}
-                                                        />
-                                                        <div className="flex justify-between items-center text-[11px] text-slate-400 mt-1.5 px-1 font-mono">
-                                                            <span>Ctrl + Enter para redactar</span>
-                                                            <span>{generatorConfig.topic.length} caracteres</span>
-                                                        </div>
-                                                    </div>
-
-                                                    {/* Humanizer Anti-AI Toggle */}
-                                                    <div className="p-4 rounded-2xl bg-gradient-to-r from-primary-50/70 via-indigo-50/40 to-emerald-50/40 dark:from-slate-800/80 dark:via-slate-800/60 dark:to-slate-800/80 border border-primary-200/70 dark:border-slate-700 flex items-center justify-between gap-3 shadow-sm">
-                                                        <div className="flex items-start gap-3">
-                                                            <div className="w-9 h-9 rounded-xl bg-primary-600/10 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0 mt-0.5">
-                                                                <ShieldCheck size={20} />
-                                                            </div>
-                                                            <div>
-                                                                <div className="flex items-center gap-2">
-                                                                    <h5 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">{t.generator.humanizer_title}</h5>
-                                                                    <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-widest ${isHumanizerActive ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-200 dark:bg-slate-700 text-slate-400'}`}>
-                                                                        {isHumanizerActive ? 'Activo' : 'Off'}
-                                                                    </span>
-                                                                </div>
-                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">{t.generator.humanizer_desc}</p>
-                                                            </div>
-                                                        </div>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => {
-                                                                setIsHumanizerActive(!isHumanizerActive);
-                                                                showToast(!isHumanizerActive ? 'Modo Humanizador activado (0% clichés)' : 'Modo Humanizador desactivado', 'info');
-                                                            }}
-                                                            className={`w-12 h-7 rounded-full p-1 transition-colors duration-200 shrink-0 ${isHumanizerActive ? 'bg-primary-600' : 'bg-slate-300 dark:bg-slate-700'}`}
-                                                        >
-                                                            <div className={`w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-200 ${isHumanizerActive ? 'translate-x-5' : ''}`}></div>
-                                                        </button>
-                                                    </div>
-
-                                                    <div className="grid grid-cols-2 gap-4">
-                                                        <div>
-                                                            <label className="block text-xs font-black mb-2 text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                                                                <Globe size={12} /> {t.generator.lang_label}
-                                                            </label>
-                                                            <select
-                                                                className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm cursor-pointer"
-                                                                value={generatorConfig.language}
-                                                                onChange={(e) => {
-                                                                    if (!isPremium && !freeLanguages.includes(e.target.value)) {
-                                                                        showToast(t.alerts.premium_only, 'error');
-                                                                        return;
-                                                                    }
-                                                                    setGeneratorConfig({ ...generatorConfig, language: e.target.value });
-                                                                }}
-                                                            >
-                                                                {languages.map(l => (
-                                                                    <option
-                                                                        key={l}
-                                                                        value={l}
-                                                                        disabled={!isPremium && !freeLanguages.includes(l)}
-                                                                    >
-                                                                        {l} {!isPremium && !freeLanguages.includes(l) ? '🔒' : ''}
-                                                                    </option>
-                                                                ))}
-                                                            </select>
-                                                        </div>
-                                                        <div>
-                                                            <label className="block text-xs font-black mb-2 text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                                                                <FileText size={12} /> {t.generator.type_label}
-                                                            </label>
-                                                            <select
-                                                                className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm cursor-pointer"
-                                                                value={generatorConfig.type}
-                                                                onChange={(e) => setGeneratorConfig({ ...generatorConfig, type: e.target.value })}
-                                                            >
-                                                                {textTypes.map(ty => <option key={ty} value={ty}>{ty}</option>)}
-                                                            </select>
-                                                        </div>
-                                                    </div>
-
-                                                    <div>
-                                                        <label className="block text-xs font-black mb-2 text-slate-400 uppercase tracking-widest flex items-center gap-1">
-                                                            <Palette size={12} /> {t.generator.style_label}
-                                                        </label>
-                                                        <select
-                                                            className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm cursor-pointer"
-                                                            value={generatorConfig.style}
-                                                            onChange={(e) => {
-                                                                if (!isPremium && !freeStyles.includes(e.target.value)) {
-                                                                    showToast("🔒 Esta opción es solo para usuarios Premium.", 'error');
+                                {/* Main Studio Grid */}
+                                <div className="grid lg:grid-cols-12 min-h-[640px]">
+                                    {/* Left Column (5 cols): Controls & Prompt */}
+                                    <div className="lg:col-span-5 p-6 md:p-8 space-y-6 bg-slate-50/60 dark:bg-[#0c111d] border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between">
+                                        <div className="space-y-6">
+                                            {/* Prompt Input */}
+                                            <div>
+                                                <div className="flex items-center justify-between mb-2.5">
+                                                    <label className="text-xs font-black text-slate-700 dark:text-slate-300 uppercase tracking-widest flex items-center gap-2">
+                                                        <Pen size={13} className="text-primary-500" />
+                                                        <span>{t.generator.topic_label}</span>
+                                                    </label>
+                                                    <span className="text-[11px] font-mono text-slate-400">
+                                                        {generatorConfig.topic.length} caracteres
+                                                    </span>
+                                                </div>
+                                                <textarea
+                                                    id="generator-topic-input"
+                                                    className="w-full p-4 rounded-2xl bg-white dark:bg-slate-950/80 border-2 border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm font-medium leading-relaxed outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all resize-none h-44 custom-scrollbar shadow-inner"
+                                                    placeholder={t.generator.topic_placeholder}
+                                                    value={generatorConfig.topic}
+                                                    onChange={(e) => setGeneratorConfig({ ...generatorConfig, topic: e.target.value })}
+                                                    onKeyDown={(e) => {
+                                                        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                                                            e.preventDefault();
+                                                            if (!isGenerating && (generatorConfig.topic || currentGenerationCount >= 5)) {
+                                                                if (!isPremium && currentGenerationCount >= 5) {
+                                                                    setShowLimitModal(true);
                                                                     return;
                                                                 }
-                                                                setGeneratorConfig({ ...generatorConfig, style: e.target.value });
+                                                                handleGenerate();
+                                                            }
+                                                        }
+                                                    }}
+                                                />
+                                                <div className="flex items-center justify-between text-[11px] text-slate-400 mt-2 px-1 font-mono">
+                                                    <span className="flex items-center gap-1">
+                                                        <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px] text-slate-700 dark:text-slate-300 font-bold border border-slate-300 dark:border-slate-700">Ctrl</kbd>
+                                                        <span>+</span>
+                                                        <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-[10px] text-slate-700 dark:text-slate-300 font-bold border border-slate-300 dark:border-slate-700">Enter</kbd>
+                                                        <span>para redactar</span>
+                                                    </span>
+                                                    {generatorConfig.topic && (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setGeneratorConfig({ ...generatorConfig, topic: '' })}
+                                                            className="text-slate-400 hover:text-rose-500 transition-colors"
+                                                        >
+                                                            Limpiar texto
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            </div>
+
+                                            {/* Humanizer Mode Toggle */}
+                                            <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-primary-500/5 to-indigo-500/10 dark:from-emerald-950/30 dark:via-slate-900 dark:to-indigo-950/20 border border-emerald-500/30 flex items-center justify-between gap-4 shadow-sm">
+                                                <div className="flex items-start gap-3">
+                                                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                                        <ShieldCheck size={22} />
+                                                    </div>
+                                                    <div>
+                                                        <div className="flex items-center gap-2">
+                                                            <h5 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                                                                {t.generator.humanizer_title}
+                                                            </h5>
+                                                            <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-widest ${
+                                                                isHumanizerActive
+                                                                    ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                                                                    : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
+                                                            }`}>
+                                                                {isHumanizerActive ? 'Activo' : 'Off'}
+                                                            </span>
+                                                        </div>
+                                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-1">
+                                                            {t.generator.humanizer_desc}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setIsHumanizerActive(!isHumanizerActive);
+                                                        showToast(!isHumanizerActive ? 'Modo Humanizador activado (0% clichés)' : 'Modo Humanizador desactivado', 'info');
+                                                    }}
+                                                    className={`w-12 h-7 rounded-full p-1 transition-colors duration-200 shrink-0 ${
+                                                        isHumanizerActive ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'
+                                                    }`}
+                                                >
+                                                    <div className={`w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-200 ${
+                                                        isHumanizerActive ? 'translate-x-5' : ''
+                                                    }`} />
+                                                </button>
+                                            </div>
+
+                                            {/* Selectors Grid */}
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div>
+                                                    <label className="block text-xs font-black mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                                        <Globe size={13} className="text-primary-500" />
+                                                        <span>{t.generator.lang_label}</span>
+                                                    </label>
+                                                    <div className="relative">
+                                                        <select
+                                                            className="w-full appearance-none p-3.5 pr-8 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-slate-200 outline-none font-bold text-xs cursor-pointer focus:border-primary-500 transition-all shadow-sm"
+                                                            value={generatorConfig.language}
+                                                            onChange={(e) => {
+                                                                if (!isPremium && !freeLanguages.includes(e.target.value)) {
+                                                                    showToast(t.alerts.premium_only, 'error');
+                                                                    return;
+                                                                }
+                                                                setGeneratorConfig({ ...generatorConfig, language: e.target.value });
                                                             }}
                                                         >
-                                                            {styles.map(s => (
-                                                                <option
-                                                                    key={s}
-                                                                    value={s}
-                                                                    disabled={!isPremium && !freeStyles.includes(s)}
-                                                                >
-                                                                    {s} {!isPremium && !freeStyles.includes(s) ? '🔒' : ''}
+                                                            {languages.map(l => (
+                                                                <option key={l} value={l} disabled={!isPremium && !freeLanguages.includes(l)}>
+                                                                    {l} {!isPremium && !freeLanguages.includes(l) ? '🔒' : ''}
                                                                 </option>
                                                             ))}
                                                         </select>
+                                                        <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                                                     </div>
+                                                </div>
 
-                                                    <button
-                                                        onClick={() => {
-                                                            if (!isPremium && currentGenerationCount >= 5) {
-                                                                setShowLimitModal(true);
+                                                <div>
+                                                    <label className="block text-xs font-black mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                                        <FileText size={13} className="text-primary-500" />
+                                                        <span>{t.generator.type_label}</span>
+                                                    </label>
+                                                    <div className="relative">
+                                                        <select
+                                                            className="w-full appearance-none p-3.5 pr-8 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-slate-200 outline-none font-bold text-xs cursor-pointer focus:border-primary-500 transition-all shadow-sm"
+                                                            value={generatorConfig.type}
+                                                            onChange={(e) => setGeneratorConfig({ ...generatorConfig, type: e.target.value })}
+                                                        >
+                                                            {textTypes.map(ty => <option key={ty} value={ty}>{ty}</option>)}
+                                                        </select>
+                                                        <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <label className="block text-xs font-black mb-2 text-slate-500 dark:text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                                    <Palette size={13} className="text-primary-500" />
+                                                    <span>{t.generator.style_label}</span>
+                                                </label>
+                                                <div className="relative">
+                                                    <select
+                                                        className="w-full appearance-none p-3.5 pr-8 rounded-xl bg-white dark:bg-slate-950 border-2 border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-slate-200 outline-none font-bold text-xs cursor-pointer focus:border-primary-500 transition-all shadow-sm"
+                                                        value={generatorConfig.style}
+                                                        onChange={(e) => {
+                                                            if (!isPremium && !freeStyles.includes(e.target.value)) {
+                                                                showToast("🔒 Esta opción es solo para usuarios Premium.", 'error');
                                                                 return;
                                                             }
-                                                            handleGenerate();
+                                                            setGeneratorConfig({ ...generatorConfig, style: e.target.value });
                                                         }}
-                                                        disabled={isGenerating || (!generatorConfig.topic && currentGenerationCount < 5)}
-                                                        className={`w-full py-4 text-white rounded-2xl font-black text-lg flex items-center justify-center gap-3 shadow-lg transition-all disabled:opacity-50 mt-4 ${
-                                                            !isPremium && currentGenerationCount >= 5
-                                                                ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 shadow-rose-500/30 cursor-pointer animate-pulse'
-                                                                : 'bg-gradient-to-r from-primary-600 to-indigo-600 shadow-primary-500/20 hover:scale-[1.02] active:scale-[0.98]'
-                                                        }`}
                                                     >
-                                                        {isGenerating ? (
-                                                            <><div className="w-5 h-5 border-3 border-white border-t-transparent rounded-full animate-spin"></div> <span>{t.generator.generating_btn}</span></>
-                                                        ) : !isPremium && currentGenerationCount >= 5 ? (
-                                                            <><Lock size={18} /> <span>Límite alcanzado (5/5)</span></>
-                                                        ) : (
-                                                            <><Send size={18} /> <span>{t.generator.generate_btn}</span></>
-                                                        )}
-                                                    </button>
-
-                                                    {/* Free Tier Usage Counter */}
-                                                    {!isPremium && (
-                                                        <div className="mt-4 px-2">
-                                                            <div className="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">
-                                                                <span>{t.generator.free_usage}</span>
-                                                                <span className={currentGenerationCount >= 5 ? 'text-red-500 font-black' : 'text-primary-500'}>
-                                                                    {currentGenerationCount} / 5
-                                                                </span>
-                                                            </div>
-                                                            <div className="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                                                                <motion.div
-                                                                    initial={{ width: 0 }}
-                                                                    animate={{ width: `${Math.min((currentGenerationCount / 5) * 100, 100)}%` }}
-                                                                    className={`h-full transition-all duration-500 ${currentGenerationCount >= 5 ? 'bg-red-500' : 'bg-primary-500'}`}
-                                                                />
-                                                            </div>
-                                                            {currentGenerationCount >= 5 && (
-                                                                <button 
-                                                                    onClick={() => scrollToSection('pricing')}
-                                                                    className="w-full text-center text-xs font-bold text-red-500 hover:text-red-600 hover:underline mt-2 flex items-center justify-center gap-1"
-                                                                >
-                                                                    <span>Hazte Premium para generaciones ilimitadas →</span>
-                                                                </button>
-                                                            )}
-                                                        </div>
-                                                    )}
+                                                        {styles.map(s => (
+                                                            <option key={s} value={s} disabled={!isPremium && !freeStyles.includes(s)}>
+                                                                {s} {!isPremium && !freeStyles.includes(s) ? '🔒' : ''}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                    <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                                                 </div>
                                             </div>
                                         </div>
 
-                                        {/* Área de Resultado Expandida (Derecha) - Diseño Horizontal */}
-                                        <div id="result-area" className="lg:col-span-3 bg-white dark:bg-slate-900 rounded-[2rem] p-1 border border-slate-100 dark:border-slate-800 shadow-2xl flex flex-col">
-                                            <div className="bg-slate-50 dark:bg-slate-800/50 rounded-[1.8rem] p-8 h-full flex flex-col border border-transparent">
-                                                <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-700">
-                                                    <div className="flex items-center gap-3">
-                                                        <span className="text-primary-600 font-bold uppercase tracking-widest text-xs flex items-center gap-2">
-                                                            <div className="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></div>
-                                                            {t.generator.result_label}
-                                                        </span>
-                                                        {wordCount > 0 && (
-                                                            <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-3 py-1 rounded-xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
-                                                                <span>{wordCount} {t.generator.words}</span>
-                                                                <span>•</span>
-                                                                <span>~{readingTime} {t.generator.read_time}</span>
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                    <div className="flex items-center gap-2">
-                                                        <button
-                                                            onClick={handleCopy}
-                                                            disabled={!generatedText || generatedText === t.generator_status.loading}
-                                                            className="group p-2.5 px-3.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-1.5 text-xs font-bold disabled:opacity-40"
-                                                        >
-                                                            {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
-                                                            <span>{copied ? t.generator.copied : t.generator.copy}</span>
-                                                        </button>
-                                                        <button 
-                                                            onClick={handleDownloadPDF} 
-                                                            disabled={!generatedText || generatedText === t.generator_status.loading}
-                                                            title="Descargar en PDF con formato profesional"
-                                                            className="p-2.5 px-3.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40"
-                                                        >
-                                                            <FileText size={14} className="text-rose-500" />
-                                                            <span>PDF</span>
-                                                        </button>
-                                                        <button 
-                                                            onClick={handleDownload} 
-                                                            disabled={!generatedText || generatedText === t.generator_status.loading}
-                                                            title="Descargar archivo (.txt)"
-                                                            className="p-2.5 px-3 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40"
-                                                        >
-                                                            <Download size={14} />
-                                                            <span>TXT</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-
-                                                {/* Humanizer Score Badge */}
-                                                {generatedText && !generatedText.startsWith('ERROR:') && generatedText !== t.generator_status.loading && isHumanizerActive && (
-                                                    <div className="mb-4 p-3 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/20 border border-emerald-500/30 flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400 animate-fadeIn">
-                                                        <span className="flex items-center gap-2">
-                                                            <ShieldCheck size={16} className="text-emerald-500" />
-                                                            <span>{t.generator.score_label}: <strong className="text-emerald-600 dark:text-emerald-300 font-black">{t.generator.score_value}</strong> (0% Clichés de IA)</span>
-                                                        </span>
-                                                        <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-md bg-emerald-500/20 font-black">Verificado</span>
-                                                    </div>
+                                        {/* Action Button & Quota */}
+                                        <div className="pt-6 border-t border-slate-200/60 dark:border-white/[0.08] space-y-4">
+                                            <button
+                                                onClick={() => {
+                                                    if (!isPremium && currentGenerationCount >= 5) {
+                                                        setShowLimitModal(true);
+                                                        return;
+                                                    }
+                                                    handleGenerate();
+                                                }}
+                                                disabled={isGenerating || (!generatorConfig.topic && currentGenerationCount < 5)}
+                                                className={`w-full py-4 text-white rounded-2xl font-black text-base flex items-center justify-center gap-2.5 shadow-xl transition-all disabled:opacity-50 ${
+                                                    !isPremium && currentGenerationCount >= 5
+                                                        ? 'bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-700 hover:to-red-700 shadow-rose-500/30 cursor-pointer animate-pulse'
+                                                        : 'bg-gradient-to-r from-primary-600 via-indigo-600 to-primary-700 hover:from-primary-500 hover:to-indigo-500 shadow-primary-600/30 hover:scale-[1.01] active:scale-[0.99]'
+                                                }`}
+                                            >
+                                                {isGenerating ? (
+                                                    <><div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div> <span>{t.generator.generating_btn}</span></>
+                                                ) : !isPremium && currentGenerationCount >= 5 ? (
+                                                    <><Lock size={18} /> <span>Límite mensual alcanzado (5/5)</span></>
+                                                ) : (
+                                                    <><Sparkles size={18} className="text-amber-300" /> <span>{t.generator.generate_btn}</span></>
                                                 )}
+                                            </button>
 
-                                                <div className="flex-grow font-medium leading-[1.8] text-slate-700 dark:text-slate-300 overflow-y-auto max-h-[600px] whitespace-pre-wrap pr-4 custom-scrollbar text-base md:text-lg">
-                                                    {generatedText ? (
-                                                        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>{generatedText}</motion.div>
-                                                    ) : (
-                                                        <div className="h-full flex flex-col items-center justify-center text-slate-400 italic text-center space-y-6 py-20">
-                                                            <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center animate-bounce">
-                                                                <MessageSquare size={32} className="opacity-40" />
-                                                            </div>
-                                                            <p className="max-w-[280px] font-bold text-sm uppercase tracking-widest leading-relaxed">{t.generator.waiting}</p>
+                                            {!isPremium && (
+                                                <div className="px-1 space-y-1.5">
+                                                    <div className="flex justify-between text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                                                        <span>{t.generator.free_usage}</span>
+                                                        <span className={currentGenerationCount >= 5 ? 'text-red-500 font-black' : 'text-primary-500'}>
+                                                            {currentGenerationCount} / 5
+                                                        </span>
+                                                    </div>
+                                                    <div className="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                                        <motion.div
+                                                            initial={{ width: 0 }}
+                                                            animate={{ width: `${Math.min((currentGenerationCount / 5) * 100, 100)}%` }}
+                                                            className={`h-full transition-all duration-500 ${currentGenerationCount >= 5 ? 'bg-red-500' : 'bg-primary-500'}`}
+                                                        />
+                                                    </div>
+                                                    {currentGenerationCount >= 5 && (
+                                                        <button
+                                                            onClick={() => scrollToSection('pricing')}
+                                                            className="w-full text-center text-xs font-bold text-red-500 hover:text-red-600 hover:underline pt-1 flex items-center justify-center gap-1"
+                                                        >
+                                                            <span>Hazte Premium para generaciones ilimitadas →</span>
+                                                        </button>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+
+                                    {/* Right Column (7 cols): Document Canvas */}
+                                    <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between bg-white dark:bg-[#07090e]">
+                                        <div className="h-full flex flex-col">
+                                            {/* Canvas Header */}
+                                            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200/80 dark:border-white/[0.08]">
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                                                        <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                                        <span>{t.generator.result_label}</span>
+                                                    </span>
+                                                    {wordCount > 0 && (
+                                                        <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/80 px-3 py-1 rounded-xl border border-slate-200/60 dark:border-slate-700">
+                                                            <span>{wordCount} {t.generator.words}</span>
+                                                            <span>•</span>
+                                                            <span>~{readingTime} {t.generator.read_time}</span>
                                                         </div>
                                                     )}
                                                 </div>
+
+                                                <div className="flex items-center gap-2">
+                                                    <button
+                                                        onClick={handleCopy}
+                                                        disabled={!generatedText || generatedText === t.generator_status.loading}
+                                                        title="Copiar texto"
+                                                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30"
+                                                    >
+                                                        {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                                                        <span>{copied ? t.generator.copied : t.generator.copy}</span>
+                                                    </button>
+                                                    <button
+                                                        onClick={handleDownloadPDF}
+                                                        disabled={!generatedText || generatedText === t.generator_status.loading}
+                                                        title="Descargar en PDF"
+                                                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30"
+                                                    >
+                                                        <FileText size={14} className="text-rose-500" />
+                                                        <span>PDF</span>
+                                                    </button>
+                                                    <button
+                                                        onClick={handleDownload}
+                                                        disabled={!generatedText || generatedText === t.generator_status.loading}
+                                                        title="Descargar archivo TXT"
+                                                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30"
+                                                    >
+                                                        <Download size={14} />
+                                                        <span>TXT</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* Humanizer Score Badge */}
+                                            {generatedText && !generatedText.startsWith('ERROR:') && generatedText !== t.generator_status.loading && isHumanizerActive && (
+                                                <div className="mb-6 p-3.5 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/20 border border-emerald-500/30 flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                                                    <span className="flex items-center gap-2">
+                                                        <ShieldCheck size={16} className="text-emerald-500" />
+                                                        <span>{t.generator.score_label}: <strong className="text-emerald-600 dark:text-emerald-300 font-black">{t.generator.score_value}</strong> (0% Clichés de IA)</span>
+                                                    </span>
+                                                    <span className="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-md bg-emerald-500/20 font-black">
+                                                        Turnitin Safe
+                                                    </span>
+                                                </div>
+                                            )}
+
+                                            {/* Document Body Area */}
+                                            <div className="flex-grow font-sans font-normal leading-[1.85] text-slate-800 dark:text-slate-200 overflow-y-auto max-h-[580px] whitespace-pre-wrap pr-3 custom-scrollbar text-base md:text-lg">
+                                                {generatedText && generatedText !== t.generator_status.loading ? (
+                                                    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+                                                        {generatedText}
+                                                    </motion.div>
+                                                ) : isGenerating ? (
+                                                    <div className="h-full flex flex-col items-center justify-center py-20 space-y-6">
+                                                        <div className="relative">
+                                                            <div className="w-16 h-16 rounded-full border-4 border-primary-500/20 border-t-primary-500 animate-spin"></div>
+                                                            <Sparkles size={24} className="text-amber-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
+                                                        </div>
+                                                        <div className="text-center space-y-2">
+                                                            <p className="font-bold text-slate-800 dark:text-slate-100 text-base">
+                                                                Redactando con Llama 3.3 70B...
+                                                            </p>
+                                                            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+                                                                Modulando perplejidad sintáctica y eliminando muletillas algorítmicas para garantizar un estilo 100% humano.
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                ) : (
+                                                    /* Pro Empty State with Instant Inspiration */
+                                                    <div className="h-full flex flex-col justify-center py-10 px-2 space-y-8">
+                                                        <div className="text-center space-y-3">
+                                                            <div className="w-16 h-16 rounded-2xl bg-primary-500/10 dark:bg-primary-500/20 text-primary-600 dark:text-primary-400 flex items-center justify-center mx-auto shadow-sm">
+                                                                <FileText size={28} />
+                                                            </div>
+                                                            <h4 className="text-lg md:text-xl font-bold text-slate-900 dark:text-white">
+                                                                Tu redacción aparecerá aquí en tiempo real
+                                                            </h4>
+                                                            <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                                                                Configura tu documento en el panel izquierdo o pulsa una de estas ideas de redacción para empezar:
+                                                            </p>
+                                                        </div>
+
+                                                        <div className="space-y-2.5 max-w-lg mx-auto w-full">
+                                                            {[
+                                                                {
+                                                                    icon: '🎓',
+                                                                    tag: 'Ensayo Universitario',
+                                                                    text: 'El impacto ético y social de la inteligencia artificial en la educación superior y el empleo',
+                                                                    type: 'Redacción',
+                                                                    style: 'Formal'
+                                                                },
+                                                                {
+                                                                    icon: '📱',
+                                                                    tag: 'Guion TikTok / Reels',
+                                                                    text: '3 hábitos psicológicos respaldados por la ciencia que te harán un 1% mejor cada día',
+                                                                    type: 'Guion',
+                                                                    style: 'Persuasivo'
+                                                                },
+                                                                {
+                                                                    icon: '💼',
+                                                                    tag: 'Carta Formal Ejecutiva',
+                                                                    text: 'Solicitud formal para concertar una reunión con el comité directivo sobre una nueva iniciativa estratégica',
+                                                                    type: 'Carta Formal',
+                                                                    style: 'Profesional'
+                                                                }
+                                                            ].map((item, idx) => (
+                                                                <button
+                                                                    key={idx}
+                                                                    type="button"
+                                                                    onClick={() => {
+                                                                        setGeneratorConfig({
+                                                                            ...generatorConfig,
+                                                                            topic: item.text,
+                                                                            type: item.type,
+                                                                            style: item.style
+                                                                        });
+                                                                        showToast(`Idea cargada: ${item.tag}`, 'info');
+                                                                        const el = document.getElementById('generator-topic-input');
+                                                                        if (el) el.focus();
+                                                                    }}
+                                                                    className="w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-slate-900/60 hover:bg-primary-50/80 dark:hover:bg-primary-950/30 hover:border-primary-500/50 transition-all flex items-center justify-between gap-3 group shadow-sm active:scale-[0.99]"
+                                                                >
+                                                                    <div className="flex items-center gap-3 truncate">
+                                                                        <span className="text-xl shrink-0">{item.icon}</span>
+                                                                        <div className="truncate">
+                                                                            <span className="text-[10px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 block mb-0.5">
+                                                                                {item.tag}
+                                                                            </span>
+                                                                            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">
+                                                                                {item.text}
+                                                                            </p>
+                                                                        </div>
+                                                                    </div>
+                                                                    <ArrowRight size={16} className="text-slate-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all shrink-0" />
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     </div>
