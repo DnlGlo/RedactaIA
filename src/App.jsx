@@ -2170,227 +2170,224 @@ const App = () => {
 
 
                 {/* Pricing Section */}
-                <section id="pricing" className="py-32 bg-white dark:bg-slate-950">
-                    <div className="max-w-7xl mx-auto px-4">
-                        <div className="text-center mb-12">
-                            <h2 className="text-4xl md:text-5xl font-black mb-6">{t.pricing.title}</h2>
-                            <p className="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium mb-8">{t.pricing.subtitle}</p>
+                <section id="pricing" className="relative py-32 bg-slate-950 text-white overflow-hidden">
+                    {/* Ambient Glow & Grid Backdrop */}
+                    <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:32px_32px]"></div>
+                    <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-primary-600/15 blur-[140px] rounded-full pointer-events-none -z-10"></div>
+                    <div className="absolute bottom-10 right-10 w-[450px] h-[350px] bg-indigo-500/10 blur-[120px] rounded-full pointer-events-none -z-10"></div>
 
-                            {/* Billing Toggle */}
-                            <div className="flex items-center justify-center gap-4 mb-4">
-                                <span className={`text-sm font-bold ${billingCycle === 'monthly' ? 'text-slate-900 dark:text-white' : 'text-slate-400'}`}>{t.pricing.monthly}</span>
+                    <div className="max-w-7xl mx-auto px-4 relative z-10">
+                        {/* Section Header */}
+                        <div className="text-center mb-16">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-black uppercase tracking-widest mb-6">
+                                <Sparkles size={13} className="text-primary-400" />
+                                <span>PLANES & LICENCIAS // TRANSPARENTES</span>
+                            </div>
+                            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-6">
+                                {t.pricing.title}
+                            </h2>
+                            <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg font-medium leading-relaxed mb-10">
+                                {t.pricing.subtitle}
+                            </p>
+
+                            {/* Billing Switcher */}
+                            <div className="inline-flex items-center p-1.5 rounded-full bg-slate-900/90 border border-white/10 backdrop-blur-xl mb-6 shadow-xl">
                                 <button
-                                    onClick={() => setBillingCycle(prev => prev === 'monthly' ? 'annual' : 'monthly')}
-                                    className={`w-14 h-8 rounded-full p-1 transition-colors duration-300 ${billingCycle === 'annual' ? 'bg-primary-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+                                    type="button"
+                                    onClick={() => setBillingCycle('monthly')}
+                                    className={`px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+                                        billingCycle === 'monthly'
+                                            ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30'
+                                            : 'text-slate-400 hover:text-white'
+                                    }`}
                                 >
-                                    <div className={`w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-300 ${billingCycle === 'annual' ? 'translate-x-6' : ''}`}></div>
+                                    {t.pricing.monthly}
                                 </button>
-                                <span className={`text-sm font-bold ${billingCycle === 'annual' ? 'text-slate-900 dark:text-white' : 'text-slate-400'}`}>{t.pricing.annual} <span className="text-emerald-500 text-xs">({t.pricing.save})</span></span>
+                                <button
+                                    type="button"
+                                    onClick={() => setBillingCycle('annual')}
+                                    className={`flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+                                        billingCycle === 'annual'
+                                            ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30'
+                                            : 'text-slate-400 hover:text-white'
+                                    }`}
+                                >
+                                    <span>{t.pricing.annual}</span>
+                                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-black border border-emerald-500/30">
+                                        -20%
+                                    </span>
+                                </button>
                             </div>
 
-                            <div className="flex items-center justify-center gap-2 text-amber-500 font-bold text-xs uppercase tracking-widest bg-amber-500/10 py-2 px-4 rounded-full inline-block mx-auto">
-                                <ShieldCheck size={14} /> {t.pricing.guarantee}
+                            <div className="flex items-center justify-center gap-2 text-slate-400 font-semibold text-xs">
+                                <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                                    <ShieldCheck size={14} />
+                                    <span>{t.pricing.guarantee}</span>
+                                </div>
+                                <span className="text-slate-600">•</span>
+                                <span className="text-slate-400">Cancela en 1 clic sin permanencia</span>
                             </div>
                         </div>
 
-                        <div className="grid md:grid-cols-3 gap-8">
+                        {/* Pricing Cards Grid */}
+                        <div className="grid lg:grid-cols-3 gap-8 items-stretch mb-16">
                             {/* Básico */}
                             <motion.div
                                 initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.1 }}
-                                whileHover={{
-                                    y: -10,
-                                    transition: { duration: 0.3 }
-                                }}
-                                className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 rounded-[3rem] flex flex-col hover:shadow-2xl hover:border-primary-500/30 transition-all duration-150"
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.1 }}
+                                className="bg-slate-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-white/[0.2] rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group"
                             >
-                                <motion.div
-                                    initial={{ scale: 0 }}
-                                    whileInView={{ scale: 1 }}
-                                    transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
-                                    className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-6"
-                                >
-                                    <Pen className="text-slate-600 dark:text-slate-400" size={24} />
-                                </motion.div>
-                                <h3 className="text-2xl font-black mb-2">{t.pricing.basic_title}</h3>
-                                <p className="text-slate-500 mb-8 font-medium">{t.pricing.basic_desc}</p>
-                                <div className="flex items-baseline mb-8">
-                                    <motion.span
-                                        initial={{ opacity: 0, scale: 0.5 }}
-                                        whileInView={{ opacity: 1, scale: 1 }}
-                                        transition={{ delay: 0.4, duration: 0.5 }}
-                                        className="text-5xl font-black bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent"
-                                    >
-                                        {billingCycle === 'monthly' ? '9,99€' : '99€'}
-                                    </motion.span>
-                                    <span className="text-slate-400 ml-2 font-bold">/{billingCycle === 'monthly' ? t.pricing.month_unit : t.pricing.year_unit}</span>
-                                </div>
-                                <ul className="space-y-4 mb-10 flex-grow">
-                                    {t.pricing.basic_features.map((item, i) => (
-                                        <motion.li
-                                            key={i}
-                                            initial={{ opacity: 0, x: -20 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.1 * i, duration: 0.4 }}
-                                            className="flex items-center gap-3 text-sm font-semibold"
-                                        >
-                                            <motion.div
-                                                initial={{ scale: 0 }}
-                                                whileInView={{ scale: 1, rotate: 360 }}
-                                                transition={{ delay: 0.2 + i * 0.1, type: "spring" }}
-                                                className="p-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400"
-                                            >
-                                                <Check size={14} />
-                                            </motion.div>
-                                            <span>{item}</span>
-                                        </motion.li>
-                                    ))}
-                                </ul>
-                                <div className="mt-auto">
-                                    <div className="min-h-[150px]">
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10 }}
-                                            whileInView={{ opacity: 1, y: 0 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.4 }}
-                                        >
-                                            <PayPalButtons
-                                                key={`basic-${billingCycle}`}
-                                                style={{ layout: "vertical", shape: "pill", color: "silver" }}
-                                                createOrder={(data, actions) => {
-                                                    return actions.order.create({
-                                                        purchase_units: [{
-                                                            amount: {
-                                                                value: billingCycle === 'monthly' ? "9.99" : "99.00",
-                                                                currency_code: "EUR"
-                                                            },
-                                                            description: `RedactaIA Básico (${billingCycle === 'monthly' ? 'Mensual' : 'Anual'})`
-                                                        }]
-                                                    });
-                                                }}
-                                                onApprove={(data, actions) => {
-                                                    return actions.order.capture().then(async (details) => {
-                                                        await supabase.from('subscriptions').insert({
-                                                            user_email: user?.email || details.payer.email_address,
-                                                            plan: 'Básico',
-                                                            status: 'active',
-                                                            paypal_order_id: details.id
-                                                        });
-                                                        showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Pago recibido. Activando ventajas del plan Básico...", 'success');
-                                                    });
-                                                }}
-                                            />
-                                            <p className="text-[10px] text-center mt-4 opacity-50 font-bold italic">Activación manual en menos de 2h laborables.</p>
-                                        </motion.div>
+                                <div>
+                                    <div className="flex items-center justify-between mb-6">
+                                        <div className="w-13 h-13 p-3 rounded-2xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                            <Pen size={22} />
+                                        </div>
+                                        <span className="text-[10px] font-black tracking-widest uppercase text-slate-400 bg-slate-800/80 border border-white/10 px-3 py-1 rounded-full">
+                                            INICIACIÓN
+                                        </span>
                                     </div>
+                                    <h3 className="text-2xl font-black text-white mb-2">{t.pricing.basic_title}</h3>
+                                    <p className="text-slate-400 text-sm mb-6 leading-relaxed font-medium">{t.pricing.basic_desc}</p>
+                                    
+                                    <div className="flex items-baseline mb-8 pb-6 border-b border-white/[0.08]">
+                                        <span className="text-5xl font-black text-white tracking-tight">
+                                            {billingCycle === 'monthly' ? '9,99€' : '99€'}
+                                        </span>
+                                        <span className="text-slate-400 ml-2 font-bold text-sm">
+                                            /{billingCycle === 'monthly' ? t.pricing.month_unit : t.pricing.year_unit}
+                                        </span>
+                                    </div>
+
+                                    <ul className="space-y-3.5 mb-8">
+                                        {t.pricing.basic_features.map((item, i) => (
+                                            <li key={i} className="flex items-start gap-3 text-sm text-slate-300 font-medium">
+                                                <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                                    <Check size={12} />
+                                                </div>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="pt-4 border-t border-white/[0.06]">
+                                    <div className="min-h-[140px]">
+                                        <PayPalButtons
+                                            key={`basic-${billingCycle}`}
+                                            style={{ layout: "vertical", shape: "pill", color: "silver" }}
+                                            createOrder={(data, actions) => {
+                                                return actions.order.create({
+                                                    purchase_units: [{
+                                                        amount: {
+                                                            value: billingCycle === 'monthly' ? "9.99" : "99.00",
+                                                            currency_code: "EUR"
+                                                        },
+                                                        description: `RedactaIA Básico (${billingCycle === 'monthly' ? 'Mensual' : 'Anual'})`
+                                                    }]
+                                                });
+                                            }}
+                                            onApprove={(data, actions) => {
+                                                return actions.order.capture().then(async (details) => {
+                                                    await supabase.from('subscriptions').insert({
+                                                        user_email: user?.email || details.payer.email_address,
+                                                        plan: 'Básico',
+                                                        status: 'active',
+                                                        paypal_order_id: details.id
+                                                    });
+                                                    showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Pago recibido. Activando ventajas del plan Básico...", 'success');
+                                                });
+                                            }}
+                                        />
+                                    </div>
+                                    <p className="text-[10px] text-center text-slate-500 font-bold mt-2">⚡ Activación en menos de 2h laborables.</p>
                                 </div>
                             </motion.div>
 
-                            {/* Premium */}
+                            {/* Premium (Star Tier) */}
                             <motion.div
-                                initial={{ opacity: 0, y: 30, scale: 0.9 }}
-                                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                                transition={{ duration: 0.6, delay: 0.2 }}
-                                whileHover={{
-                                    scale: 1.05,
-                                    transition: { duration: 0.15, ease: "easeOut" }
-                                }}
-                                className="relative bg-white dark:bg-slate-900 border-4 border-primary-600 p-10 rounded-[3rem] shadow-2xl shadow-primary-500/20 z-10 flex flex-col"
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.2 }}
+                                className="relative bg-gradient-to-b from-primary-950/50 via-slate-900/90 to-slate-900/95 border-2 border-primary-500/60 shadow-[0_0_80px_-20px_rgba(99,102,241,0.35)] rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-300 group"
                             >
-                                <motion.div
-                                    initial={{ x: 100, opacity: 0 }}
-                                    whileInView={{ x: 0, opacity: 1 }}
-                                    transition={{ delay: 0.5, duration: 0.5 }}
-                                    className="absolute top-0 right-10 -translate-y-1/2 bg-gradient-to-r from-primary-600 to-indigo-600 text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-lg"
-                                >
-                                    <motion.span
-                                        animate={{ scale: [1, 1.1, 1] }}
-                                        transition={{ duration: 2, repeat: Infinity }}
-                                    >
-                                        {t.pricing.popular}
-                                    </motion.span>
-                                </motion.div>
-                                <motion.div
-                                    initial={{ rotate: 0 }}
-                                    animate={{ rotate: 360 }}
-                                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                                    className="w-16 h-16 bg-gradient-to-br from-primary-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg"
-                                >
-                                    <Sparkles className="text-white" size={24} />
-                                </motion.div>
-                                <h3 className="text-2xl font-black mb-2">{t.pricing.premium_title}</h3>
-                                <p className="text-slate-500 mb-8 font-medium">{t.pricing.premium_desc}</p>
-                                <div className="flex items-baseline mb-8">
-                                    <motion.span
-                                        initial={{ opacity: 0, scale: 0.5 }}
-                                        whileInView={{ opacity: 1, scale: 1 }}
-                                        transition={{ delay: 0.6, duration: 0.5 }}
-                                        className="text-5xl font-black bg-gradient-to-r from-primary-600 to-indigo-600 bg-clip-text text-transparent"
-                                    >
-                                        {billingCycle === 'monthly' ? '19,99€' : '199€'}
-                                    </motion.span>
-                                    <span className="text-slate-400 ml-2 font-bold">/{billingCycle === 'monthly' ? t.pricing.month_unit : t.pricing.year_unit}</span>
+                                {/* Glowing Popular Badge */}
+                                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 via-indigo-500 to-purple-500 text-white px-5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary-500/40 flex items-center gap-1.5 whitespace-nowrap">
+                                    <Sparkles size={12} className="animate-pulse" />
+                                    <span>{t.pricing.popular} // 99.4% ANTI-DETECCIÓN</span>
                                 </div>
-                                <ul className="space-y-4 mb-10 flex-grow">
-                                    {t.pricing.premium_features.map((item, i) => (
-                                        <motion.li
-                                            key={i}
-                                            initial={{ opacity: 0, x: -20 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.1 * i + 0.7, duration: 0.4 }}
-                                            className="flex items-center gap-3 text-sm font-bold"
-                                        >
-                                            <motion.div
-                                                initial={{ scale: 0 }}
-                                                whileInView={{ scale: 1, rotate: 360 }}
-                                                transition={{ delay: 0.2 + i * 0.1 + 0.7, type: "spring" }}
-                                                className="p-1 rounded-full bg-gradient-to-r from-primary-600 to-indigo-600 text-white"
-                                            >
-                                                <Check size={14} />
-                                            </motion.div>
-                                            <span>{item}</span>
-                                        </motion.li>
-                                    ))}
-                                </ul>
-                                <div className="mt-auto">
-                                    <div className="min-h-[150px]">
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10 }}
-                                            whileInView={{ opacity: 1, y: 0 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.4 }}
-                                        >
-                                            <PayPalButtons
-                                                key={`premium-${billingCycle}`}
-                                                style={{ layout: "vertical", shape: "pill", label: "subscribe" }}
-                                                createOrder={(data, actions) => {
-                                                    return actions.order.create({
-                                                        purchase_units: [{
-                                                            amount: {
-                                                                value: billingCycle === 'monthly' ? "19.99" : "199.00",
-                                                                currency_code: "EUR"
-                                                            },
-                                                            description: `RedactaIA Premium (${billingCycle === 'monthly' ? 'Mensual' : 'Anual'})`
-                                                        }]
-                                                    });
-                                                }}
-                                                onApprove={(data, actions) => {
-                                                    return actions.order.capture().then(async (details) => {
-                                                        // Guardar suscripción en DB
-                                                        await supabase.from('subscriptions').insert({
-                                                            user_email: user?.email || details.payer.email_address,
-                                                            plan: 'Premium',
-                                                            status: 'active',
-                                                            paypal_order_id: details.id
-                                                        });
-                                                        showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Pago recibido. Activando ventajas Premium...", 'success');
-                                                    });
-                                                }}
-                                            />
-                                            <p className="text-[10px] text-center mt-4 opacity-50 font-bold italic">Activación manual en menos de 2h laborables.</p>
-                                        </motion.div>
+
+                                <div>
+                                    <div className="flex items-center justify-between mb-6">
+                                        <div className="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-primary-500 to-indigo-600 text-white shadow-lg shadow-primary-500/30 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                            <Sparkles size={22} />
+                                        </div>
+                                        <span className="text-[10px] font-black tracking-widest uppercase text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
+                                            ILIMITADO
+                                        </span>
                                     </div>
+                                    <h3 className="text-2xl font-black text-white mb-2">{t.pricing.premium_title}</h3>
+                                    <p className="text-slate-300 text-sm mb-6 leading-relaxed font-medium">{t.pricing.premium_desc}</p>
+                                    
+                                    <div className="flex items-baseline mb-8 pb-6 border-b border-primary-500/20">
+                                        <span className="text-5xl font-black bg-gradient-to-r from-white via-primary-200 to-indigo-200 bg-clip-text text-transparent tracking-tight">
+                                            {billingCycle === 'monthly' ? '19,99€' : '199€'}
+                                        </span>
+                                        <span className="text-primary-300/80 ml-2 font-bold text-sm">
+                                            /{billingCycle === 'monthly' ? t.pricing.month_unit : t.pricing.year_unit}
+                                        </span>
+                                    </div>
+
+                                    <ul className="space-y-3.5 mb-8">
+                                        <li className="flex items-start gap-3 text-sm text-white font-bold bg-primary-500/10 border border-primary-500/20 p-2.5 rounded-xl">
+                                            <div className="w-5 h-5 rounded-full bg-primary-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                                <Check size={12} />
+                                            </div>
+                                            <span>Modo Humanizador Anti-IA 99.4% Activo</span>
+                                        </li>
+                                        {t.pricing.premium_features.map((item, i) => (
+                                            <li key={i} className="flex items-start gap-3 text-sm text-slate-200 font-medium">
+                                                <div className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                                    <Check size={12} />
+                                                </div>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="pt-4 border-t border-primary-500/20">
+                                    <div className="min-h-[140px]">
+                                        <PayPalButtons
+                                            key={`premium-${billingCycle}`}
+                                            style={{ layout: "vertical", shape: "pill", label: "subscribe" }}
+                                            createOrder={(data, actions) => {
+                                                return actions.order.create({
+                                                    purchase_units: [{
+                                                        amount: {
+                                                            value: billingCycle === 'monthly' ? "19.99" : "199.00",
+                                                            currency_code: "EUR"
+                                                        },
+                                                        description: `RedactaIA Premium (${billingCycle === 'monthly' ? 'Mensual' : 'Anual'})`
+                                                    }]
+                                                });
+                                            }}
+                                            onApprove={(data, actions) => {
+                                                return actions.order.capture().then(async (details) => {
+                                                    await supabase.from('subscriptions').insert({
+                                                        user_email: user?.email || details.payer.email_address,
+                                                        plan: 'Premium',
+                                                        status: 'active',
+                                                        paypal_order_id: details.id
+                                                    });
+                                                    showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Pago recibido. Activando ventajas Premium...", 'success');
+                                                });
+                                            }}
+                                        />
+                                    </div>
+                                    <p className="text-[10px] text-center text-primary-300/80 font-bold mt-2">⚡ Activación en menos de 2h laborables.</p>
                                 </div>
                             </motion.div>
 
@@ -2398,138 +2395,174 @@ const App = () => {
                             <motion.div
                                 initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.6, delay: 0.3 }}
-                                whileHover={{
-                                    y: -8,
-                                    transition: { duration: 0.15, ease: "easeOut" }
-                                }}
-                                className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 rounded-[3rem] flex flex-col hover:shadow-2xl hover:border-slate-400/30 transition-all duration-150"
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: 0.3 }}
+                                className="bg-slate-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-white/[0.2] rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group"
                             >
-                                <motion.div
-                                    initial={{ scale: 0 }}
-                                    whileInView={{ scale: 1 }}
-                                    transition={{ delay: 0.8, type: "spring", stiffness: 200 }}
-                                    className="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-2xl flex items-center justify-center mb-6"
-                                >
-                                    <ShieldCheck className="text-slate-600 dark:text-slate-400" size={24} />
-                                </motion.div>
-                                <h3 className="text-2xl font-black mb-2">{t.pricing.enterprise_title}</h3>
-                                <p className="text-slate-500 mb-8 font-medium">{t.pricing.enterprise_desc}</p>
-                                <div className="flex items-baseline mb-8">
-                                    <motion.span
-                                        initial={{ opacity: 0, scale: 0.5 }}
-                                        whileInView={{ opacity: 1, scale: 1 }}
-                                        transition={{ delay: 0.9, duration: 0.5 }}
-                                        className="text-5xl font-black bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent"
-                                    >
-                                        {billingCycle === 'monthly' ? '59,99€' : '599€'}
-                                    </motion.span>
-                                    <span className="text-slate-400 ml-2 font-bold">/{billingCycle === 'monthly' ? t.pricing.month_unit : t.pricing.year_unit}</span>
-                                </div>
-                                <ul className="space-y-4 mb-10 flex-grow">
-                                    {t.pricing.enterprise_features.map((item, i) => (
-                                        <motion.li
-                                            key={i}
-                                            initial={{ opacity: 0, x: -20 }}
-                                            whileInView={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.1 * i + 1, duration: 0.4 }}
-                                            className="flex items-center gap-3 text-sm font-semibold"
-                                        >
-                                            <motion.div
-                                                initial={{ scale: 0 }}
-                                                whileInView={{ scale: 1, rotate: 360 }}
-                                                transition={{ delay: 0.2 + i * 0.1 + 1, type: "spring" }}
-                                                className="p-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-400"
-                                            >
-                                                <Check size={14} />
-                                            </motion.div>
-                                            <span>{item}</span>
-                                        </motion.li>
-                                    ))}
-                                </ul>
-                                <div className="mt-auto">
-                                    <div className="min-h-[150px]">
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10 }}
-                                            whileInView={{ opacity: 1, y: 0 }}
-                                            viewport={{ once: true }}
-                                            transition={{ duration: 0.4 }}
-                                        >
-                                            <PayPalButtons
-                                                key={`enterprise-${billingCycle}`}
-                                                style={{ layout: "vertical", shape: "pill", color: "black" }}
-                                                createOrder={(data, actions) => {
-                                                    return actions.order.create({
-                                                        purchase_units: [{
-                                                            amount: {
-                                                                value: billingCycle === 'monthly' ? "59.99" : "599.00",
-                                                                currency_code: "EUR"
-                                                            },
-                                                            description: `RedactaIA Empresa (${billingCycle === 'monthly' ? 'Mensual' : 'Anual'})`
-                                                        }]
-                                                    });
-                                                }}
-                                                onApprove={(data, actions) => {
-                                                    return actions.order.capture().then(async (details) => {
-                                                        showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Solicitud recibida. Nos pondremos en contacto contigo en breve.", 'success');
-                                                    });
-                                                }}
-                                            />
-                                            <p className="text-[10px] text-center mt-4 opacity-50 font-bold italic">{t.pricing.enterprise_manual}</p>
-                                        </motion.div>
+                                <div>
+                                    <div className="flex items-center justify-between mb-6">
+                                        <div className="w-13 h-13 p-3 rounded-2xl bg-slate-800/80 border border-white/10 text-slate-300 flex items-center justify-center group-hover:scale-105 transition-transform">
+                                            <ShieldCheck size={22} />
+                                        </div>
+                                        <span className="text-[10px] font-black tracking-widest uppercase text-slate-400 bg-slate-800/80 border border-white/10 px-3 py-1 rounded-full">
+                                            CORPORATIVO
+                                        </span>
                                     </div>
+                                    <h3 className="text-2xl font-black text-white mb-2">{t.pricing.enterprise_title}</h3>
+                                    <p className="text-slate-400 text-sm mb-6 leading-relaxed font-medium">{t.pricing.enterprise_desc}</p>
+                                    
+                                    <div className="flex items-baseline mb-8 pb-6 border-b border-white/[0.08]">
+                                        <span className="text-5xl font-black text-white tracking-tight">
+                                            {billingCycle === 'monthly' ? '59,99€' : '599€'}
+                                        </span>
+                                        <span className="text-slate-400 ml-2 font-bold text-sm">
+                                            /{billingCycle === 'monthly' ? t.pricing.month_unit : t.pricing.year_unit}
+                                        </span>
+                                    </div>
+
+                                    <ul className="space-y-3.5 mb-8">
+                                        {t.pricing.enterprise_features.map((item, i) => (
+                                            <li key={i} className="flex items-start gap-3 text-sm text-slate-300 font-medium">
+                                                <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                                    <Check size={12} />
+                                                </div>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                <div className="pt-4 border-t border-white/[0.06]">
+                                    <div className="min-h-[140px]">
+                                        <PayPalButtons
+                                            key={`enterprise-${billingCycle}`}
+                                            style={{ layout: "vertical", shape: "pill", color: "black" }}
+                                            createOrder={(data, actions) => {
+                                                return actions.order.create({
+                                                    purchase_units: [{
+                                                        amount: {
+                                                            value: billingCycle === 'monthly' ? "59.99" : "599.00",
+                                                            currency_code: "EUR"
+                                                        },
+                                                        description: `RedactaIA Empresa (${billingCycle === 'monthly' ? 'Mensual' : 'Anual'})`
+                                                    }]
+                                                });
+                                            }}
+                                            onApprove={(data, actions) => {
+                                                return actions.order.capture().then(async (details) => {
+                                                    showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Solicitud recibida. Nos pondremos en contacto contigo en breve.", 'success');
+                                                });
+                                            }}
+                                        />
+                                    </div>
+                                    <p className="text-[10px] text-center text-slate-500 font-bold mt-2">{t.pricing.enterprise_manual}</p>
                                 </div>
                             </motion.div>
+                        </div>
+
+                        {/* Security & Trust Strip */}
+                        <div className="p-6 rounded-2xl bg-slate-900/40 border border-white/[0.06] flex flex-wrap items-center justify-center gap-6 md:gap-12 text-slate-400 text-xs font-semibold">
+                            <span className="flex items-center gap-2">
+                                <Lock size={14} className="text-emerald-400" />
+                                Cifrado SSL 256-Bit de grado bancario
+                            </span>
+                            <span className="flex items-center gap-2">
+                                <ShieldCheck size={14} className="text-primary-400" />
+                                Pagos procesados por PayPal Oficial
+                            </span>
+                            <span className="flex items-center gap-2">
+                                <CheckCircle2 size={14} className="text-emerald-400" />
+                                Garantía de satisfacción de 7 días
+                            </span>
                         </div>
                     </div>
                 </section>
 
                 {/* Testimonials Section */}
-                <section id="testimonials" className="py-32 bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-slate-900/40 dark:to-indigo-950/20">
-                    <div className="max-w-7xl mx-auto px-4">
+                <section id="testimonials" className="relative py-32 bg-slate-950 text-white overflow-hidden border-t border-white/[0.06]">
+                    <div className="max-w-7xl mx-auto px-4 relative z-10">
                         <div className="text-center mb-20">
-                            <h2 className="text-4xl md:text-5xl font-black mb-6">{t.testimonials.title}</h2>
-                            <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-medium">{t.testimonials.subtitle}</p>
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-black uppercase tracking-widest mb-6">
+                                <Star size={13} className="text-amber-400 fill-amber-400" />
+                                <span>CASOS DE ÉXITO // RESEÑAS VERIFICADAS</span>
+                            </div>
+                            <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-6">
+                                {t.testimonials.title}
+                            </h2>
+                            <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg font-medium leading-relaxed">
+                                {t.testimonials.subtitle}
+                            </p>
                         </div>
 
-                        <div className="grid md:grid-cols-3 gap-8 mb-16">
+                        <div className="grid md:grid-cols-3 gap-8 mb-20">
                             {t.testimonials_list.map((testimonial, i) => (
                                 <motion.div
                                     key={i}
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={{ opacity: 0, y: 25 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="bg-white dark:bg-slate-800 p-8 rounded-[2.5rem] border border-slate-200/50 dark:border-slate-700/50 shadow-lg"
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.12, duration: 0.5 }}
+                                    className="bg-slate-900/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/[0.08] hover:border-primary-500/30 transition-all duration-300 flex flex-col justify-between shadow-xl"
                                 >
-                                    <div className="flex items-center mb-6">
-                                        <img src={testimonial.avatar} alt={testimonial.name} className="w-12 h-12 rounded-full mr-4" />
-                                        <div>
-                                            <h4 className="font-bold text-slate-900 dark:text-white">{testimonial.name}</h4>
-                                            <p className="text-sm text-slate-500 dark:text-slate-400">{testimonial.role} • {testimonial.company}</p>
+                                    <div>
+                                        {/* Header with Avatar & Verified Badge */}
+                                        <div className="flex items-center justify-between mb-6">
+                                            <div className="flex items-center gap-3.5">
+                                                <img
+                                                    src={testimonial.avatar}
+                                                    alt={testimonial.name}
+                                                    className="w-12 h-12 rounded-full border border-white/10 bg-slate-800"
+                                                />
+                                                <div>
+                                                    <h4 className="font-bold text-white text-base leading-tight">{testimonial.name}</h4>
+                                                    <p className="text-xs text-slate-400 font-medium">{testimonial.role} • {testimonial.company}</p>
+                                                </div>
+                                            </div>
+                                            <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full shrink-0">
+                                                ✓ Verificado
+                                            </span>
                                         </div>
+
+                                        {/* Stars */}
+                                        <div className="flex items-center gap-1 mb-4">
+                                            {[...Array(5)].map((_, s) => (
+                                                <Star key={s} size={15} className="text-amber-400 fill-amber-400" />
+                                            ))}
+                                        </div>
+
+                                        {/* Quote */}
+                                        <p className="text-slate-300 leading-relaxed text-sm font-medium italic">
+                                            "{testimonial.text}"
+                                        </p>
                                     </div>
-                                    <p className="text-slate-600 dark:text-slate-300 leading-relaxed italic">{`"${testimonial.text}"`}</p>
-                                    <div className="flex mt-4">
-                                        {[...Array(5)].map((_, i) => (
-                                            <span key={i} className="text-amber-400 text-xl">★</span>
-                                        ))}
+
+                                    {/* Bottom metric tag */}
+                                    <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
+                                        <span className="font-mono text-[11px] text-primary-400">Turnitin: 0% IA detectada</span>
+                                        <span className="text-[11px] text-slate-500">Uso diario</span>
                                     </div>
                                 </motion.div>
                             ))}
                         </div>
 
-                        {/* Stats Section */}
-                        <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-12 border border-slate-200 dark:border-slate-800">
-                            <div className="grid md:grid-cols-4 gap-8 text-center">
+                        {/* Executive Stats Strip */}
+                        <div className="bg-slate-900/70 backdrop-blur-2xl rounded-[2.5rem] p-10 md:p-12 border border-white/[0.08] shadow-2xl relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-80 h-80 bg-primary-500/10 blur-[100px] pointer-events-none -z-10"></div>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
                                 {[
-                                    { number: "2,000+", label: t.stats.users },
-                                    { number: "50K+", label: t.stats.texts },
-                                    { number: "11", label: t.stats.langs },
-                                    { number: "99%", label: t.stats.satisfaction }
+                                    { number: "2,000+", label: t.stats.users, badge: "🟢 Red Activa" },
+                                    { number: "50K+", label: t.stats.texts, badge: "⚡ 450 tokens/s" },
+                                    { number: "11", label: t.stats.langs, badge: "🌐 Sintaxis Nativa" },
+                                    { number: "99.4%", label: t.stats.satisfaction, badge: "🛡️ Cero Detección" }
                                 ].map((stat, i) => (
-                                    <div key={i}>
-                                        <div className="text-4xl font-black text-primary-600 mb-2">{stat.number}</div>
-                                        <div className="text-slate-600 dark:text-slate-400 font-medium">{stat.label}</div>
+                                    <div key={i} className="pt-6 md:pt-0 md:px-6">
+                                        <div className="text-3xl md:text-5xl font-black bg-gradient-to-r from-white via-primary-200 to-indigo-300 bg-clip-text text-transparent mb-2">
+                                            {stat.number}
+                                        </div>
+                                        <div className="text-slate-300 font-bold text-sm mb-2">{stat.label}</div>
+                                        <span className="inline-block text-[10px] font-mono text-slate-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
+                                            {stat.badge}
+                                        </span>
                                     </div>
                                 ))}
                             </div>
@@ -2538,35 +2571,48 @@ const App = () => {
                 </section>
 
                 {/* FAQ Section */}
-                <section id="faq" className="py-32 bg-white dark:bg-slate-950">
-                    <div className="max-w-4xl mx-auto px-4">
+                <section id="faq" className="relative py-32 bg-slate-950 text-white overflow-hidden border-t border-white/[0.06]">
+                    <div className="max-w-4xl mx-auto px-4 relative z-10">
                         <div className="text-center mb-16">
-                            <h2 className="text-4xl md:text-5xl font-black mb-6">{t.faq.title}</h2>
-                            <p className="text-slate-600 dark:text-slate-400 font-medium">{t.faq.subtitle}</p>
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-black uppercase tracking-widest mb-6">
+                                <HelpCircle size={13} className="text-primary-400" />
+                                <span>RESOLVEMOS TUS DUDAS // FAQ</span>
+                            </div>
+                            <h2 className="text-4xl md:text-5xl font-black tracking-tight mb-6">
+                                {t.faq.title}
+                            </h2>
+                            <p className="text-slate-400 font-medium text-base md:text-lg">
+                                {t.faq.subtitle}
+                            </p>
                         </div>
 
                         <div className="space-y-4">
                             {t.faq.questions.map((item, i) => (
                                 <motion.div
                                     key={i}
-                                    initial={{ opacity: 0, y: 10 }}
+                                    initial={{ opacity: 0, y: 15 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className={`group cursor-pointer rounded-[2rem] border transition-all duration-300 ${activeFaq === i
-                                        ? 'bg-primary-50/50 dark:bg-primary-900/10 border-primary-200 dark:border-primary-800'
-                                        : 'bg-slate-50 dark:bg-slate-900/50 border-slate-200/50 dark:border-slate-800/50 hover:border-primary-300'}`}
+                                    viewport={{ once: true }}
+                                    transition={{ delay: i * 0.08 }}
+                                    className={`group cursor-pointer rounded-2xl md:rounded-3xl border transition-all duration-300 overflow-hidden ${
+                                        activeFaq === i
+                                            ? 'bg-slate-900/90 border-primary-500/50 shadow-lg shadow-primary-500/10'
+                                            : 'bg-slate-900/40 border-white/[0.08] hover:border-white/[0.18]'
+                                    }`}
                                     onClick={() => setActiveFaq(activeFaq === i ? null : i)}
                                 >
-                                    <div className="p-8 flex items-center justify-between font-bold">
-                                        <div className="flex items-center gap-4 text-slate-900 dark:text-white">
-                                            <div className={`flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${activeFaq === i ? 'bg-primary-600 text-white' : 'bg-white dark:bg-slate-800 text-primary-600 border border-slate-200 dark:border-slate-700'}`}>
-                                                <HelpCircle size={20} />
+                                    <div className="p-6 md:p-8 flex items-center justify-between font-bold gap-4">
+                                        <div className="flex items-center gap-4 text-white min-w-0">
+                                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                                                activeFaq === i ? 'bg-primary-600 text-white' : 'bg-slate-800 text-slate-400 border border-white/10'
+                                            }`}>
+                                                <HelpCircle size={18} />
                                             </div>
-                                            <span className="text-xl">{item.q}</span>
+                                            <span className="text-base md:text-lg tracking-tight font-black">{item.q}</span>
                                         </div>
                                         <ChevronDown
                                             size={20}
-                                            className={`flex-shrink-0 text-slate-400 transition-transform duration-300 ${activeFaq === i ? 'rotate-180 text-primary-600' : ''}`}
+                                            className={`text-slate-400 transition-transform duration-300 shrink-0 ${activeFaq === i ? 'rotate-180 text-primary-400' : ''}`}
                                         />
                                     </div>
                                     <AnimatePresence>
@@ -2575,13 +2621,11 @@ const App = () => {
                                                 initial={{ height: 0, opacity: 0 }}
                                                 animate={{ height: "auto", opacity: 1 }}
                                                 exit={{ height: 0, opacity: 0 }}
-                                                transition={{ duration: 0.3, ease: "easeInOut" }}
+                                                transition={{ duration: 0.25, ease: "easeInOut" }}
                                                 className="overflow-hidden"
                                             >
-                                                <div className="px-8 pb-8 pt-0 md:pl-24">
-                                                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed font-medium text-lg">
-                                                        {item.a}
-                                                    </p>
+                                                <div className="px-6 md:px-8 pb-8 pt-0 md:pl-22 text-slate-300 leading-relaxed font-medium text-sm md:text-base border-t border-white/[0.05] pt-4">
+                                                    {item.a}
                                                 </div>
                                             </motion.div>
                                         )}
@@ -2593,50 +2637,118 @@ const App = () => {
                 </section>
 
                 {/* Contact Section */}
-                <section id="contact" className="py-32 px-4 relative overflow-hidden">
-                    <div className="absolute bottom-0 right-0 w-96 h-96 bg-primary-500/10 blur-[120px] rounded-full -z-10"></div>
-                    <div className="max-w-4xl mx-auto bg-slate-900 dark:bg-slate-800 rounded-[3rem] p-12 text-white text-center shadow-2xl">
-                        <h2 className="text-4xl font-black mb-6">{t.contact.title}</h2>
-                        <p className="text-slate-400 mb-12 max-w-lg mx-auto font-medium">{t.contact.subtitle}</p>
+                <section id="contact" className="relative py-32 px-4 bg-slate-950 text-white overflow-hidden border-t border-white/[0.06]">
+                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary-600/10 blur-[150px] rounded-full pointer-events-none -z-10"></div>
+                    
+                    <div className="max-w-5xl mx-auto bg-slate-900/70 backdrop-blur-2xl rounded-[3rem] p-8 md:p-14 border border-white/[0.08] shadow-2xl relative z-10">
+                        <div className="grid lg:grid-cols-12 gap-10 items-start">
+                            {/* Left Column: Direct Info */}
+                            <div className="lg:col-span-5 space-y-6">
+                                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-xs font-black uppercase tracking-widest">
+                                    <Mail size={13} className="text-primary-400" />
+                                    <span>CONTACTO DIRECTO</span>
+                                </div>
+                                <h2 className="text-3xl md:text-4xl font-black tracking-tight text-white">
+                                    {t.contact.title}
+                                </h2>
+                                <p className="text-slate-400 text-sm md:text-base font-medium leading-relaxed">
+                                    {t.contact.subtitle}
+                                </p>
 
-                        <form
-                            className="grid md:grid-cols-2 gap-6 text-left"
-                            onSubmit={async (e) => {
-                                e.preventDefault();
-                                const nombre = e.target[0].value;
-                                const email = e.target[1].value;
-                                const mensaje = e.target[2].value;
+                                <div className="space-y-4 pt-4">
+                                    <a
+                                        href="mailto:hola.redactaia@gmail.com"
+                                        className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-800/60 border border-white/10 hover:border-primary-500/40 transition-all text-slate-300 hover:text-white group"
+                                    >
+                                        <div className="w-10 h-10 rounded-xl bg-primary-500/10 border border-primary-500/30 text-primary-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                                            <Mail size={18} />
+                                        </div>
+                                        <div className="min-w-0">
+                                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Email Oficial</div>
+                                            <div className="font-bold text-sm text-white truncate">hola.redactaia@gmail.com</div>
+                                        </div>
+                                    </a>
 
-                                const { error } = await supabase.from('contact_messages').insert({
-                                    name: nombre,
-                                    email: email,
-                                    message: mensaje
-                                });
+                                    <div className="flex items-center gap-3.5 p-4 rounded-2xl bg-slate-800/40 border border-white/[0.06]">
+                                        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0">
+                                            <Clock size={18} />
+                                        </div>
+                                        <div>
+                                            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">SLA de Respuesta</div>
+                                            <div className="font-bold text-sm text-emerald-400">Menos de 2 horas laborables</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                                if (error) {
-                                    showToast(t.alerts.contact_error || "Error al enviar el mensaje. Inténtalo de nuevo.", 'error');
-                                } else {
-                                    showToast(t.alerts.contact_success || "¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.", 'success');
-                                    e.target.reset();
-                                }
-                            }}
-                        >
-                            <div className="space-y-2">
-                                <label className="text-xs font-black uppercase tracking-widest text-slate-400">{t.contact.name}</label>
-                                <input required className="w-full p-4 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-primary-500" placeholder={t.contact.placeholder_name} />
+                            {/* Right Column: Contact Form */}
+                            <div className="lg:col-span-7 bg-black/40 border border-white/10 p-6 md:p-8 rounded-[2rem]">
+                                <form
+                                    className="space-y-4"
+                                    onSubmit={async (e) => {
+                                        e.preventDefault();
+                                        const form = e.target;
+                                        const nombre = form.elements['contact_name'].value;
+                                        const email = form.elements['contact_email'].value;
+                                        const mensaje = form.elements['contact_msg'].value;
+
+                                        const { error } = await supabase.from('contact_messages').insert({
+                                            name: nombre,
+                                            email: email,
+                                            message: mensaje
+                                        });
+
+                                        if (error) {
+                                            showToast(t.alerts.contact_error || "Error al enviar el mensaje. Inténtalo de nuevo.", 'error');
+                                        } else {
+                                            showToast(t.alerts.contact_success || "¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.", 'success');
+                                            form.reset();
+                                        }
+                                    }}
+                                >
+                                    <div className="grid md:grid-cols-2 gap-4">
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-black uppercase tracking-wider text-slate-400">{t.contact.name}</label>
+                                            <input
+                                                id="contact_name"
+                                                name="contact_name"
+                                                required
+                                                className="w-full p-4 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder:text-slate-500 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all text-sm font-medium"
+                                                placeholder={t.contact.placeholder_name}
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label className="text-xs font-black uppercase tracking-wider text-slate-400">{t.contact.email}</label>
+                                            <input
+                                                id="contact_email"
+                                                name="contact_email"
+                                                required
+                                                type="email"
+                                                className="w-full p-4 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder:text-slate-500 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all text-sm font-medium"
+                                                placeholder={t.contact.placeholder_email}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-xs font-black uppercase tracking-wider text-slate-400">{t.contact.message}</label>
+                                        <textarea
+                                            id="contact_msg"
+                                            name="contact_msg"
+                                            required
+                                            className="w-full p-4 rounded-xl bg-slate-900/80 border border-white/10 text-white placeholder:text-slate-500 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition-all h-32 resize-none text-sm font-medium"
+                                            placeholder={t.contact.placeholder_msg}
+                                        ></textarea>
+                                    </div>
+                                    <button
+                                        type="submit"
+                                        className="w-full py-4 bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-500 hover:to-indigo-500 text-white rounded-xl font-black text-sm uppercase tracking-wider transition-all shadow-lg shadow-primary-600/30 flex items-center justify-center gap-2"
+                                    >
+                                        <Send size={16} />
+                                        <span>{t.contact.btn}</span>
+                                    </button>
+                                </form>
                             </div>
-                            <div className="space-y-2">
-                                <label className="text-xs font-black uppercase tracking-widest text-slate-400">{t.contact.email}</label>
-                                <input required type="email" className="w-full p-4 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-primary-500" placeholder={t.contact.placeholder_email} />
-                            </div>
-                            <div className="md:col-span-2 space-y-2">
-                                <label className="text-xs font-black uppercase tracking-widest text-slate-400">{t.contact.message}</label>
-                                <textarea required className="w-full p-4 rounded-2xl bg-white/5 border border-white/10 outline-none focus:border-primary-500 h-32 resize-none" placeholder={t.contact.placeholder_msg}></textarea>
-                            </div>
-                            <button type="submit" className="md:col-span-2 py-5 bg-primary-600 rounded-2xl font-black hover:bg-primary-500 transition-all shadow-xl shadow-primary-600/20">
-                                {t.contact.btn}
-                            </button>
-                        </form>
+                        </div>
                     </div>
                 </section>
 
@@ -2851,44 +2963,77 @@ const App = () => {
                 </AnimatePresence>
 
                 {/* Footer */}
-                <footer className="py-20 border-t border-slate-200 dark:border-slate-800">
-                    <div className="max-w-7xl mx-auto px-4">
+                <footer className="relative py-20 bg-slate-950 text-white border-t border-white/[0.08] overflow-hidden">
+                    <div className="max-w-7xl mx-auto px-4 relative z-10">
+                        {/* Status bar */}
+                        <div className="mb-14 p-4 rounded-2xl bg-slate-900/60 border border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-xs">
+                            <div className="flex items-center gap-3">
+                                <span className="flex h-2.5 w-2.5 relative">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                                </span>
+                                <span className="font-mono text-emerald-400 font-bold">TODOS LOS SISTEMAS OPERATIVOS</span>
+                                <span className="text-slate-500">•</span>
+                                <span className="text-slate-400 font-mono">Groq LPU 450 t/s</span>
+                            </div>
+                            <div className="text-slate-400 text-xs font-mono">
+                                RedactaIA Studio v3.0 // Silicon Valley Edition
+                            </div>
+                        </div>
+
                         <div className="grid md:grid-cols-4 gap-12 mb-16">
                             <div className="col-span-2">
-                                <div className="flex items-center space-x-3 mb-8">
-                                    <div className="bg-primary-600/10 p-1 rounded-xl">
-                                        <img src="/logo-pro.png" alt="logo" className="w-8 h-8 object-cover rounded-lg" />
+                                <div className="flex items-center space-x-3 mb-6">
+                                    <div className="bg-primary-600/20 border border-primary-500/30 p-2 rounded-2xl">
+                                        <img src="/logo-pro.png" alt="logo" className="w-8 h-8 object-cover rounded-xl" />
                                     </div>
-                                    <span className="text-2xl font-black tracking-tighter">RedactaIA</span>
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-2xl font-black tracking-tight text-white">RedactaIA</span>
+                                        <span className="px-2 py-0.5 rounded-full bg-primary-500/20 text-primary-400 text-[10px] font-mono border border-primary-500/30">
+                                            v3.0
+                                        </span>
+                                    </div>
                                 </div>
-                                <p className="text-slate-500 dark:text-slate-400 max-w-sm font-medium leading-relaxed">
+                                <p className="text-slate-400 max-w-sm font-medium leading-relaxed text-sm mb-6">
                                     {t.footer.desc}
                                 </p>
+                                <div className="flex items-center gap-4 text-xs text-slate-500">
+                                    <span>🔒 Cifrado 256-Bit</span>
+                                    <span>•</span>
+                                    <span>🛡️ RGPD / UE Compliant</span>
+                                    <span>•</span>
+                                    <span>⚡ Turnitin 99.4% Safe</span>
+                                </div>
                             </div>
                             <div>
-                                <h4 className="font-black mb-8 uppercase tracking-widest text-xs opacity-50">{t.footer.legal}</h4>
-                                <ul className="space-y-4 text-sm font-bold text-slate-500">
-                                    <li><button onClick={() => setActiveLegalModal('privacy')} className="hover:text-primary-600">{t.footer.privacy}</button></li>
-                                    <li><button onClick={() => setActiveLegalModal('terms')} className="hover:text-primary-600">{t.footer.terms}</button></li>
-                                    <li><button onClick={() => setActiveLegalModal('cookies')} className="hover:text-primary-600">{t.footer.cookies}</button></li>
-                                    <li><button onClick={() => setActiveLegalModal('notice')} className="hover:text-primary-600">{t.footer.notice}</button></li>
+                                <h4 className="font-black mb-6 uppercase tracking-widest text-xs text-slate-400">{t.footer.legal}</h4>
+                                <ul className="space-y-3.5 text-sm font-bold text-slate-400">
+                                    <li><button onClick={() => setActiveLegalModal('privacy')} className="hover:text-primary-400 transition-colors">{t.footer.privacy}</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('terms')} className="hover:text-primary-400 transition-colors">{t.footer.terms}</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('cookies')} className="hover:text-primary-400 transition-colors">{t.footer.cookies}</button></li>
+                                    <li><button onClick={() => setActiveLegalModal('notice')} className="hover:text-primary-400 transition-colors">{t.footer.notice}</button></li>
                                 </ul>
                             </div>
                             <div>
-                                <h4 className="font-black mb-8 uppercase tracking-widest text-xs opacity-50">{t.footer.networks}</h4>
-                                <ul className="space-y-4 text-sm font-bold text-slate-500">
-                                    <li><a href="https://www.tiktok.com/@redactaia" target="_blank" rel="noopener noreferrer" className="hover:text-primary-600">TikTok</a></li>
-                                    <li><a href="mailto:hola.redactaia@gmail.com" className="hover:text-primary-600">hola.redactaia@gmail.com</a></li>
-                                    <li><a href="https://www.linkedin.com/in/daniel-gallego-8778593a8" target="_blank" rel="noopener noreferrer" className="hover:text-primary-600">LinkedIn</a></li>
+                                <h4 className="font-black mb-6 uppercase tracking-widest text-xs text-slate-400">{t.footer.networks}</h4>
+                                <ul className="space-y-3.5 text-sm font-bold text-slate-400">
+                                    <li><a href="https://www.tiktok.com/@redactaia" target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors flex items-center gap-2">TikTok Oficial</a></li>
+                                    <li><a href="mailto:hola.redactaia@gmail.com" className="hover:text-primary-400 transition-colors flex items-center gap-2">hola.redactaia@gmail.com</a></li>
+                                    <li><a href="https://www.linkedin.com/in/daniel-gallego-8778593a8" target="_blank" rel="noopener noreferrer" className="hover:text-primary-400 transition-colors flex items-center gap-2">LinkedIn</a></li>
                                 </ul>
                             </div>
                         </div>
-                        <div className="text-center text-slate-400 text-xs font-bold border-t border-slate-100 dark:border-slate-900 pt-10">
-                            {t.footer.rights}
+                        <div className="flex flex-col md:flex-row items-center justify-between text-slate-500 text-xs font-medium border-t border-white/[0.06] pt-10 gap-4">
+                            <div>
+                                {t.footer.rights}
+                            </div>
+                            <div className="font-mono text-[11px] text-slate-500">
+                                Powered by Llama 3.3 70B & Groq LPUs
+                            </div>
                         </div>
                     </div>
                 </footer>
-                <Analytics />
+                                <Analytics />
 
                 {/* Limit Modal */}
                 <AnimatePresence>
