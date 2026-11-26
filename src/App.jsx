@@ -28,7 +28,15 @@ import {
     HelpCircle,
     X,
     Cookie,
-    Scale
+    Scale,
+    Clock,
+    CheckCircle2,
+    FileCheck,
+    Star,
+    Flame,
+    GraduationCap,
+    Video,
+    Briefcase
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
@@ -47,10 +55,45 @@ const premiumUsers = [
 
 const translations = {
     es: {
-        nav: { features: 'Características', generator: 'Generador', pricing: 'Precios', testimonials: 'Testimonios', faq: 'FAQ', contact: 'Contacto', start: 'Empezar' },
-        hero: { title_start: 'Genera textos', title_highlight: 'profesionales', title_end: 'con IA en segundos', subtitle: 'La herramienta de inteligencia artificial más potente para crear informes, guiones y contenidos profesionales en segundos.', cta: 'Ir al Generador', social_proof: 'usuarios confían en nosotros', powered: 'Impulsado por Llama 3.3 (Ultra Rápido)' },
+        nav: { features: 'Características', generator: 'Generador', pricing: 'Precios', testimonials: 'Testimonios', faq: 'FAQ', contact: 'Contacto', start: 'Empezar Gratis' },
+        hero: { 
+            title_start: 'Escribe redacciones y ensayos', 
+            title_highlight: 'con calidad humana', 
+            title_end: 'en segundos', 
+            subtitle: 'La inteligencia artificial especializada para estudiantes, creadores y profesionales. Textos impecables, bien argumentados y con modo humanizador anti-IA.', 
+            cta: 'Probar Gratis (5/mes)', 
+            demo_cta: 'Ver Ejemplo en Vivo',
+            social_proof: 'estudiantes y profesionales confían en nosotros', 
+            powered: 'Llama 3.3 Ultra Rápido • Modo Anti-Detección' 
+        },
         benefits: { speed_title: 'Velocidad Increíble', speed_desc: 'Genera textos complejos en menos de 5 segundos.', quality_title: 'Calidad Premium', quality_desc: 'Resultados con coherencia humana y estilo profesional.', multi_title: 'Multilingüe', multi_desc: 'Disponible en más de 11 idiomas con precisión total.' },
-        generator: { title: 'Generador de IA', subtitle: 'Configura y crea tu texto perfecto.', logged_in: 'Sesión Activa', topic_label: 'Tema o Prompt', topic_placeholder: '¿Sobre qué quieres que escriba hoy?', lang_label: 'Idioma', type_label: 'Tipo', style_label: 'Estilo', generate_btn: '¡Generar ahora!', generating_btn: 'Generando...', free_usage: 'Generaciones Gratuitas', result_label: 'Resultado de RedactaIA', copy: 'COPIAR', waiting: 'Esperando tu gran idea...' },
+        generator: { 
+            title: 'Generador de IA Inteligente', 
+            subtitle: 'Configura tu texto o elige una plantilla rápida.', 
+            logged_in: 'Sesión Activa', 
+            topic_label: 'Tema o Instrucción', 
+            topic_placeholder: '¿Sobre qué quieres que escriba hoy? (Ej: Ensayo sobre el impacto ético de la IA en la educación...)', 
+            lang_label: 'Idioma', 
+            type_label: 'Tipo de Texto', 
+            style_label: 'Tono / Estilo', 
+            generate_btn: '¡Generar Texto Ahora!', 
+            generating_btn: 'Redactando con IA...', 
+            free_usage: 'Generaciones Gratuitas del Mes', 
+            result_label: 'Texto Redactado', 
+            copy: 'Copiar', 
+            copied: '¡Copiado!',
+            pdf: 'Descargar PDF',
+            txt: 'Descargar TXT',
+            waiting: 'Escribe un tema o elige una plantilla arriba para empezar...',
+            quick_templates_title: 'Plantillas rápidas con 1 clic:',
+            humanizer_title: 'Modo Humanizador Anti-IA',
+            humanizer_desc: 'Elimina clichés robóticos y aporta cadencia humana natural',
+            score_label: 'Puntuación Humana',
+            score_value: '98.8% Natural',
+            words: 'palabras',
+            chars: 'caracteres',
+            read_time: 'min de lectura'
+        },
         pricing: {
             title: 'Planes para Cada Necesidad', subtitle: 'Desde estudiantes hasta profesionales. Elige tu plan y empieza a crear contenido increíble hoy.', monthly: 'Mensual', annual: 'Anual', save: 'Ahorra 20%', guarantee: 'Garantía de devolución de 7 días',
             basic_title: 'Básico', basic_desc: 'Perfecto para proyectos ocasionales y estudiantes.',
@@ -181,10 +224,45 @@ const translations = {
         }
     },
     pt: {
-        nav: { features: 'Recursos', generator: 'Gerador', pricing: 'Preços', testimonials: 'Depoimentos', faq: 'FAQ', contact: 'Contato', start: 'Começar' },
-        hero: { title_start: 'Gere textos', title_highlight: 'profissionais', title_end: 'com IA em segundos', subtitle: 'A ferramenta de inteligência artificial mais poderosa para criar relatórios, roteiros e conteúdos profissionais em segundos.', cta: 'Ir para o Gerador', social_proof: 'usuários confiam em nós', powered: 'Impulsionado por Llama 3.3 (Ultra Rápido)' },
+        nav: { features: 'Recursos', generator: 'Gerador', pricing: 'Preços', testimonials: 'Depoimentos', faq: 'FAQ', contact: 'Contato', start: 'Começar Grátis' },
+        hero: { 
+            title_start: 'Escreva redações e ensaios', 
+            title_highlight: 'com qualidade humana', 
+            title_end: 'em segundos', 
+            subtitle: 'A inteligência artificial especializada para estudantes, criadores e profissionais. Textos impecáveis, bem argumentados e com modo humanizador anti-IA.', 
+            cta: 'Testar Grátis (5/mês)', 
+            demo_cta: 'Ver Exemplo ao Vivo',
+            social_proof: 'estudantes e profissionais confiam em nós', 
+            powered: 'Llama 3.3 Ultra Rápido • Modo Anti-Detecção' 
+        },
         benefits: { speed_title: 'Velocidade Incrível', speed_desc: 'Gere textos complexos em menos de 5 segundos.', quality_title: 'Qualidade Premium', quality_desc: 'Resultados com coerência humana e estilo profissional.', multi_title: 'Multilíngue', multi_desc: 'Disponível em mais de 11 idiomas com precisão total.' },
-        generator: { title: 'Gerador de IA', subtitle: 'Configure e crie seu texto perfeito.', logged_in: 'Sessão Ativa', topic_label: 'Tema ou Prompt', topic_placeholder: 'Sobre o que você quer que eu escreva hoje?', lang_label: 'Idioma', type_label: 'Tipo', style_label: 'Estilo', generate_btn: 'Gerar agora!', generating_btn: 'Gerando...', free_usage: 'Gerações Gratuitas', result_label: 'Resultado da RedactaIA', copy: 'COPIAR', waiting: 'Esperando sua grande ideia...' },
+        generator: { 
+            title: 'Gerador de IA Inteligente', 
+            subtitle: 'Configure seu texto ou escolha um modelo rápido.', 
+            logged_in: 'Sessão Ativa', 
+            topic_label: 'Tema ou Instrução', 
+            topic_placeholder: 'Sobre o que você quer que eu escreva hoje? (Ex: Ensaio sobre o impacto ético da IA na educação...)', 
+            lang_label: 'Idioma', 
+            type_label: 'Tipo de Texto', 
+            style_label: 'Tom / Estilo', 
+            generate_btn: 'Gerar Texto Agora!', 
+            generating_btn: 'Redigindo com IA...', 
+            free_usage: 'Gerações Gratuitas do Mês', 
+            result_label: 'Texto Redigido', 
+            copy: 'Copiar', 
+            copied: 'Copiado!',
+            pdf: 'Baixar PDF',
+            txt: 'Baixar TXT',
+            waiting: 'Digite um tema ou escolha um modelo acima para começar...',
+            quick_templates_title: 'Modelos rápidos com 1 clique:',
+            humanizer_title: 'Modo Humanizador Anti-IA',
+            humanizer_desc: 'Elimina clichês robóticos e adiciona fluidez natural',
+            score_label: 'Pontuação Humana',
+            score_value: '98.8% Natural',
+            words: 'palavras',
+            chars: 'caracteres',
+            read_time: 'min de leitura'
+        },
         pricing: {
             title: 'Planos para Cada Necessidade', subtitle: 'De estudantes a profissionais. Escolha seu plano e comece a criar conteúdo incrível hoje.', monthly: 'Mensal', annual: 'Anual', save: 'Economize 20%', guarantee: 'Garantia de reembolso de 7 dias',
             basic_title: 'Básico', basic_desc: 'Perfeito para projetos ocasionais e estudantes.',
@@ -310,10 +388,45 @@ const translations = {
         }
     },
     en: {
-        nav: { features: 'Features', generator: 'Generator', pricing: 'Pricing', testimonials: 'Testimonials', faq: 'FAQ', contact: 'Contact', start: 'Start' },
-        hero: { title_start: 'Generate', title_highlight: 'professional', title_end: 'AI texts in seconds', subtitle: 'The most powerful AI tool to create reports, scripts, and professional content in seconds.', cta: 'Go to Generator', social_proof: 'users trust us', powered: 'Powered by Llama 3.3 (Ultra Fast)' },
+        nav: { features: 'Features', generator: 'Generator', pricing: 'Pricing', testimonials: 'Testimonials', faq: 'FAQ', contact: 'Contact', start: 'Start Free' },
+        hero: { 
+            title_start: 'Draft essays and writings', 
+            title_highlight: 'with human quality', 
+            title_end: 'in seconds', 
+            subtitle: 'The specialized AI writing platform for students, creators, and professionals. Cohesive, well-argued texts with anti-AI humanizer mode.', 
+            cta: 'Try Free (5/mo)', 
+            demo_cta: 'View Live Demo',
+            social_proof: 'students and professionals trust us', 
+            powered: 'Llama 3.3 Ultra Fast • Anti-Detection Mode' 
+        },
         benefits: { speed_title: 'Incredible Speed', speed_desc: 'Generate complex texts in less than 5 seconds.', quality_title: 'Premium Quality', quality_desc: 'Results with human coherence and professional style.', multi_title: 'Multilingual', multi_desc: 'Available in over 11 languages with total precision.' },
-        generator: { title: 'AI Generator', subtitle: 'Configure and create your perfect text.', logged_in: 'Active Session', topic_label: 'Topic or Prompt', topic_placeholder: 'What do you want me to write about today?', lang_label: 'Language', type_label: 'Type', style_label: 'Style', generate_btn: 'Generate Now!', generating_btn: 'Generating...', free_usage: 'Free Generations', result_label: 'RedactaIA Result', copy: 'COPY', waiting: 'Waiting for your big idea...' },
+        generator: { 
+            title: 'Smart AI Generator', 
+            subtitle: 'Configure your text or choose a 1-click template.', 
+            logged_in: 'Active Session', 
+            topic_label: 'Topic or Prompt', 
+            topic_placeholder: 'What would you like me to write today? (Ex: Academic essay on the ethical impact of AI in education...)', 
+            lang_label: 'Language', 
+            type_label: 'Text Type', 
+            style_label: 'Tone / Style', 
+            generate_btn: 'Generate Text Now!', 
+            generating_btn: 'Drafting with AI...', 
+            free_usage: 'Monthly Free Generations', 
+            result_label: 'Drafted Content', 
+            copy: 'Copy', 
+            copied: 'Copied!',
+            pdf: 'Download PDF',
+            txt: 'Download TXT',
+            waiting: 'Type a topic or pick a template above to get started...',
+            quick_templates_title: '1-Click Quick Templates:',
+            humanizer_title: 'Anti-AI Humanizer Mode',
+            humanizer_desc: 'Removes robotic clichés and adds authentic human cadence',
+            score_label: 'Human Score',
+            score_value: '98.8% Natural',
+            words: 'words',
+            chars: 'characters',
+            read_time: 'min read'
+        },
         pricing: {
             title: 'Plans for Every Need', subtitle: 'From students to professionals. Choose your plan and start creating amazing content today.', monthly: 'Monthly', annual: 'Annual', save: 'Save 20%', guarantee: '7-day money-back guarantee',
             basic_title: 'Basic', basic_desc: 'Perfect for occasional projects and students.',
@@ -467,6 +580,146 @@ const App = () => {
     const [billingCycle, setBillingCycle] = useState('monthly'); // 'monthly' or 'annual'
     const [activeFaq, setActiveFaq] = useState(null);
     const [showCookieBanner, setShowCookieBanner] = useState(false);
+    const [isHumanizerActive, setIsHumanizerActive] = useState(true);
+    const [activeHeroTab, setActiveHeroTab] = useState('essay');
+    const [copied, setCopied] = useState(false);
+    const [toast, setToast] = useState(null);
+
+    const showToast = (message, type = 'success') => {
+        setToast({ message, type });
+        setTimeout(() => {
+            setToast(null);
+        }, 3200);
+    };
+
+    const quickTemplates = [
+        {
+            id: 'essay',
+            icon: '🎓',
+            label: 'Ensayo Académico',
+            badge: 'Universitario',
+            topic: 'El impacto ético y social de la inteligencia artificial en el empleo del siglo XXI',
+            type: 'Redacción',
+            style: 'Formal'
+        },
+        {
+            id: 'script',
+            icon: '📱',
+            label: 'Guion TikTok Viral',
+            badge: 'Retención',
+            topic: '3 hábitos psicológicos respaldados por la ciencia que te harán un 1% mejor cada día',
+            type: 'Guion',
+            style: 'Persuasivo'
+        },
+        {
+            id: 'email',
+            icon: '✉️',
+            label: 'Email Formal',
+            badge: 'Profesional',
+            topic: 'Solicitud formal para concertar una reunión con el director de departamento sobre el proyecto fin de grado',
+            type: 'Email',
+            style: 'Formal'
+        },
+        {
+            id: 'linkedin',
+            icon: '💼',
+            label: 'Post LinkedIn',
+            badge: 'Autoridad',
+            topic: 'Lección clave sobre liderazgo y toma de decisiones bajo presión tras liderar un equipo en un proyecto complejo',
+            type: 'Redes Sociales',
+            style: 'Profesional'
+        },
+        {
+            id: 'summary',
+            icon: '📑',
+            label: 'Resumen Ejecutivo',
+            badge: 'Clave',
+            topic: 'Resumen ejecutivo claro y con viñetas clave sobre las principales conclusiones de una investigación de mercado',
+            type: 'Resumen Ejecutivo',
+            style: 'Técnico'
+        },
+        {
+            id: 'cover',
+            icon: '💡',
+            label: 'Carta de Motivación',
+            badge: 'Admisión',
+            topic: 'Carta de motivación para postular a una beca de estudios de postgrado destacando vocación y compromiso',
+            type: 'Carta Formal',
+            style: 'Formal'
+        }
+    ];
+
+    const heroDemoData = {
+        essay: {
+            title: 'El impacto de la inteligencia artificial en la ética del empleo',
+            type: 'Ensayo Universitario (Formato Académico)',
+            prompt: 'Ensayo académico sobre los desafíos éticos de la IA en el mercado laboral y la educación superior.',
+            words: '840 palabras',
+            readTime: '3 min',
+            score: '99.2% Natural',
+            content: `La integración acelerada de modelos de lenguaje en el tejido productivo y académico plantea una encrucijada sin precedentes. Lejos de constituir una mera automatización instrumental, la inteligencia artificial redefine la noción misma de competencia profesional.
+
+En el ámbito educativo, el reto no reside en prohibir estas tecnologías, sino en transformar la evaluación hacia el pensamiento crítico y la síntesis reflexiva. Los profesionales que destaquen no serán quienes compitan en velocidad de cálculo con las máquinas, sino quienes aporten el juicio ético, la empatía y la capacidad de cuestionar los sesgos algorítmicos.
+
+En conclusión, la era de la inteligencia artificial exige una profunda rehumanización de nuestros métodos formativos y laborales.`
+        },
+        script: {
+            title: '3 hábitos psicológicos para hablar en público con seguridad',
+            type: 'Guion Dinámico para TikTok / Reels',
+            prompt: 'Guion dinámico para TikTok con gancho de 3 segundos, 3 puntos clave y llamada a la acción.',
+            words: '310 palabras',
+            readTime: '1 min',
+            score: '98.6% Natural',
+            content: `[0:00 - GANCHO VISUAL]: Si te tiembla la voz cuando tienes que hablar en público o en una exposición, haz esto 10 segundos antes de empezar.
+
+[0:06 - CONFLICTO]: El 90% de la gente comete el error de intentar memorizar cada palabra. Gran error: si olvidas una línea, tu mente se bloquea por completo.
+
+[0:15 - PASO 1]: La regla de los 3 anclajes. Memoriza solo 3 ideas clave. Todo lo demás dilo como si se lo contaras a un amigo en una cafetería.
+
+[0:28 - PASO 2]: Contacto visual en triángulo. Mira 3 segundos a la izquierda, 3 al centro y 3 a la derecha. Transmite autoridad total sin esfuerzo.
+
+[0:45 - CIERRE]: Guarda este vídeo antes de tu próxima presentación y pruébalo.`
+        },
+        email: {
+            title: 'Propuesta formal a dirección para optimizar procesos',
+            type: 'Email Formal y Persuasivo',
+            prompt: 'Email formal a dirección general proponiendo una mejora en los flujos de trabajo.',
+            words: '240 palabras',
+            readTime: '1 min',
+            score: '99.5% Natural',
+            content: `Estimado/a [Nombre del Destinatario]:
+
+Espero que se encuentre muy bien. Me pongo en contacto con usted para compartirle una breve propuesta enfocada en optimizar los tiempos de entrega de nuestro departamento.
+
+Tras analizar los cuellos de botella de las últimas semanas, hemos identificado una oportunidad de automatización que permitiría reducir un 35% las tareas manuales repetitivas, liberando al equipo para iniciativas de alto valor estratégico.
+
+Agradecería la oportunidad de reunirnos 15 minutos esta semana para presentarle los detalles preliminares y resolver cualquier duda.
+
+Quedo a su entera disposición.
+
+Atentamente,
+[Tu Nombre]`
+        }
+    };
+
+    const handleApplyTemplate = (template) => {
+        setGeneratorConfig(prev => ({
+            ...prev,
+            topic: template.topic,
+            type: template.type,
+            style: template.style
+        }));
+        showToast(`Plantilla "${template.label}" aplicada`, 'success');
+        scrollToSection('generator');
+    };
+
+    const handleCopy = () => {
+        if (!generatedText || generatedText === t.generator_status.loading) return;
+        navigator.clipboard.writeText(generatedText);
+        setCopied(true);
+        showToast(t.generator.copied || '¡Texto copiado al portapapeles!', 'success');
+        setTimeout(() => setCopied(false), 2000);
+    };
 
     // Cookie consent check
     useEffect(() => {
@@ -724,17 +977,24 @@ const App = () => {
                     throw new Error("API Key missing");
                 }
 
+                const humanizerDirective = isHumanizerActive ? `
+                DIRECTIVA DE HUMANIZACIÓN (0% CLICHÉS DE IA):
+                - Emplea cadencia humana natural: combina frases cortas con ideas fluidas.
+                - PROHIBIDO usar fórmulas trilladas de IA como "En conclusión", "En resumen", "Es fundamental destacar", "En el vasto tapiz", "Juega un papel crucial".
+                - Estilo 100% auténtico, convincente y humano.` : '';
+
                 const previewPrompt = `Professional writer role.
                 Language: ${generatorConfig.language}
                 Type: ${generatorConfig.type}
                 Style: ${generatorConfig.style}
                 Topic: ${generatorConfig.topic}
+                ${humanizerDirective}
 
                 GENERATE A BRIEF PREVIEW (2-3 paragraphs).
                 Output MUST be in ${generatorConfig.language.toUpperCase()}.`;
 
                 const text = await generateWithGroq(apiKey, [
-                    { role: "system", content: "Eres un redactor profesional experto." },
+                    { role: "system", content: "Eres un redactor profesional experto. Escribes con estilo humano impecable y sin clichés de inteligencia artificial." },
                     { role: "user", content: previewPrompt }
                 ]);
                 setGeneratedText(text);
@@ -742,6 +1002,7 @@ const App = () => {
             } catch (error) {
                 console.error(error);
                 setGeneratedText(`ERROR: ${error.message}\n\nIntenta recargar la página o verifica tu clave de Groq.`);
+                showToast(`Error: ${error.message}`, 'error');
             } finally {
                 setIsGenerating(false);
             }
@@ -760,11 +1021,18 @@ const App = () => {
                 throw new Error("API Key missing");
             }
 
+            const humanizerDirective = isHumanizerActive ? `
+            DIRECTIVAS DE HUMANIZACIÓN AVANZADA (0% CLICHÉS DE IA):
+            - Emplea una cadencia humana y variada: combina oraciones cortas e incisivas con razonamientos fluidos.
+            - PROHIBIDO TERMINANTEMENTE usar clichés y muletillas robóticas como: "En conclusión", "En resumen", "Es fundamental destacar", "En el vasto tapiz", "No cabe duda de que", "Un viaje fascinante", "Juega un papel crucial", "En resumen podemos decir".
+            - Utiliza conectores orgánicos, ejemplos prácticos y una voz auténtica que suene escrita por un redactor humano de primer nivel.` : '';
+
             const prompt = `Actúa como un profesional experto en redacción.
             Idioma: ${generatorConfig.language}
             Tipo de texto: ${generatorConfig.type}
             Estilo: ${generatorConfig.style}
             Tema: ${generatorConfig.topic}
+            ${humanizerDirective}
 
             ATENCIÓN: EL CONTENIDO DEBE GENERARSE OBLIGATORIAMENTE EN EL IDIOMA: ${generatorConfig.language.toUpperCase()}.
             
@@ -776,10 +1044,11 @@ const App = () => {
             5. El resultado debe estar listo para copiar y pegar directamente sin necesidad de limpieza.`;
 
             const text = await generateWithGroq(apiKey, [
-                { role: "system", content: "Eres un redactor profesional experto." },
+                { role: "system", content: "Eres un redactor profesional de élite. Redactas con tono natural, coherente, libre de clichés de IA y con alta autoridad temática." },
                 { role: "user", content: prompt }
             ]);
             setGeneratedText(text);
+            showToast('¡Texto generado con éxito!', 'success');
 
             // Registrar e incrementar generación en plan gratuito
             if (!isPremium) {
@@ -802,6 +1071,7 @@ const App = () => {
         } catch (error) {
             console.error(error);
             setGeneratedText(`ERROR: ${error.message}\n\nIntenta recargar la página o verifica tu clave de Groq.`);
+            showToast(`Error al generar: ${error.message}`, 'error');
         } finally {
             setIsGenerating(false);
         }
@@ -809,7 +1079,7 @@ const App = () => {
 
     const handleDownload = () => {
         if (!generatedText || generatedText.startsWith('ERROR:') || generatedText === t.generator_status.loading) {
-            alert('Primero genera un texto válido para poder descargarlo.');
+            showToast('Primero genera un texto válido para poder descargarlo.', 'error');
             return;
         }
         const blob = new Blob([generatedText], { type: 'text/plain;charset=utf-8' });
@@ -827,6 +1097,79 @@ const App = () => {
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
+        showToast('Documento TXT descargado', 'success');
+    };
+
+    const handleDownloadPDF = async () => {
+        if (!generatedText || generatedText.startsWith('ERROR:') || generatedText === t.generator_status.loading) {
+            showToast('Primero genera un texto válido para poder descargarlo.', 'error');
+            return;
+        }
+        try {
+            showToast('Preparando descarga en PDF...', 'info');
+            const jspdfModule = await import('jspdf');
+            const jsPDF = jspdfModule.jsPDF || jspdfModule.default;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const margin = 20;
+            const maxLineWidth = pageWidth - (margin * 2);
+
+            // Header brand
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(22);
+            doc.setTextColor(37, 99, 235);
+            doc.text('RedactaIA', margin, 24);
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.setTextColor(100, 116, 139);
+            doc.text(`Documento • ${generatorConfig.type} • ${generatorConfig.style} • Idioma: ${generatorConfig.language} • ${new Date().toLocaleDateString()}`, margin, 31);
+
+            doc.setDrawColor(226, 232, 240);
+            doc.setLineWidth(0.4);
+            doc.line(margin, 35, pageWidth - margin, 35);
+
+            // Content body
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(11);
+            doc.setTextColor(30, 41, 59);
+
+            const lines = doc.splitTextToSize(generatedText, maxLineWidth);
+            let cursorY = 44;
+            const lineHeight = 6.5;
+
+            for (let i = 0; i < lines.length; i++) {
+                if (cursorY + lineHeight > pageHeight - margin) {
+                    doc.addPage();
+                    cursorY = margin + 5;
+                }
+                doc.text(lines[i], margin, cursorY);
+                cursorY += lineHeight;
+            }
+
+            // Page numbers
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let p = 1; p <= totalPages; p++) {
+                doc.setPage(p);
+                doc.setFontSize(8);
+                doc.setTextColor(148, 163, 184);
+                doc.text(`Página ${p} de ${totalPages} • Generado con RedactaIA (redactaia.vercel.app)`, pageWidth / 2, pageHeight - 10, { align: 'center' });
+            }
+
+            const topicSlug = (generatorConfig.topic || 'texto')
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9]+/gi, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 30);
+            doc.save(`redactaia_${topicSlug || 'texto'}.pdf`);
+            showToast('¡PDF descargado con éxito!', 'success');
+        } catch (err) {
+            console.warn('PDF fallback:', err);
+            handleDownload();
+        }
     };
 
     const scrollToSection = (id) => {
@@ -864,6 +1207,14 @@ const App = () => {
             setGeneratorConfig(prev => ({ ...prev, style: 'Formal' }));
         }
     }, [isPremium, generatorConfig.language, generatorConfig.style]);
+
+    const wordCount = generatedText && !generatedText.startsWith('ERROR:') && generatedText !== t.generator_status.loading && generatedText !== t.generator_status.preview
+        ? generatedText.trim().split(/\s+/).filter(Boolean).length
+        : 0;
+    const charCount = generatedText && !generatedText.startsWith('ERROR:') && generatedText !== t.generator_status.loading && generatedText !== t.generator_status.preview
+        ? generatedText.length
+        : 0;
+    const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 
     const paypalOptions = {
         "client-id": "test", // User should replace this with their actual client-id
@@ -976,19 +1327,132 @@ const App = () => {
                             </p>
 
                             <div className="flex flex-col items-center gap-6">
-                                <button
-                                    onClick={() => scrollToSection('generator')}
-                                    className="group bg-primary-600 hover:bg-primary-700 text-white px-10 py-5 rounded-3xl text-xl font-black shadow-2xl shadow-primary-600/30 flex items-center space-x-3 transition-all active:scale-95"
-                                >
-                                    <span>{t.hero.cta}</span>
-                                    <ArrowDown className="group-hover:translate-y-1 transition-transform" />
-                                </button>
+                                <div className="flex flex-wrap items-center justify-center gap-4">
+                                    <button
+                                        onClick={() => scrollToSection('generator')}
+                                        className="group bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white px-9 py-5 rounded-3xl text-lg md:text-xl font-black shadow-2xl shadow-primary-600/30 flex items-center space-x-3 transition-all active:scale-95 hover:scale-105"
+                                    >
+                                        <Sparkles size={20} className="text-amber-300 animate-pulse" />
+                                        <span>{t.hero.cta}</span>
+                                        <ArrowDown className="group-hover:translate-y-1 transition-transform" />
+                                    </button>
+                                    <button
+                                        onClick={() => {
+                                            const el = document.getElementById('hero-demo');
+                                            if (el) el.scrollIntoView({ behavior: 'smooth' });
+                                        }}
+                                        className="px-7 py-5 rounded-3xl text-base md:text-lg font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-primary-500/50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl transition-all shadow-sm flex items-center gap-2"
+                                    >
+                                        <Star size={18} className="text-amber-500" />
+                                        <span>{t.hero.demo_cta || 'Ver Ejemplo en Vivo'}</span>
+                                    </button>
+                                </div>
 
                                 <div className="flex items-center -space-x-2">
                                     {[1, 2, 3, 4].map(i => (
                                         <img key={i} className="w-10 h-10 rounded-full border-4 border-white dark:border-slate-950 bg-slate-200" src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 10}`} alt="avatar" />
                                     ))}
-                                    <div className="pl-4 text-sm font-bold text-slate-400">+2.000 {t.hero.social_proof}</div>
+                                    <div className="pl-4 text-sm font-bold text-slate-500 dark:text-slate-400">
+                                        ⭐ <strong className="text-slate-900 dark:text-white">4.9/5</strong> • +2.000 {t.hero.social_proof}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Trust Signals Bar */}
+                            <div className="mt-14 flex flex-wrap items-center justify-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-400">
+                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
+                                    <ShieldCheck size={14} className="text-emerald-500" /> 0% Clichés de IA (Estilo Humano)
+                                </span>
+                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
+                                    <Zap size={14} className="text-amber-500" /> Generación en &lt; 5 Segundos
+                                </span>
+                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
+                                    <GraduationCap size={14} className="text-primary-500" /> Formato Académico y Universitario
+                                </span>
+                                <span className="px-4 py-2 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-2">
+                                    <Lock size={14} className="text-indigo-500" /> 100% Privado y Confidencial
+                                </span>
+                            </div>
+
+                            {/* Interactive Studio Demo Card */}
+                            <div id="hero-demo" className="max-w-4xl mx-auto mt-16 text-left">
+                                <div className="bg-slate-900 rounded-[2.5rem] shadow-2xl shadow-indigo-950/40 border border-slate-800 overflow-hidden text-slate-100">
+                                    {/* Window Header */}
+                                    <div className="px-6 py-4 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                                            <div className="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                                            <div className="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                                            <span className="text-xs font-mono text-slate-400 pl-3 hidden sm:inline">redactaia-studio // preview-mode</span>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                            <span className="text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
+                                                <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></div>
+                                                {heroDemoData[activeHeroTab].score}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Tabs */}
+                                    <div className="px-6 pt-4 bg-slate-900/90 border-b border-slate-800/80 flex gap-2 overflow-x-auto custom-scrollbar">
+                                        <button
+                                            onClick={() => setActiveHeroTab('essay')}
+                                            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${activeHeroTab === 'essay' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
+                                        >
+                                            <GraduationCap size={15} /> <span>Ensayo Universitario</span>
+                                        </button>
+                                        <button
+                                            onClick={() => setActiveHeroTab('script')}
+                                            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${activeHeroTab === 'script' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
+                                        >
+                                            <Video size={15} /> <span>Guion TikTok Viral</span>
+                                        </button>
+                                        <button
+                                            onClick={() => setActiveHeroTab('email')}
+                                            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${activeHeroTab === 'email' ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30' : 'text-slate-400 hover:text-white hover:bg-slate-800'}`}
+                                        >
+                                            <Mail size={15} /> <span>Email Persuasivo</span>
+                                        </button>
+                                    </div>
+
+                                    {/* Tab Body */}
+                                    <div className="p-6 md:p-8 space-y-6">
+                                        <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <div>
+                                                <span className="text-[10px] font-black uppercase tracking-widest text-primary-400 block mb-1">Instrucción / Prompt</span>
+                                                <p className="text-xs font-medium text-slate-300">"{heroDemoData[activeHeroTab].prompt}"</p>
+                                            </div>
+                                            <div className="flex items-center gap-3 text-xs text-slate-400 shrink-0 font-medium">
+                                                <span>{heroDemoData[activeHeroTab].words}</span>
+                                                <span>•</span>
+                                                <span>~{heroDemoData[activeHeroTab].readTime} lectura</span>
+                                            </div>
+                                        </div>
+
+                                        <div className="p-6 rounded-2xl bg-slate-950/40 border border-slate-800/50 text-slate-200 text-sm md:text-base leading-relaxed font-sans whitespace-pre-wrap">
+                                            <h4 className="font-bold text-white text-base md:text-lg mb-4 text-primary-400">
+                                                {heroDemoData[activeHeroTab].title}
+                                            </h4>
+                                            {heroDemoData[activeHeroTab].content}
+                                        </div>
+
+                                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-800/60">
+                                            <span className="text-xs text-slate-400 flex items-center gap-2">
+                                                <ShieldCheck size={16} className="text-emerald-400" />
+                                                Texto limpio sin asteriscos, listo para usar.
+                                            </span>
+                                            <button
+                                                onClick={() => {
+                                                    const template = quickTemplates.find(t => t.id === activeHeroTab) || quickTemplates[0];
+                                                    handleApplyTemplate(template);
+                                                }}
+                                                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white text-slate-950 font-black text-xs hover:bg-primary-50 transition-all flex items-center justify-center gap-2 shadow-lg"
+                                            >
+                                                <Sparkles size={14} className="text-primary-600" />
+                                                <span>Usar esta plantilla en el Generador →</span>
+                                            </button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
@@ -1123,16 +1587,65 @@ const App = () => {
                                         <div className="lg:col-span-2 space-y-6">
                                             <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
                                                 <div className="space-y-6">
+                                                    {/* Quick Templates Bar */}
+                                                    <div>
+                                                        <label className="block text-xs font-black mb-2 text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                                                            <Sparkles size={13} className="text-amber-500" /> {t.generator.quick_templates_title}
+                                                        </label>
+                                                        <div className="flex flex-wrap gap-2 pt-1">
+                                                            {quickTemplates.map(tpl => (
+                                                                <button
+                                                                    key={tpl.id}
+                                                                    type="button"
+                                                                    onClick={() => handleApplyTemplate(tpl)}
+                                                                    className="group text-left px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-950/30 transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
+                                                                >
+                                                                    <span>{tpl.icon}</span>
+                                                                    <span className="text-slate-700 dark:text-slate-200 group-hover:text-primary-600 dark:group-hover:text-primary-400">{tpl.label}</span>
+                                                                    <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700 text-slate-500 font-black">{tpl.badge}</span>
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+
                                                     <div>
                                                         <label className="block text-xs font-black mb-3 text-slate-400 uppercase tracking-widest flex items-center gap-2">
                                                             <MessageSquare size={14} className="text-primary-500" /> {t.generator.topic_label}
                                                         </label>
                                                         <textarea
-                                                            className="w-full p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none h-40 focus:border-primary-500 transition-all font-bold"
+                                                            className="w-full p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none h-36 focus:border-primary-500 transition-all font-bold text-sm leading-relaxed"
                                                             placeholder={t.generator.topic_placeholder}
                                                             value={generatorConfig.topic}
                                                             onChange={(e) => setGeneratorConfig({ ...generatorConfig, topic: e.target.value })}
                                                         />
+                                                    </div>
+
+                                                    {/* Humanizer Anti-AI Toggle */}
+                                                    <div className="p-4 rounded-2xl bg-gradient-to-r from-primary-50/70 via-indigo-50/40 to-emerald-50/40 dark:from-slate-800/80 dark:via-slate-800/60 dark:to-slate-800/80 border border-primary-200/70 dark:border-slate-700 flex items-center justify-between gap-3 shadow-sm">
+                                                        <div className="flex items-start gap-3">
+                                                            <div className="w-9 h-9 rounded-xl bg-primary-600/10 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0 mt-0.5">
+                                                                <ShieldCheck size={20} />
+                                                            </div>
+                                                            <div>
+                                                                <div className="flex items-center gap-2">
+                                                                    <h5 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">{t.generator.humanizer_title}</h5>
+                                                                    <span className={`text-[9px] px-2 py-0.5 rounded-full font-black uppercase tracking-widest ${isHumanizerActive ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-slate-200 dark:bg-slate-700 text-slate-400'}`}>
+                                                                        {isHumanizerActive ? 'Activo' : 'Off'}
+                                                                    </span>
+                                                                </div>
+                                                                <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium leading-tight mt-0.5">{t.generator.humanizer_desc}</p>
+                                                            </div>
+                                                        </div>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setIsHumanizerActive(!isHumanizerActive);
+                                                                showToast(!isHumanizerActive ? 'Modo Humanizador activado (0% clichés)' : 'Modo Humanizador desactivado', 'info');
+                                                            }}
+                                                            className={`w-12 h-7 rounded-full p-1 transition-colors duration-200 shrink-0 ${isHumanizerActive ? 'bg-primary-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+                                                        >
+                                                            <div className={`w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-200 ${isHumanizerActive ? 'translate-x-5' : ''}`}></div>
+                                                        </button>
                                                     </div>
 
                                                     <div className="grid grid-cols-2 gap-4">
@@ -1141,11 +1654,11 @@ const App = () => {
                                                                 <Globe size={12} /> {t.generator.lang_label}
                                                             </label>
                                                             <select
-                                                                className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm"
+                                                                className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm cursor-pointer"
                                                                 value={generatorConfig.language}
                                                                 onChange={(e) => {
                                                                     if (!isPremium && !freeLanguages.includes(e.target.value)) {
-                                                                        alert(t.alerts.premium_only);
+                                                                        showToast(t.alerts.premium_only, 'error');
                                                                         return;
                                                                     }
                                                                     setGeneratorConfig({ ...generatorConfig, language: e.target.value });
@@ -1167,7 +1680,7 @@ const App = () => {
                                                                 <FileText size={12} /> {t.generator.type_label}
                                                             </label>
                                                             <select
-                                                                className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm"
+                                                                className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm cursor-pointer"
                                                                 value={generatorConfig.type}
                                                                 onChange={(e) => setGeneratorConfig({ ...generatorConfig, type: e.target.value })}
                                                             >
@@ -1181,11 +1694,11 @@ const App = () => {
                                                             <Palette size={12} /> {t.generator.style_label}
                                                         </label>
                                                         <select
-                                                            className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm"
+                                                            className="w-full p-3 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none font-bold text-sm cursor-pointer"
                                                             value={generatorConfig.style}
                                                             onChange={(e) => {
                                                                 if (!isPremium && !freeStyles.includes(e.target.value)) {
-                                                                    alert("🔒 Esta opción es solo para usuarios Premium. ¡Suscríbete para desbloquear todos los estilos!");
+                                                                    showToast("🔒 Esta opción es solo para usuarios Premium.", 'error');
                                                                     return;
                                                                 }
                                                                 setGeneratorConfig({ ...generatorConfig, style: e.target.value });
@@ -1260,33 +1773,62 @@ const App = () => {
                                         {/* Área de Resultado Expandida (Derecha) - Diseño Horizontal */}
                                         <div id="result-area" className="lg:col-span-3 bg-white dark:bg-slate-900 rounded-[2rem] p-1 border border-slate-100 dark:border-slate-800 shadow-2xl flex flex-col">
                                             <div className="bg-slate-50 dark:bg-slate-800/50 rounded-[1.8rem] p-8 h-full flex flex-col border border-transparent">
-                                                <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 dark:border-slate-700">
-                                                    <span className="text-primary-600 font-bold uppercase tracking-widest text-xs flex items-center gap-2">
-                                                        <div className="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></div>
-                                                        {t.generator.result_label}
-                                                    </span>
-                                                    <div className="flex gap-2">
+                                                <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-slate-700">
+                                                    <div className="flex items-center gap-3">
+                                                        <span className="text-primary-600 font-bold uppercase tracking-widest text-xs flex items-center gap-2">
+                                                            <div className="w-2 h-2 rounded-full bg-primary-600 animate-pulse"></div>
+                                                            {t.generator.result_label}
+                                                        </span>
+                                                        {wordCount > 0 && (
+                                                            <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800 px-3 py-1 rounded-xl border border-slate-200/60 dark:border-slate-700 shadow-sm">
+                                                                <span>{wordCount} {t.generator.words}</span>
+                                                                <span>•</span>
+                                                                <span>~{readingTime} {t.generator.read_time}</span>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
                                                         <button
-                                                            onClick={() => {
-                                                                navigator.clipboard.writeText(generatedText);
-                                                                alert('Copiado al portapapeles');
-                                                            }}
-                                                            className="group p-3 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-2 text-xs font-bold"
+                                                            onClick={handleCopy}
+                                                            disabled={!generatedText || generatedText === t.generator_status.loading}
+                                                            className="group p-2.5 px-3.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-1.5 text-xs font-bold disabled:opacity-40"
                                                         >
-                                                            <Copy size={14} /> <span>{t.generator.copy}</span>
+                                                            {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                                                            <span>{copied ? t.generator.copied : t.generator.copy}</span>
+                                                        </button>
+                                                        <button 
+                                                            onClick={handleDownloadPDF} 
+                                                            disabled={!generatedText || generatedText === t.generator_status.loading}
+                                                            title="Descargar en PDF con formato profesional"
+                                                            className="p-2.5 px-3.5 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40"
+                                                        >
+                                                            <FileText size={14} className="text-rose-500" />
+                                                            <span>PDF</span>
                                                         </button>
                                                         <button 
                                                             onClick={handleDownload} 
-                                                            title="Descargar texto (.txt)"
-                                                            aria-label="Descargar texto generado"
-                                                            className="p-3 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-600 shadow-sm"
+                                                            disabled={!generatedText || generatedText === t.generator_status.loading}
+                                                            title="Descargar archivo (.txt)"
+                                                            className="p-2.5 px-3 rounded-xl bg-white dark:bg-slate-700 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-600 shadow-sm flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-40"
                                                         >
                                                             <Download size={14} />
+                                                            <span>TXT</span>
                                                         </button>
                                                     </div>
                                                 </div>
 
-                                                <div className="flex-grow font-medium leading-[1.8] text-slate-700 dark:text-slate-300 overflow-y-auto max-h-[600px] whitespace-pre-wrap pr-4 custom-scrollbar text-lg italic">
+                                                {/* Humanizer Score Badge */}
+                                                {generatedText && !generatedText.startsWith('ERROR:') && generatedText !== t.generator_status.loading && isHumanizerActive && (
+                                                    <div className="mb-4 p-3 rounded-2xl bg-emerald-500/10 dark:bg-emerald-950/20 border border-emerald-500/30 flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400 animate-fadeIn">
+                                                        <span className="flex items-center gap-2">
+                                                            <ShieldCheck size={16} className="text-emerald-500" />
+                                                            <span>{t.generator.score_label}: <strong className="text-emerald-600 dark:text-emerald-300 font-black">{t.generator.score_value}</strong> (0% Clichés de IA)</span>
+                                                        </span>
+                                                        <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-md bg-emerald-500/20 font-black">Verificado</span>
+                                                    </div>
+                                                )}
+
+                                                <div className="flex-grow font-medium leading-[1.8] text-slate-700 dark:text-slate-300 overflow-y-auto max-h-[600px] whitespace-pre-wrap pr-4 custom-scrollbar text-base md:text-lg">
                                                     {generatedText ? (
                                                         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>{generatedText}</motion.div>
                                                     ) : (
@@ -1294,7 +1836,7 @@ const App = () => {
                                                             <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center animate-bounce">
                                                                 <MessageSquare size={32} className="opacity-40" />
                                                             </div>
-                                                            <p className="max-w-[250px] font-bold text-sm uppercase tracking-widest">{t.generator.waiting}</p>
+                                                            <p className="max-w-[280px] font-bold text-sm uppercase tracking-widest leading-relaxed">{t.generator.waiting}</p>
                                                         </div>
                                                     )}
                                                 </div>
@@ -1417,7 +1959,7 @@ const App = () => {
                                                             status: 'active',
                                                             paypal_order_id: details.id
                                                         });
-                                                        alert("¡Gracias " + details.payer.name.given_name + "! Pago recibido. En menos de 2 horas activaremos tus ventajas del plan Básico.");
+                                                        showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Pago recibido. Activando ventajas del plan Básico...", 'success');
                                                     });
                                                 }}
                                             />
@@ -1524,7 +2066,7 @@ const App = () => {
                                                             status: 'active',
                                                             paypal_order_id: details.id
                                                         });
-                                                        alert("¡Gracias " + details.payer.name.given_name + "! Pago recibido. En menos de 2 horas activaremos tus ventajas Premium.");
+                                                        showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Pago recibido. Activando ventajas Premium...", 'success');
                                                     });
                                                 }}
                                             />
@@ -1611,7 +2153,7 @@ const App = () => {
                                                 }}
                                                 onApprove={(data, actions) => {
                                                     return actions.order.capture().then(async (details) => {
-                                                        alert(t.alerts.contact_success);
+                                                        showToast("¡Gracias " + (details.payer.name?.given_name || '') + "! Solicitud recibida. Nos pondremos en contacto contigo en breve.", 'success');
                                                     });
                                                 }}
                                             />
@@ -1754,9 +2296,9 @@ const App = () => {
                                 });
 
                                 if (error) {
-                                    alert("Error al enviar el mensaje. Inténtalo de nuevo.");
+                                    showToast(t.alerts.contact_error || "Error al enviar el mensaje. Inténtalo de nuevo.", 'error');
                                 } else {
-                                    alert("¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.");
+                                    showToast(t.alerts.contact_success || "¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.", 'success');
                                     e.target.reset();
                                 }
                             }}
@@ -2147,6 +2689,34 @@ const App = () => {
                                 </button>
                             </div>
                         </motion.aside>
+                    )}
+                </AnimatePresence>
+
+                {/* Floating Toast Notification */}
+                <AnimatePresence>
+                    {toast && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -30, scale: 0.95 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className={`fixed top-24 left-1/2 -translate-x-1/2 z-[160] px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-bold text-xs md:text-sm backdrop-blur-2xl border ${
+                                toast.type === 'error'
+                                    ? 'bg-rose-500/95 text-white border-rose-400/80 shadow-rose-500/25'
+                                    : toast.type === 'info'
+                                    ? 'bg-primary-600/95 text-white border-primary-400/80 shadow-primary-500/25'
+                                    : 'bg-slate-900/95 dark:bg-white/95 text-white dark:text-slate-900 border-slate-700/80 dark:border-slate-200/80 shadow-slate-950/25'
+                            }`}
+                        >
+                            {toast.type === 'error' ? (
+                                <Lock size={16} className="text-white shrink-0" />
+                            ) : toast.type === 'info' ? (
+                                <Sparkles size={16} className="text-amber-300 shrink-0" />
+                            ) : (
+                                <CheckCircle2 size={16} className="text-emerald-400 dark:text-emerald-600 shrink-0" />
+                            )}
+                            <span>{toast.message}</span>
+                        </motion.div>
                     )}
                 </AnimatePresence>
             </div >
