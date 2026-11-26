@@ -36,7 +36,12 @@ import {
     Flame,
     GraduationCap,
     Video,
-    Briefcase
+    Briefcase,
+    Cpu,
+    Eye,
+    Sliders,
+    CheckCircle,
+    AlertTriangle
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
@@ -69,7 +74,7 @@ const translations = {
         benefits: { speed_title: 'Velocidad Increíble', speed_desc: 'Genera textos complejos en menos de 5 segundos.', quality_title: 'Calidad Premium', quality_desc: 'Resultados con coherencia humana y estilo profesional.', multi_title: 'Multilingüe', multi_desc: 'Disponible en más de 11 idiomas con precisión total.' },
         generator: { 
             title: 'Generador de IA Inteligente', 
-            subtitle: 'Configura tu texto o elige una plantilla rápida.', 
+            subtitle: 'Estudio profesional de redacción con motor neuronal anti-detección.', 
             logged_in: 'Sesión Activa', 
             topic_label: 'Tema o Instrucción', 
             topic_placeholder: '¿Sobre qué quieres que escriba hoy? (Ej: Ensayo sobre el impacto ético de la IA en la educación...)', 
@@ -84,8 +89,7 @@ const translations = {
             copied: '¡Copiado!',
             pdf: 'Descargar PDF',
             txt: 'Descargar TXT',
-            waiting: 'Escribe un tema o elige una plantilla arriba para empezar...',
-            quick_templates_title: 'Plantillas rápidas con 1 clic:',
+            waiting: 'Escribe un tema o instrucción a la izquierda para empezar a redactar...',
             humanizer_title: 'Modo Humanizador Anti-IA',
             humanizer_desc: 'Elimina clichés robóticos y aporta cadencia humana natural',
             score_label: 'Puntuación Humana',
@@ -238,7 +242,7 @@ const translations = {
         benefits: { speed_title: 'Velocidade Incrível', speed_desc: 'Gere textos complexos em menos de 5 segundos.', quality_title: 'Qualidade Premium', quality_desc: 'Resultados com coerência humana e estilo profissional.', multi_title: 'Multilíngue', multi_desc: 'Disponível em mais de 11 idiomas com precisão total.' },
         generator: { 
             title: 'Gerador de IA Inteligente', 
-            subtitle: 'Configure seu texto ou escolha um modelo rápido.', 
+            subtitle: 'Estúdio profissional de redação com motor neural anti-detecção.', 
             logged_in: 'Sessão Ativa', 
             topic_label: 'Tema ou Instrução', 
             topic_placeholder: 'Sobre o que você quer que eu escreva hoje? (Ex: Ensaio sobre o impacto ético da IA na educação...)', 
@@ -253,8 +257,7 @@ const translations = {
             copied: 'Copiado!',
             pdf: 'Baixar PDF',
             txt: 'Baixar TXT',
-            waiting: 'Digite um tema ou escolha um modelo acima para começar...',
-            quick_templates_title: 'Modelos rápidos com 1 clique:',
+            waiting: 'Digite um tema ou instrução à esquerda para começar a redigir...',
             humanizer_title: 'Modo Humanizador Anti-IA',
             humanizer_desc: 'Elimina clichês robóticos e adiciona fluidez natural',
             score_label: 'Pontuação Humana',
@@ -402,7 +405,7 @@ const translations = {
         benefits: { speed_title: 'Incredible Speed', speed_desc: 'Generate complex texts in less than 5 seconds.', quality_title: 'Premium Quality', quality_desc: 'Results with human coherence and professional style.', multi_title: 'Multilingual', multi_desc: 'Available in over 11 languages with total precision.' },
         generator: { 
             title: 'Smart AI Generator', 
-            subtitle: 'Configure your text or choose a 1-click template.', 
+            subtitle: 'Professional drafting studio powered by anti-detection neural engine.', 
             logged_in: 'Active Session', 
             topic_label: 'Topic or Prompt', 
             topic_placeholder: 'What would you like me to write today? (Ex: Academic essay on the ethical impact of AI in education...)', 
@@ -417,8 +420,7 @@ const translations = {
             copied: 'Copied!',
             pdf: 'Download PDF',
             txt: 'Download TXT',
-            waiting: 'Type a topic or pick a template above to get started...',
-            quick_templates_title: '1-Click Quick Templates:',
+            waiting: 'Enter a topic or prompt on the left to start drafting...',
             humanizer_title: 'Anti-AI Humanizer Mode',
             humanizer_desc: 'Removes robotic clichés and adds authentic human cadence',
             score_label: 'Human Score',
@@ -582,6 +584,7 @@ const App = () => {
     const [showCookieBanner, setShowCookieBanner] = useState(false);
     const [isHumanizerActive, setIsHumanizerActive] = useState(true);
     const [activeHeroTab, setActiveHeroTab] = useState('essay');
+    const [activeComparisonTab, setActiveComparisonTab] = useState('essay');
     const [copied, setCopied] = useState(false);
     const [toast, setToast] = useState(null);
 
@@ -592,62 +595,80 @@ const App = () => {
         }, 3200);
     };
 
-    const quickTemplates = [
-        {
-            id: 'essay',
-            icon: '🎓',
-            label: 'Ensayo Académico',
-            badge: 'Universitario',
-            topic: 'El impacto ético y social de la inteligencia artificial en el empleo del siglo XXI',
-            type: 'Redacción',
-            style: 'Formal'
+    const comparisonData = {
+        essay: {
+            title: 'Ensayo Académico Universitario',
+            subject: 'Impacto de la Inteligencia Artificial en el Empleo',
+            chatgpt: {
+                badge: 'Detectado 97% IA',
+                warning: 'Turnitin Flagged',
+                text: 'En el vertiginoso tapiz de la sociedad moderna, es menester e imperativo recalcar que la inteligencia artificial juega un rol primordial y crucial en el tejido laboral. Por consiguiente, podemos colegir que la automatización redefine el paradigma productivo. En conclusión, es de suma importancia reflexionar sobre este fenómeno.',
+                flaws: [
+                    'Muletillas robóticas: "En el vertiginoso tapiz", "es menester e imperativo"',
+                    'Estructura de oraciones idéntica y ritmo monótono',
+                    'Cero pensamiento crítico o análisis profundo'
+                ]
+            },
+            redactaia: {
+                badge: '99.4% Puntuación Humana',
+                safe: 'Turnitin & ZeroGPT Aprobado',
+                text: 'La integración de modelos de lenguaje en el mercado laboral no es una simple carrera por automatizar tareas, sino un replanteamiento de lo que consideramos valor intelectual. Los profesionales que prosperarán no serán quienes compitan en velocidad de cálculo con las máquinas, sino quienes aporten juicio crítico, criterio ético y capacidad de cuestionar resultados algorítmicos.',
+                highlights: [
+                    'Cadencia humana con variedad de extensión de frases',
+                    'Vocabulario preciso, natural y sin clichés de chatbot',
+                    'Supera filtros de perplejidad y burstiness'
+                ]
+            }
         },
-        {
-            id: 'script',
-            icon: '📱',
-            label: 'Guion TikTok Viral',
-            badge: 'Retención',
-            topic: '3 hábitos psicológicos respaldados por la ciencia que te harán un 1% mejor cada día',
-            type: 'Guion',
-            style: 'Persuasivo'
+        script: {
+            title: 'Guion TikTok / Reels de Alta Retención',
+            subject: 'Hábitos Psicológicos de Productividad',
+            chatgpt: {
+                badge: 'Detectado 94% IA',
+                warning: 'Baja Retención',
+                text: 'Hola a todos los espectadores. Hoy les traigo tres consejos muy importantes para mejorar su productividad diaria. El primer consejo es levantarse temprano por la mañana. El segundo consejo es planificar su día en una agenda. Y el tercer consejo es evitar distracciones del teléfono celular. Sígueme para más contenido como este.',
+                flaws: [
+                    'Introducción lenta sin gancho psicológico de 3 segundos',
+                    'Tono acartonado y fórmulas trilladas de chatbot',
+                    'Pérdida de más del 80% de audiencia en los primeros segundos'
+                ]
+            },
+            redactaia: {
+                badge: '98.9% Puntuación Humana',
+                safe: 'Viral & Retención Máxima',
+                text: '[0:00 - GANCHO]: Si sientes que el día no te alcanza para nada, deja de hacer listas interminables de 20 tareas. Haz esto en su lugar.\n\n[0:08 - EFECTO DOMINÓ]: Elige una sola cosa que, de estar terminada hoy, haga que todo lo demás sea irrelevante. Bloquea tus primeros 45 minutos del día sin celular.\n\n[0:25 - ACCIÓN]: Pruébalo mañana por la mañana y nota la diferencia.',
+                highlights: [
+                    'Gancho visual en los primeros 3 segundos con corte de patrón',
+                    'Estructura de retención probada para el algoritmo',
+                    'Llamada a la acción natural y directa'
+                ]
+            }
         },
-        {
-            id: 'email',
-            icon: '✉️',
-            label: 'Email Formal',
-            badge: 'Profesional',
-            topic: 'Solicitud formal para concertar una reunión con el director de departamento sobre el proyecto fin de grado',
-            type: 'Email',
-            style: 'Formal'
-        },
-        {
-            id: 'linkedin',
-            icon: '💼',
-            label: 'Post LinkedIn',
-            badge: 'Autoridad',
-            topic: 'Lección clave sobre liderazgo y toma de decisiones bajo presión tras liderar un equipo en un proyecto complejo',
-            type: 'Redes Sociales',
-            style: 'Profesional'
-        },
-        {
-            id: 'summary',
-            icon: '📑',
-            label: 'Resumen Ejecutivo',
-            badge: 'Clave',
-            topic: 'Resumen ejecutivo claro y con viñetas clave sobre las principales conclusiones de una investigación de mercado',
-            type: 'Resumen Ejecutivo',
-            style: 'Técnico'
-        },
-        {
-            id: 'cover',
-            icon: '💡',
-            label: 'Carta de Motivación',
-            badge: 'Admisión',
-            topic: 'Carta de motivación para postular a una beca de estudios de postgrado destacando vocación y compromiso',
-            type: 'Carta Formal',
-            style: 'Formal'
+        letter: {
+            title: 'Carta Formal / Propuesta de Admisión',
+            subject: 'Solicitud de Beca o Proyecto Académico',
+            chatgpt: {
+                badge: 'Detectado 98% IA',
+                warning: 'Estilo Artificial',
+                text: 'Por medio de la presente misiva, tengo a bien dirigirme a usted con el propósito de manifestar mi más profundo interés en postular a la prestigiosa beca académica de su distinguida institución. Habiendo culminado mis estudios con notable éxito, considero que reúno los requisitos idóneos para tal fin.',
+                flaws: [
+                    'Fórmulas arcaicas: "Por medio de la presente misiva"',
+                    'Adulación genérica sin datos o hechos concretos',
+                    'Fácilmente identificable por cualquier comité evaluador'
+                ]
+            },
+            redactaia: {
+                badge: '99.6% Puntuación Humana',
+                safe: 'Tono Profesional Auténtico',
+                text: 'Me dirijo al comité de admisiones para presentar mi candidatura al programa de postgrado en Innovación Sostenible. Durante mis tres años coordinando proyectos de investigación aplicada, comprobé que las soluciones ambientales solo perduran cuando se alinean con viabilidad económica y adopción comunitaria real.',
+                highlights: [
+                    'Voz convincente orientada a resultados y hechos',
+                    'Tono ejecutivo, respetuoso pero moderno y persuasivo',
+                    'Transmite autoridad y autenticidad personal'
+                ]
+            }
         }
-    ];
+    };
 
     const heroDemoData = {
         essay: {
@@ -700,17 +721,6 @@ Quedo a su entera disposición.
 Atentamente,
 [Tu Nombre]`
         }
-    };
-
-    const handleApplyTemplate = (template) => {
-        setGeneratorConfig(prev => ({
-            ...prev,
-            topic: template.topic,
-            type: template.type,
-            style: template.style
-        }));
-        showToast(`Plantilla "${template.label}" aplicada`, 'success');
-        scrollToSection('generator');
     };
 
     const handleCopy = () => {
@@ -1180,6 +1190,7 @@ Atentamente,
     };
 
     const navLinks = [
+        { name: lang === 'es' ? 'Anti-Detección' : lang === 'pt' ? 'Anti-Detecção' : 'Anti-Detection', id: 'comparison' },
         { name: t.nav.features, id: 'features' },
         { name: t.nav.generator, id: 'generator' },
         { name: t.nav.pricing, id: 'pricing' },
@@ -1227,15 +1238,18 @@ Atentamente,
             <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-500 font-sans selection:bg-primary-500/30">
 
                 {/* Navigation */}
-                <nav className="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-800/50">
+                <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-[#07090e]/80 backdrop-blur-2xl border-b border-slate-200/60 dark:border-white/[0.08] transition-all">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex justify-between items-center h-20">
                             <div className="flex items-center space-x-3 cursor-pointer" onClick={() => scrollToSection('hero')}>
                                 <div className="bg-gradient-to-br from-primary-600/10 to-indigo-600/10 p-0.5 rounded-2xl overflow-hidden shadow-lg shadow-primary-500/20">
                                     <img src="/logo-pro.png" alt="logo" className="w-9 h-9 object-cover" />
                                 </div>
-                                <span className="text-2xl font-black tracking-tighter">
+                                <span className="text-2xl font-black tracking-tighter flex items-center gap-2">
                                     Redacta<span className="text-primary-600">IA</span>
+                                    <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20">
+                                        3.0
+                                    </span>
                                 </span>
                             </div>
 
@@ -1307,7 +1321,8 @@ Atentamente,
 
                 {/* Hero / Reception */}
                 <section id="hero" className="relative pt-40 pb-32 overflow-hidden">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-primary-400/10 via-transparent to-transparent blur-3xl -z-10"></div>
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[750px] bg-gradient-to-b from-primary-600/15 via-indigo-600/10 to-transparent blur-3xl -z-10 pointer-events-none"></div>
+                    <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-emerald-500/10 blur-[130px] -z-10 pointer-events-none rounded-full"></div>
                     <div className="max-w-7xl mx-auto px-4 text-center">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
@@ -1443,13 +1458,14 @@ Atentamente,
                                             </span>
                                             <button
                                                 onClick={() => {
-                                                    const template = quickTemplates.find(t => t.id === activeHeroTab) || quickTemplates[0];
-                                                    handleApplyTemplate(template);
+                                                    scrollToSection('generator');
+                                                    const input = document.getElementById('generator-topic-input');
+                                                    if (input) input.focus();
                                                 }}
-                                                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white text-slate-950 font-black text-xs hover:bg-primary-50 transition-all flex items-center justify-center gap-2 shadow-lg"
+                                                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-white text-slate-950 font-black text-xs hover:bg-primary-50 transition-all flex items-center justify-center gap-2 shadow-lg hover:scale-105 active:scale-95"
                                             >
                                                 <Sparkles size={14} className="text-primary-600" />
-                                                <span>Usar esta plantilla en el Generador →</span>
+                                                <span>Probar en el Generador →</span>
                                             </button>
                                         </div>
                                     </div>
@@ -1458,53 +1474,332 @@ Atentamente,
                         </motion.div>
                     </div>
 
-                    {/* 3 Benefit Boxes */}
-                    <div className="max-w-6xl mx-auto px-4 mt-32">
-                        <div className="grid md:grid-cols-3 gap-8">
+                    {/* 3 Benefit Metric Badges */}
+                    <div className="max-w-6xl mx-auto px-4 mt-28">
+                        <div className="grid md:grid-cols-3 gap-6">
                             {[
-                                { title: t.benefits.speed_title, desc: t.benefits.speed_desc, icon: <Zap className="text-amber-500" /> },
-                                { title: t.benefits.quality_title, desc: t.benefits.quality_desc, icon: <ShieldCheck className="text-emerald-500" /> },
-                                { title: t.benefits.multi_title, desc: t.benefits.multi_desc, icon: <Languages className="text-blue-500" /> }
+                                { title: t.benefits.speed_title, desc: t.benefits.speed_desc, icon: <Zap className="text-amber-500" />, badge: '< 3 Segundos' },
+                                { title: t.benefits.quality_title, desc: t.benefits.quality_desc, icon: <ShieldCheck className="text-emerald-500" />, badge: '99% Humano' },
+                                { title: t.benefits.multi_title, desc: t.benefits.multi_desc, icon: <Languages className="text-blue-500" />, badge: '11+ Idiomas' }
                             ].map((item, i) => (
                                 <motion.div
                                     key={i}
                                     initial={{ opacity: 0, y: 20 }}
                                     whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="bg-slate-50 dark:bg-slate-900/40 p-10 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 hover:border-primary-500/50 transition-all"
+                                    className="bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl p-8 rounded-3xl border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none hover:border-primary-500/50 transition-all group"
                                 >
-                                    <div className="bg-white dark:bg-slate-800 w-16 h-16 rounded-2xl flex items-center justify-center mb-6 shadow-sm">
-                                        {item.icon}
+                                    <div className="flex items-center justify-between mb-5">
+                                        <div className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            {item.icon}
+                                        </div>
+                                        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
+                                            {item.badge}
+                                        </span>
                                     </div>
-                                    <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                                    <p className="text-slate-500 dark:text-slate-400 font-medium">{item.desc}</p>
+                                    <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400 font-medium leading-relaxed">{item.desc}</p>
                                 </motion.div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* Features Section */}
-                <section id="features" className="py-32 bg-slate-50 dark:bg-slate-900/20">
-                    <div className="max-w-7xl mx-auto px-4">
-                        <div className="text-center mb-20">
-                            <h2 className="text-4xl md:text-5xl font-black mb-6">{t.features_section.title}</h2>
-                            <p className="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium">{t.features_section.subtitle}</p>
+                {/* Interactive Comparison Section: ChatGPT vs RedactaIA */}
+                <section id="comparison" className="py-32 px-4 relative bg-slate-50/60 dark:bg-[#07090e]/80 border-y border-slate-200/60 dark:border-white/[0.06]">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="text-center max-w-3xl mx-auto mb-16">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-600 dark:text-primary-400 text-xs font-black uppercase tracking-widest mb-6">
+                                <ShieldCheck size={14} className="text-primary-500" />
+                                <span>Comparativa en Vivo Anti-Detección</span>
+                            </div>
+                            <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight leading-tight">
+                                La diferencia entre un 2 y un 10. <br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 via-indigo-500 to-emerald-400">
+                                    Indetectable por diseño.
+                                </span>
+                            </h2>
+                            <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
+                                Los detectores de IA (Turnitin, GPTZero, Copyleaks) buscan patrones repetitivos y vocabulario acartonado. Compara un texto de ChatGPT estándar frente a la redacción orgánica de RedactaIA.
+                            </p>
+
+                            {/* Selector Tabs */}
+                            <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+                                {[
+                                    { id: 'essay', label: 'Ensayo Universitario', icon: <GraduationCap size={15} /> },
+                                    { id: 'script', label: 'Guion TikTok Viral', icon: <Video size={15} /> },
+                                    { id: 'letter', label: 'Carta Formal / Solicitud', icon: <Mail size={15} /> },
+                                ].map(tab => (
+                                    <button
+                                        key={tab.id}
+                                        onClick={() => setActiveComparisonTab(tab.id)}
+                                        className={`px-5 py-2.5 rounded-2xl text-xs md:text-sm font-bold transition-all flex items-center gap-2 shadow-sm ${
+                                            activeComparisonTab === tab.id
+                                                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 shadow-md scale-105'
+                                                : 'bg-white dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
+                                        }`}
+                                    >
+                                        {tab.icon}
+                                        <span>{tab.label}</span>
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
-                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {[
-                                { title: t.features_section.f1_title, desc: t.features_section.f1_desc, icon: <Palette /> },
-                                { title: t.features_section.f2_title, desc: t.features_section.f2_desc, icon: <Download /> },
-                                { title: t.features_section.f3_title, desc: t.features_section.f3_desc, icon: <Lock /> },
-                                { title: t.features_section.f4_title, desc: t.features_section.f4_desc, icon: <Zap /> },
-                            ].map((feature, i) => (
-                                <div key={i} className="bg-white dark:bg-slate-800/40 p-8 rounded-3xl border border-slate-200/50 dark:border-slate-700/50 hover:shadow-xl hover:-translate-y-1 transition-all">
-                                    <div className="text-primary-600 mb-6">{feature.icon}</div>
-                                    <h4 className="text-lg font-bold mb-2">{feature.title}</h4>
-                                    <p className="text-sm text-slate-500 dark:text-slate-400">{feature.desc}</p>
+                        {/* Side by Side Comparison Cards */}
+                        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+                            {/* Card 1: ChatGPT Genérico */}
+                            <motion.div
+                                key={`chatgpt-${activeComparisonTab}`}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.4 }}
+                                className="rounded-3xl p-8 bg-rose-50/40 dark:bg-rose-950/10 border-2 border-rose-300/80 dark:border-rose-900/50 flex flex-col justify-between shadow-xl shadow-rose-950/5 relative overflow-hidden"
+                            >
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-rose-500/10 blur-3xl pointer-events-none rounded-full"></div>
+                                <div>
+                                    <div className="flex items-center justify-between pb-4 border-b border-rose-200 dark:border-rose-900/40 mb-6">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-rose-500"></div>
+                                            <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-400 uppercase tracking-widest">
+                                                ChatGPT / IA Tradicional
+                                            </span>
+                                        </div>
+                                        <span className="px-3 py-1 rounded-full text-xs font-black bg-rose-500 text-white flex items-center gap-1.5 shadow-sm">
+                                            <AlertTriangle size={13} />
+                                            {comparisonData[activeComparisonTab].chatgpt.badge}
+                                        </span>
+                                    </div>
+
+                                    <div className="p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-rose-200/60 dark:border-rose-900/30 text-slate-800 dark:text-slate-200 text-sm md:text-base leading-relaxed mb-6 font-sans">
+                                        <p className="italic">
+                                            "{comparisonData[activeComparisonTab].chatgpt.text}"
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-2">
+                                        <p className="text-xs font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                                            ¿Por qué falla en los detectores?
+                                        </p>
+                                        <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
+                                            {comparisonData[activeComparisonTab].chatgpt.flaws.map((flaw, idx) => (
+                                                <li key={idx} className="flex items-start gap-2">
+                                                    <span className="text-rose-500 font-bold">✕</span>
+                                                    <span>{flaw}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
                                 </div>
-                            ))}
+
+                                <div className="mt-8 pt-4 border-t border-rose-200 dark:border-rose-900/40 flex items-center justify-between text-xs font-bold text-rose-700 dark:text-rose-400">
+                                    <span>Estado en Turnitin:</span>
+                                    <span className="bg-rose-500/20 px-3 py-1 rounded-lg font-black text-rose-600 dark:text-rose-300">
+                                        {comparisonData[activeComparisonTab].chatgpt.warning}
+                                    </span>
+                                </div>
+                            </motion.div>
+
+                            {/* Card 2: RedactaIA (Modo Humanizador) */}
+                            <motion.div
+                                key={`redactaia-${activeComparisonTab}`}
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.4 }}
+                                className="rounded-3xl p-8 bg-emerald-50/50 dark:bg-emerald-950/15 border-2 border-emerald-400/80 dark:border-emerald-500/40 flex flex-col justify-between shadow-2xl shadow-emerald-950/10 relative overflow-hidden ring-1 ring-emerald-500/20"
+                            >
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/15 blur-3xl pointer-events-none rounded-full"></div>
+                                <div>
+                                    <div className="flex items-center justify-between pb-4 border-b border-emerald-200 dark:border-emerald-900/40 mb-6">
+                                        <div className="flex items-center gap-2">
+                                            <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                                            <span className="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">
+                                                RedactaIA • Modo Humanizador
+                                            </span>
+                                        </div>
+                                        <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white flex items-center gap-1.5 shadow-sm">
+                                            <CheckCircle2 size={13} />
+                                            {comparisonData[activeComparisonTab].redactaia.badge}
+                                        </span>
+                                    </div>
+
+                                    <div className="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-emerald-300/60 dark:border-emerald-500/30 text-slate-900 dark:text-slate-100 text-sm md:text-base leading-relaxed mb-6 font-sans shadow-sm whitespace-pre-wrap">
+                                        <p>
+                                            "{comparisonData[activeComparisonTab].redactaia.text}"
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-2">
+                                        <p className="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                                            Ventajas del motor neuronal:
+                                        </p>
+                                        <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                                            {comparisonData[activeComparisonTab].redactaia.highlights.map((item, idx) => (
+                                                <li key={idx} className="flex items-start gap-2">
+                                                    <Check size={14} className="text-emerald-500 font-bold shrink-0 mt-0.5" />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div className="mt-8 pt-4 border-t border-emerald-200 dark:border-emerald-900/40 flex items-center justify-between">
+                                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                                        Resultado Turnitin / GPTZero:
+                                    </span>
+                                    <button
+                                        onClick={() => {
+                                            scrollToSection('generator');
+                                            const input = document.getElementById('generator-topic-input');
+                                            if (input) input.focus();
+                                        }}
+                                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5 shadow-lg shadow-emerald-600/20 transition-all hover:scale-105 active:scale-95"
+                                    >
+                                        <span>Redactar sin detección →</span>
+                                    </button>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Features Section - Apple / Linear Bento Grid */}
+                <section id="features" className="py-32 px-4 relative bg-white dark:bg-slate-950">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="text-center max-w-3xl mx-auto mb-20">
+                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-black uppercase tracking-widest mb-6">
+                                <Cpu size={14} className="text-primary-500" />
+                                <span>Tecnología de Élite</span>
+                            </div>
+                            <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">
+                                {t.features_section.title}
+                            </h2>
+                            <p className="text-base md:text-lg text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                                {t.features_section.subtitle}
+                            </p>
+                        </div>
+
+                        {/* Executive Bento Grid */}
+                        <div className="grid md:grid-cols-3 gap-6">
+                            {/* Bento 1: Large Col Span 2 */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                className="md:col-span-2 p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/40 text-white border border-slate-800 shadow-2xl relative overflow-hidden flex flex-col justify-between group"
+                            >
+                                <div className="absolute top-0 right-0 w-80 h-80 bg-primary-600/20 blur-[100px] pointer-events-none rounded-full"></div>
+                                <div className="relative z-10">
+                                    <div className="w-14 h-14 rounded-2xl bg-primary-500/20 border border-primary-500/30 flex items-center justify-center mb-8 text-primary-400 group-hover:scale-110 transition-transform">
+                                        <ShieldCheck size={28} />
+                                    </div>
+                                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-black uppercase tracking-widest mb-4">
+                                        Motor Propietario Anti-Detección
+                                    </div>
+                                    <h3 className="text-2xl md:text-3xl font-black mb-4">
+                                        {t.features_section.f1_title}
+                                    </h3>
+                                    <p className="text-slate-300 text-base leading-relaxed max-w-xl font-medium mb-8">
+                                        {t.features_section.f1_desc}
+                                    </p>
+                                </div>
+                                <div className="relative z-10 pt-4 border-t border-slate-800/80 flex flex-wrap items-center gap-3 text-xs font-bold text-slate-300">
+                                    <span className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-1.5">
+                                        <Check size={14} className="text-emerald-400" /> Burstiness Sintáctico
+                                    </span>
+                                    <span className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-1.5">
+                                        <Check size={14} className="text-emerald-400" /> Cero Muletillas de Chatbot
+                                    </span>
+                                    <span className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700/80 flex items-center gap-1.5">
+                                        <Check size={14} className="text-emerald-400" /> Turnitin & GPTZero Safe
+                                    </span>
+                                </div>
+                            </motion.div>
+
+                            {/* Bento 2: Speed / Groq Engine */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.1 }}
+                                className="p-10 rounded-[2.5rem] bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none flex flex-col justify-between group hover:border-primary-500/40 transition-all"
+                            >
+                                <div>
+                                    <div className="w-14 h-14 rounded-2xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                                        <Zap size={28} />
+                                    </div>
+                                    <div className="inline-flex items-center gap-1.5 text-xs font-black text-amber-500 uppercase tracking-widest mb-3">
+                                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                                        Sub-Segundo
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">{t.features_section.f4_title}</h3>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                                        {t.features_section.f4_desc}
+                                    </p>
+                                </div>
+                                <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 text-xs font-mono text-slate-400">
+                                    ~450 tokens/s • Llama 3.3 70B
+                                </div>
+                            </motion.div>
+
+                            {/* Bento 3: Export Formats */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.2 }}
+                                className="p-10 rounded-[2.5rem] bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none flex flex-col justify-between group hover:border-primary-500/40 transition-all"
+                            >
+                                <div>
+                                    <div className="w-14 h-14 rounded-2xl bg-rose-500/10 dark:bg-rose-500/20 text-rose-500 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                                        <Download size={28} />
+                                    </div>
+                                    <div className="inline-flex items-center gap-1.5 text-xs font-black text-rose-500 uppercase tracking-widest mb-3">
+                                        Exportación Ejecutiva
+                                    </div>
+                                    <h3 className="text-xl font-bold mb-3">{t.features_section.f2_title}</h3>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                                        {t.features_section.f2_desc}
+                                    </p>
+                                </div>
+                                <div className="mt-8 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                                    <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">PDF Limpio</span>
+                                    <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 font-mono">TXT Sin Formato</span>
+                                </div>
+                            </motion.div>
+
+                            {/* Bento 4: Privacy Span 2 */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.3 }}
+                                className="md:col-span-2 p-10 rounded-[2.5rem] bg-gradient-to-br from-indigo-50/50 via-white to-primary-50/30 dark:from-slate-900/90 dark:via-slate-900/60 dark:to-indigo-950/30 border border-slate-200/80 dark:border-white/[0.08] shadow-lg shadow-black/5 dark:shadow-none flex flex-col justify-between group hover:border-indigo-500/40 transition-all"
+                            >
+                                <div>
+                                    <div className="flex items-center justify-between mb-8">
+                                        <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-500 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <Lock size={28} />
+                                        </div>
+                                        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                            100% Blindado RGPD
+                                        </span>
+                                    </div>
+                                    <h3 className="text-2xl font-black mb-3">{t.features_section.f3_title}</h3>
+                                    <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed font-medium max-w-xl">
+                                        {t.features_section.f3_desc}
+                                    </p>
+                                </div>
+                                <div className="mt-8 pt-4 border-t border-slate-200/60 dark:border-slate-800/80 flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                                    <span>🔒 Cero almacenamiento para entrenamiento</span>
+                                    <span>•</span>
+                                    <span>🇪🇺 Servidores con normativa europea</span>
+                                    <span>•</span>
+                                    <span>🛡️ Borrado inmediato bajo petición</span>
+                                </div>
+                            </motion.div>
                         </div>
                     </div>
                 </section>
@@ -1587,25 +1882,17 @@ Atentamente,
                                         <div className="lg:col-span-2 space-y-6">
                                             <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-8 border border-slate-100 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
                                                 <div className="space-y-6">
-                                                    {/* Quick Templates Bar */}
-                                                    <div>
-                                                        <label className="block text-xs font-black mb-2 text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                                                            <Sparkles size={13} className="text-amber-500" /> {t.generator.quick_templates_title}
-                                                        </label>
-                                                        <div className="flex flex-wrap gap-2 pt-1">
-                                                            {quickTemplates.map(tpl => (
-                                                                <button
-                                                                    key={tpl.id}
-                                                                    type="button"
-                                                                    onClick={() => handleApplyTemplate(tpl)}
-                                                                    className="group text-left px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-950/30 transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
-                                                                >
-                                                                    <span>{tpl.icon}</span>
-                                                                    <span className="text-slate-700 dark:text-slate-200 group-hover:text-primary-600 dark:group-hover:text-primary-400">{tpl.label}</span>
-                                                                    <span className="text-[9px] px-1.5 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700 text-slate-500 font-black">{tpl.badge}</span>
-                                                                </button>
-                                                            ))}
+                                                    {/* Studio Engine Status Bar */}
+                                                    <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                                                        <div className="flex items-center gap-2">
+                                                            <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                                                            <span className="text-[11px] font-mono font-bold text-slate-700 dark:text-slate-300">
+                                                                Groq LPU // Llama 3.3 70B
+                                                            </span>
                                                         </div>
+                                                        <span className="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                                            Activo
+                                                        </span>
                                                     </div>
 
                                                     <div>
@@ -1613,11 +1900,28 @@ Atentamente,
                                                             <MessageSquare size={14} className="text-primary-500" /> {t.generator.topic_label}
                                                         </label>
                                                         <textarea
-                                                            className="w-full p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none h-36 focus:border-primary-500 transition-all font-bold text-sm leading-relaxed"
+                                                            id="generator-topic-input"
+                                                            className="w-full p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 outline-none h-40 focus:border-primary-500 transition-all font-bold text-sm leading-relaxed"
                                                             placeholder={t.generator.topic_placeholder}
                                                             value={generatorConfig.topic}
                                                             onChange={(e) => setGeneratorConfig({ ...generatorConfig, topic: e.target.value })}
+                                                            onKeyDown={(e) => {
+                                                                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                                                                    e.preventDefault();
+                                                                    if (!isGenerating && (generatorConfig.topic || currentGenerationCount >= 5)) {
+                                                                        if (!isPremium && currentGenerationCount >= 5) {
+                                                                            setShowLimitModal(true);
+                                                                            return;
+                                                                        }
+                                                                        handleGenerate();
+                                                                    }
+                                                                }
+                                                            }}
                                                         />
+                                                        <div className="flex justify-between items-center text-[11px] text-slate-400 mt-1.5 px-1 font-mono">
+                                                            <span>Ctrl + Enter para redactar</span>
+                                                            <span>{generatorConfig.topic.length} caracteres</span>
+                                                        </div>
                                                     </div>
 
                                                     {/* Humanizer Anti-AI Toggle */}
