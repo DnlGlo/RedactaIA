@@ -3180,7 +3180,30 @@ const App = () => {
                             ))}
                         </div>
 
-                        </section>
+                        {/* Executive Stats Strip */}
+                        <div className="bg-slate-900/70 backdrop-blur-2xl rounded-[2.5rem] p-10 md:p-12 border border-white/[0.08] shadow-2xl relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-80 h-80 bg-primary-500/10 blur-[100px] pointer-events-none -z-10"></div>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
+                                {[
+                                    { number: "2,000+", label: t.stats.users, badge: "🟢 Red Activa" },
+                                    { number: "50K+", label: t.stats.texts, badge: "⚡ 450 tokens/s" },
+                                    { number: "11", label: t.stats.langs, badge: "🌐 Sintaxis Nativa" },
+                                    { number: "99.4%", label: t.stats.satisfaction, badge: "🛡️ Cero Detección" }
+                                ].map((stat, i) => (
+                                    <div key={i} className="pt-6 md:pt-0 md:px-6">
+                                        <div className="text-3xl md:text-5xl font-black bg-gradient-to-r from-white via-primary-200 to-indigo-300 bg-clip-text text-transparent mb-2">
+                                            {stat.number}
+                                        </div>
+                                        <div className="text-slate-300 font-bold text-sm mb-2">{stat.label}</div>
+                                        <span className="inline-block text-[10px] font-mono text-slate-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
+                                            {stat.badge}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 {/* FAQ Section */}
                 <section id="faq" className="relative py-32 bg-slate-950 text-white overflow-hidden border-t border-white/[0.06]">
