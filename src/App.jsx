@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
     Pen,
     Zap,
@@ -589,6 +589,19 @@ const App = () => {
     const [heroDemoTab, setHeroDemoTab] = useState('tfg');
     const [activeTestimonial, setActiveTestimonial] = useState(0);
     const [mobileStudioTab, setMobileStudioTab] = useState('controls'); // 'controls' | 'canvas'
+
+    // Horizontal Sliders Refs & Scroll Helpers
+    const benefitsSliderRef = useRef(null);
+    const featuresSliderRef = useRef(null);
+    const pricingSliderRef = useRef(null);
+    const testimonialsSliderRef = useRef(null);
+
+    const scrollSlider = (sliderRef, direction) => {
+        if (sliderRef && sliderRef.current) {
+            const scrollAmount = direction === 'left' ? -340 : 340;
+            sliderRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+    };
 
     const heroDemoKeys = ['tfg', 'viral', 'formal'];
     const handlePrevHeroDemo = () => {
@@ -1643,7 +1656,36 @@ const App = () => {
 
                     {/* 3 Benefit Metric Badges */}
                     <div className="max-w-6xl mx-auto px-4 mt-28 relative z-10">
-                        <div className="grid md:grid-cols-3 gap-6">
+                        {/* Mobile Navigation Arrows */}
+                        <div className="md:hidden flex items-center justify-between mb-4">
+                            <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400 font-bold flex items-center gap-1.5">
+                                <Sparkles size={13} className="text-amber-400" />
+                                <span>Ventajas Principales</span>
+                            </span>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(benefitsSliderRef, 'left')}
+                                    className="p-2 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-md"
+                                    aria-label="Anterior ventaja"
+                                >
+                                    <ChevronLeft size={16} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(benefitsSliderRef, 'right')}
+                                    className="p-2 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-md"
+                                    aria-label="Siguiente ventaja"
+                                >
+                                    <ChevronRight size={16} />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div 
+                            ref={benefitsSliderRef}
+                            className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0"
+                        >
                             {[
                                 { title: t.benefits.speed_title, desc: t.benefits.speed_desc, icon: <Zap className="text-amber-400" size={24} />, badge: '< 2 Segundos' },
                                 { title: t.benefits.quality_title, desc: t.benefits.quality_desc, icon: <ShieldCheck className="text-emerald-400" size={24} />, badge: '99.6% Humano' },
@@ -1655,7 +1697,7 @@ const App = () => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.1 }}
-                                    className="bg-slate-900/60 backdrop-blur-2xl p-8 rounded-[2rem] border border-white/[0.08] hover:border-primary-500/50 transition-all shadow-xl group"
+                                    className="w-[85vw] sm:w-[320px] md:w-auto min-w-[85vw] sm:min-w-[320px] md:min-w-0 snap-center shrink-0 md:shrink bg-slate-900/60 backdrop-blur-2xl p-7 md:p-8 rounded-[2rem] border border-white/[0.08] hover:border-primary-500/50 transition-all shadow-xl group flex flex-col justify-between"
                                 >
                                     <div className="flex items-center justify-between mb-5">
                                         <div className="w-13 h-13 p-3 rounded-2xl bg-slate-800/80 border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -1854,15 +1896,44 @@ const App = () => {
                             </p>
                         </div>
 
+                        {/* Mobile Navigation Arrows */}
+                        <div className="lg:hidden flex items-center justify-between mb-6">
+                            <span className="text-xs font-mono text-slate-400 font-bold flex items-center gap-1.5">
+                                <Sparkles size={13} className="text-primary-400" />
+                                <span>Desliza para ver módulos</span>
+                            </span>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(featuresSliderRef, 'left')}
+                                    className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg"
+                                    aria-label="Módulo anterior"
+                                >
+                                    <ChevronLeft size={18} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(featuresSliderRef, 'right')}
+                                    className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg"
+                                    aria-label="Módulo siguiente"
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
+                            </div>
+                        </div>
+
                         {/* Executive High-Density Bento Grid */}
-                        <div className="grid lg:grid-cols-3 gap-6">
+                        <div 
+                            ref={featuresSliderRef}
+                            className="flex lg:grid lg:grid-cols-3 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-6 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0"
+                        >
                             {/* Bento 1: Large Col Span 2 (Anti-Detection Engine & Cliché Stripper) */}
                             <motion.div
                                 initial={{ opacity: 0, y: 25 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5 }}
-                                className="lg:col-span-2 p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-emerald-950/20 border border-white/10 hover:border-emerald-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                                className="w-[88vw] sm:w-[520px] lg:w-auto min-w-[88vw] sm:min-w-[520px] lg:min-w-0 snap-center shrink-0 lg:shrink lg:col-span-2 p-7 sm:p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-emerald-950/20 border border-white/10 hover:border-emerald-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
                             >
                                 <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 blur-[110px] pointer-events-none rounded-full"></div>
 
@@ -1942,7 +2013,7 @@ const App = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.1 }}
-                                className="p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-white/10 hover:border-amber-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                                className="w-[88vw] sm:w-[380px] lg:w-auto min-w-[88vw] sm:min-w-[380px] lg:min-w-0 snap-center shrink-0 lg:shrink p-7 sm:p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-amber-950/20 border border-white/10 hover:border-amber-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
                             >
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 blur-[90px] pointer-events-none rounded-full"></div>
 
@@ -2002,7 +2073,7 @@ const App = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.2 }}
-                                className="p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/20 border border-white/10 hover:border-primary-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                                className="w-[88vw] sm:w-[380px] lg:w-auto min-w-[88vw] sm:min-w-[380px] lg:min-w-0 snap-center shrink-0 lg:shrink p-7 sm:p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/20 border border-white/10 hover:border-primary-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
                             >
                                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/10 blur-[90px] pointer-events-none rounded-full"></div>
 
@@ -2059,7 +2130,7 @@ const App = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.3 }}
-                                className="lg:col-span-2 p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/25 border border-white/10 hover:border-indigo-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
+                                className="w-[88vw] sm:w-[520px] lg:w-auto min-w-[88vw] sm:min-w-[520px] lg:min-w-0 snap-center shrink-0 lg:shrink lg:col-span-2 p-7 sm:p-8 md:p-10 rounded-[2.5rem] bg-gradient-to-br from-slate-900/90 via-slate-900/70 to-indigo-950/25 border border-white/10 hover:border-indigo-500/40 shadow-2xl backdrop-blur-2xl relative overflow-hidden flex flex-col justify-between group transition-all duration-300"
                             >
                                 <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 blur-[110px] pointer-events-none rounded-full"></div>
 
@@ -2271,7 +2342,7 @@ const App = () => {
                                     </button>
                                 </div>
 
-                                <div className="grid lg:grid-cols-12 min-h-[560px] lg:min-h-[640px]">
+                                <div className="grid lg:grid-cols-12 min-h-0 lg:min-h-[640px]">
                                     {/* Left Column (5 cols): Controls & Prompt */}
                                     <div className={`lg:col-span-5 p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 bg-slate-50/60 dark:bg-[#0c111d] border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/[0.08] flex-col justify-between ${mobileStudioTab === "controls" ? "flex" : "hidden lg:flex"}`}>
 
@@ -2289,7 +2360,7 @@ const App = () => {
                                                 </div>
                                                 <textarea
                                                     id="generator-topic-input"
-                                                    className="w-full p-4 rounded-2xl bg-white dark:bg-slate-950/80 border-2 border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm font-medium leading-relaxed outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all resize-none h-44 custom-scrollbar shadow-inner"
+                                                    className="w-full p-4 rounded-2xl bg-white dark:bg-slate-950/80 border-2 border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm font-medium leading-relaxed outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all resize-none h-36 sm:h-44 custom-scrollbar shadow-inner"
                                                     placeholder={t.generator.topic_placeholder}
                                                     value={generatorConfig.topic}
                                                     onChange={(e) => setGeneratorConfig({ ...generatorConfig, topic: e.target.value })}
@@ -2644,23 +2715,24 @@ const App = () => {
                                                                             style: item.style
                                                                         });
                                                                         showToast(`Idea cargada: ${item.tag}`, 'info');
+                                                                        setMobileStudioTab('controls');
                                                                         const el = document.getElementById('generator-topic-input');
                                                                         if (el) el.focus();
                                                                     }}
-                                                                    className="w-full text-left p-3.5 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-slate-900/60 hover:bg-primary-50/80 dark:hover:bg-primary-950/30 hover:border-primary-500/50 transition-all flex items-center justify-between gap-3 group shadow-sm active:scale-[0.99]"
+                                                                    className="w-full text-left p-4 rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-slate-50/80 dark:bg-slate-900/60 hover:bg-primary-50/80 dark:hover:bg-primary-950/30 hover:border-primary-500/50 transition-all flex items-center justify-between gap-3 group shadow-sm active:scale-[0.99]"
                                                                 >
-                                                                    <div className="flex items-center gap-3 truncate">
-                                                                        <span className="text-xl shrink-0">{item.icon}</span>
-                                                                        <div className="truncate">
-                                                                            <span className="text-[10px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 block mb-0.5">
+                                                                    <div className="flex items-start gap-3 w-full">
+                                                                        <span className="text-xl shrink-0 mt-0.5">{item.icon}</span>
+                                                                        <div className="flex-1 min-w-0">
+                                                                            <span className="text-[10px] font-black uppercase tracking-widest text-primary-600 dark:text-primary-400 block mb-1">
                                                                                 {item.tag}
                                                                             </span>
-                                                                            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">
+                                                                            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 leading-snug break-words">
                                                                                 {item.text}
                                                                             </p>
                                                                         </div>
                                                                     </div>
-                                                                    <ArrowRight size={16} className="text-slate-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all shrink-0" />
+                                                                    <ArrowRight size={16} className="text-slate-400 group-hover:text-primary-500 group-hover:translate-x-1 transition-all shrink-0 mt-1" />
                                                                 </button>
                                                             ))}
                                                         </div>
@@ -2737,15 +2809,44 @@ const App = () => {
                             </div>
                         </div>
 
+                        {/* Mobile Navigation Arrows */}
+                        <div className="lg:hidden flex items-center justify-between mb-6">
+                            <span className="text-xs font-mono text-slate-400 font-bold flex items-center gap-1.5">
+                                <Sparkles size={13} className="text-primary-400" />
+                                <span>Desliza para comparar planes</span>
+                            </span>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(pricingSliderRef, 'left')}
+                                    className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg"
+                                    aria-label="Plan anterior"
+                                >
+                                    <ChevronLeft size={18} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(pricingSliderRef, 'right')}
+                                    className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg"
+                                    aria-label="Plan siguiente"
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
+                            </div>
+                        </div>
+
                         {/* Pricing Cards Grid */}
-                        <div className="grid lg:grid-cols-3 gap-8 items-stretch mb-16">
+                        <div 
+                            ref={pricingSliderRef}
+                            className="flex lg:grid lg:grid-cols-3 gap-6 lg:gap-8 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-6 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 mb-16"
+                        >
                             {/* Básico */}
                             <motion.div
                                 initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.1 }}
-                                className="bg-slate-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-white/[0.2] rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group"
+                                className="w-[88vw] sm:w-[360px] lg:w-auto min-w-[88vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 lg:shrink bg-slate-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-white/[0.2] rounded-[2.5rem] p-7 sm:p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group"
                             >
                                 <div>
                                     <div className="flex items-center justify-between mb-6">
@@ -2819,7 +2920,7 @@ const App = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.2 }}
-                                className="relative bg-gradient-to-b from-primary-950/50 via-slate-900/90 to-slate-900/95 border-2 border-primary-500/60 shadow-[0_0_80px_-20px_rgba(99,102,241,0.35)] rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-300 group"
+                                className="w-[88vw] sm:w-[360px] lg:w-auto min-w-[88vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 lg:shrink relative bg-gradient-to-b from-primary-950/50 via-slate-900/90 to-slate-900/95 border-2 border-primary-500/60 shadow-[0_0_80px_-20px_rgba(99,102,241,0.35)] rounded-[2.5rem] p-7 sm:p-8 md:p-10 flex flex-col justify-between transition-all duration-300 group"
                             >
                                 {/* Glowing Popular Badge */}
                                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 via-indigo-500 to-purple-500 text-white px-5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg shadow-primary-500/40 flex items-center gap-1.5 whitespace-nowrap">
@@ -2905,7 +3006,7 @@ const App = () => {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: 0.3 }}
-                                className="bg-slate-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-white/[0.2] rounded-[2.5rem] p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group"
+                                className="w-[88vw] sm:w-[360px] lg:w-auto min-w-[88vw] sm:min-w-[360px] lg:min-w-0 snap-center shrink-0 lg:shrink bg-slate-900/60 backdrop-blur-2xl border border-white/[0.08] hover:border-white/[0.2] rounded-[2.5rem] p-7 sm:p-8 md:p-10 flex flex-col justify-between transition-all duration-300 relative group"
                             >
                                 <div>
                                     <div className="flex items-center justify-between mb-6">
@@ -3002,8 +3103,37 @@ const App = () => {
                             </p>
                         </div>
 
-                        {/* Desktop Grid View */}
-                        <div className="hidden md:grid md:grid-cols-3 gap-8 mb-20">
+                        {/* Mobile Navigation Arrows */}
+                        <div className="md:hidden flex items-center justify-between mb-6">
+                            <span className="text-xs font-mono text-slate-400 font-bold flex items-center gap-1.5">
+                                <Star size={13} className="text-amber-400 fill-amber-400" />
+                                <span>Desliza para ver reseñas</span>
+                            </span>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(testimonialsSliderRef, 'left')}
+                                    className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg"
+                                    aria-label="Reseña anterior"
+                                >
+                                    <ChevronLeft size={18} />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollSlider(testimonialsSliderRef, 'right')}
+                                    className="p-2.5 rounded-xl bg-slate-900 border border-white/10 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg"
+                                    aria-label="Reseña siguiente"
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Testimonials Horizontal Carousel on Mobile / Grid on Desktop */}
+                        <div 
+                            ref={testimonialsSliderRef}
+                            className="flex md:grid md:grid-cols-3 gap-6 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-6 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 mb-20"
+                        >
                             {t.testimonials_list.map((testimonial, i) => (
                                 <motion.div
                                     key={i}
@@ -3011,7 +3141,7 @@ const App = () => {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.12, duration: 0.5 }}
-                                    className="bg-slate-900/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/[0.08] hover:border-primary-500/30 transition-all duration-300 flex flex-col justify-between shadow-xl"
+                                    className="w-[88vw] sm:w-[360px] md:w-auto min-w-[88vw] sm:min-w-[360px] md:min-w-0 snap-center shrink-0 md:shrink bg-slate-900/60 backdrop-blur-xl p-7 sm:p-8 rounded-[2.5rem] border border-white/[0.08] hover:border-primary-500/30 transition-all duration-300 flex flex-col justify-between shadow-xl"
                                 >
                                     <div>
                                         <div className="flex items-center justify-between mb-6">
@@ -3050,133 +3180,7 @@ const App = () => {
                             ))}
                         </div>
 
-                        {/* Mobile Interactive Carousel with Arrows */}
-                        <div className="md:hidden mb-16 relative">
-                            <div className="relative overflow-hidden">
-                                <AnimatePresence mode="wait">
-                                    <motion.div
-                                        key={activeTestimonial}
-                                        initial={{ opacity: 0, x: 20 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        exit={{ opacity: 0, x: -20 }}
-                                        transition={{ duration: 0.3 }}
-                                        className="bg-slate-900/80 backdrop-blur-2xl p-6 rounded-3xl border border-white/15 shadow-2xl flex flex-col justify-between min-h-[320px]"
-                                    >
-                                        <div>
-                                            <div className="flex items-center justify-between mb-5">
-                                                <div className="flex items-center gap-3">
-                                                    <img
-                                                        src={t.testimonials_list[activeTestimonial].avatar}
-                                                        alt={t.testimonials_list[activeTestimonial].name}
-                                                        className="w-11 h-11 rounded-full border border-white/10 bg-slate-800"
-                                                    />
-                                                    <div>
-                                                        <h4 className="font-bold text-white text-base leading-tight">
-                                                            {t.testimonials_list[activeTestimonial].name}
-                                                        </h4>
-                                                        <p className="text-xs text-slate-400 font-medium">
-                                                            {t.testimonials_list[activeTestimonial].role} • {t.testimonials_list[activeTestimonial].company}
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                                                    ✓ Verificado
-                                                </span>
-                                            </div>
-
-                                            <div className="flex items-center gap-1 mb-4">
-                                                {[...Array(5)].map((_, s) => (
-                                                    <Star key={s} size={15} className="text-amber-400 fill-amber-400" />
-                                                ))}
-                                            </div>
-
-                                            <p className="text-slate-200 leading-relaxed text-sm font-medium italic">
-                                                "{t.testimonials_list[activeTestimonial].text}"
-                                            </p>
-                                        </div>
-
-                                        <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400">
-                                            <span className="font-mono text-[11px] text-primary-400">Turnitin: 0% IA detectada</span>
-                                            <span className="text-[11px] font-mono text-slate-500">
-                                                {activeTestimonial + 1} / {t.testimonials_list.length}
-                                            </span>
-                                        </div>
-                                    </motion.div>
-                                </AnimatePresence>
-                            </div>
-
-                            {/* Carousel Arrow Controls & Dots */}
-                            <div className="flex items-center justify-between mt-6 px-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setActiveTestimonial(prev => (prev === 0 ? t.testimonials_list.length - 1 : prev - 1))}
-                                    className="p-3 rounded-2xl bg-slate-900 border border-white/15 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg flex items-center gap-1.5 text-xs font-bold"
-                                    aria-label="Valoración anterior"
-                                >
-                                    <ChevronLeft size={16} />
-                                    <span>Anterior</span>
-                                </button>
-
-                                <div className="flex items-center gap-2">
-                                    {t.testimonials_list.map((_, dotIdx) => (
-                                        <button
-                                            key={dotIdx}
-                                            onClick={() => setActiveTestimonial(dotIdx)}
-                                            className={`transition-all rounded-full ${
-                                                activeTestimonial === dotIdx
-                                                    ? 'w-7 h-2 bg-emerald-400 shadow-sm shadow-emerald-400/50'
-                                                    : 'w-2 h-2 bg-slate-700 hover:bg-slate-500'
-                                            }`}
-                                            aria-label={`Ir a la reseña ${dotIdx + 1}`}
-                                        />
-                                    ))}
-                                </div>
-
-                                <button
-                                    type="button"
-                                    onClick={() => setActiveTestimonial(prev => (prev === t.testimonials_list.length - 1 ? 0 : prev + 1))}
-                                    className="p-3 rounded-2xl bg-slate-900 border border-white/15 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg flex items-center gap-1.5 text-xs font-bold"
-                                    aria-label="Siguiente valoración"
-                                >
-                                    <span>Siguiente</span>
-                                    <ChevronRight size={16} />
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* Executive Stats Strip */}
-                        <div className="bg-slate-900/70 backdrop-blur-2xl rounded-[2.5rem] p-10 md:p-12 border border-white/[0.08] shadow-2xl relative overflow-hidden">
-                            <div className="absolute top-0 right-0 w-80 h-80 bg-primary-500/10 blur-[100px] pointer-events-none -z-10"></div>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/[0.08]">
-                                {[
-                                    { number: "2,000+", label: t.stats.users, badge: "🟢 Red Activa" },
-                                    { number: "50K+", label: t.stats.texts, badge: "⚡ 450 tokens/s" },
-                                    { number: "11", label: t.stats.langs, badge: "🌐 Sintaxis Nativa" },
-                                    { number: "99.4%", label: t.stats.satisfaction, badge: "🛡️ Cero Detección" }
-                                ].map((stat, i) => (
-                                    <div key={i} className="pt-6 md:pt-0 md:px-6">
-                                        <div className="text-3xl md:text-5xl font-black bg-gradient-to-r from-white via-primary-200 to-indigo-300 bg-clip-text text-transparent mb-2">
-                                            {stat.number}
-                                        </div>
-                                        <div className="text-slate-300 font-bold text-sm mb-2">{stat.label}</div>
-                                        <span className="inline-block text-[10px] font-mono text-slate-400 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
-                                            {stat.badge}
-                                        </span>
-                                    </div>
-                                ))}
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={handleNextComparison}
-                                    className="md:hidden w-10 h-10 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center border border-slate-700/80 shrink-0 shadow-md active:scale-90 transition-all"
-                                    aria-label="Siguiente caso"
-                                >
-                                    <ChevronRight size={18} />
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                        </section>
 
                 {/* FAQ Section */}
                 <section id="faq" className="relative py-32 bg-slate-950 text-white overflow-hidden border-t border-white/[0.06]">
