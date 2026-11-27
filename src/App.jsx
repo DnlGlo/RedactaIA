@@ -12,6 +12,8 @@ import {
     Mail,
     Share2,
     ChevronDown,
+    ChevronLeft,
+    ChevronRight,
     Sparkles,
     Languages,
     Type,
@@ -585,6 +587,36 @@ const App = () => {
     const [isHumanizerActive, setIsHumanizerActive] = useState(true);
     const [activeComparisonTab, setActiveComparisonTab] = useState('essay');
     const [heroDemoTab, setHeroDemoTab] = useState('tfg');
+    const [activeTestimonial, setActiveTestimonial] = useState(0);
+    const [mobileStudioTab, setMobileStudioTab] = useState('controls'); // 'controls' | 'canvas'
+
+    const heroDemoKeys = ['tfg', 'viral', 'formal'];
+    const handlePrevHeroDemo = () => {
+        setHeroDemoTab(prev => {
+            const idx = heroDemoKeys.indexOf(prev);
+            return heroDemoKeys[(idx - 1 + heroDemoKeys.length) % heroDemoKeys.length];
+        });
+    };
+    const handleNextHeroDemo = () => {
+        setHeroDemoTab(prev => {
+            const idx = heroDemoKeys.indexOf(prev);
+            return heroDemoKeys[(idx + 1) % heroDemoKeys.length];
+        });
+    };
+
+    const comparisonKeys = ['essay', 'script', 'letter'];
+    const handlePrevComparison = () => {
+        setActiveComparisonTab(prev => {
+            const idx = comparisonKeys.indexOf(prev);
+            return comparisonKeys[(idx - 1 + comparisonKeys.length) % comparisonKeys.length];
+        });
+    };
+    const handleNextComparison = () => {
+        setActiveComparisonTab(prev => {
+            const idx = comparisonKeys.indexOf(prev);
+            return comparisonKeys[(idx + 1) % comparisonKeys.length];
+        });
+    };
 
     const heroDemoSnippets = {
         tfg: {
@@ -1462,29 +1494,53 @@ const App = () => {
                                     </div>
 
                                     {/* Interactive Preset Tabs */}
-                                    <div className="p-4 bg-slate-950/50 border-b border-white/[0.08] flex flex-wrap items-center gap-2">
-                                        <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 pl-2 hidden sm:inline">
-                                            Ejemplos en vivo:
-                                        </span>
-                                        {[
-                                            { id: 'tfg', label: 'Ensayo Universitario (TFG)', icon: <GraduationCap size={14} /> },
-                                            { id: 'viral', label: 'Guion TikTok Viral', icon: <Video size={14} /> },
-                                            { id: 'formal', label: 'Carta Formal / Empresa', icon: <Briefcase size={14} /> },
-                                        ].map(tab => (
+                                    <div className="p-3 sm:p-4 bg-slate-950/50 border-b border-white/[0.08] flex items-center justify-between gap-2">
+                                        <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar py-0.5 max-w-full">
+                                            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 pl-1 hidden sm:inline">
+                                                Ejemplos en vivo:
+                                            </span>
+                                            {[
+                                                { id: 'tfg', label: 'Ensayo Universitario', fullLabel: 'Ensayo Universitario (TFG)', icon: <GraduationCap size={14} /> },
+                                                { id: 'viral', label: 'Guion TikTok', fullLabel: 'Guion TikTok Viral', icon: <Video size={14} /> },
+                                                { id: 'formal', label: 'Carta Formal', fullLabel: 'Carta Formal / Empresa', icon: <Briefcase size={14} /> },
+                                            ].map(tab => (
+                                                <button
+                                                    key={tab.id}
+                                                    type="button"
+                                                    onClick={() => setHeroDemoTab(tab.id)}
+                                                    className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                                                        heroDemoTab === tab.id
+                                                            ? 'bg-primary-600 text-white shadow-md shadow-primary-600/30'
+                                                            : 'bg-slate-800/60 hover:bg-slate-800 text-slate-300 border border-white/5'
+                                                    }`}
+                                                >
+                                                    {tab.icon}
+                                                    <span className="sm:hidden">{tab.label}</span>
+                                                    <span className="hidden sm:inline">{tab.fullLabel}</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                        {/* Mobile Arrow Navigation */}
+                                        <div className="flex items-center gap-1 shrink-0">
                                             <button
-                                                key={tab.id}
                                                 type="button"
-                                                onClick={() => setHeroDemoTab(tab.id)}
-                                                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                                                    heroDemoTab === tab.id
-                                                        ? 'bg-primary-600 text-white shadow-md shadow-primary-600/30'
-                                                        : 'bg-slate-800/60 hover:bg-slate-800 text-slate-300 border border-white/5'
-                                                }`}
+                                                onClick={handlePrevHeroDemo}
+                                                className="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-white/10 transition-all active:scale-90"
+                                                aria-label="Ejemplo anterior"
+                                                title="Anterior"
                                             >
-                                                {tab.icon}
-                                                <span>{tab.label}</span>
+                                                <ChevronLeft size={16} />
                                             </button>
-                                        ))}
+                                            <button
+                                                type="button"
+                                                onClick={handleNextHeroDemo}
+                                                className="w-8 h-8 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center border border-white/10 transition-all active:scale-90"
+                                                aria-label="Siguiente ejemplo"
+                                                title="Siguiente"
+                                            >
+                                                <ChevronRight size={16} />
+                                            </button>
+                                        </div>
                                     </div>
 
                                     {/* Workstation Body */}
@@ -1567,6 +1623,7 @@ const App = () => {
                                                             ...prev,
                                                             topic: heroDemoSnippets[heroDemoTab].prompt
                                                         }));
+                                                        setMobileStudioTab('controls');
                                                         scrollToSection('generator');
                                                         const input = document.getElementById('generator-topic-input');
                                                         if (input) input.focus();
@@ -2072,7 +2129,7 @@ const App = () => {
                 </section>
 
                 {/* Generator Section */}
-                <section id="generator" className="py-28 px-4 sm:px-6 lg:px-8 relative bg-slate-50/50 dark:bg-slate-950">
+                <section id="generator" className="py-16 sm:py-28 px-3 sm:px-6 lg:px-8 relative bg-slate-50/50 dark:bg-slate-950 overflow-x-hidden">
                     <div className="max-w-7xl mx-auto">
                         {/* Section Header */}
                         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -2091,7 +2148,7 @@ const App = () => {
                         {/* Studio Workspace Card */}
                         <div className="bg-white dark:bg-[#0c111d] rounded-[2.5rem] shadow-2xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden backdrop-blur-2xl">
                             {/* Window Chrome Bar */}
-                            <div className="px-6 py-4 bg-slate-100/80 dark:bg-[#07090e]/90 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between flex-wrap gap-3">
+                            <div className="px-4 py-3 sm:px-6 sm:py-4 bg-slate-100/80 dark:bg-[#07090e]/90 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between flex-wrap gap-2 sm:gap-3">
                                 <div className="flex items-center gap-3">
                                     <div className="flex items-center gap-1.5">
                                         <div className="w-3 h-3 rounded-full bg-rose-500/80"></div>
@@ -2183,9 +2240,41 @@ const App = () => {
                                 </AnimatePresence>
 
                                 {/* Main Studio Grid */}
-                                <div className="grid lg:grid-cols-12 min-h-[640px]">
+                                {/* Mobile Studio Tab Switcher */}
+                                <div className="lg:hidden flex border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-100/60 dark:bg-slate-950/80 p-1.5 gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => setMobileStudioTab('controls')}
+                                        className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                                            mobileStudioTab === 'controls'
+                                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm border border-slate-200/60 dark:border-white/10'
+                                                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                                        }`}
+                                    >
+                                        <Sliders size={14} className="text-primary-500" />
+                                        <span>1. Configurar Prompt</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setMobileStudioTab('canvas')}
+                                        className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 relative ${
+                                            mobileStudioTab === 'canvas'
+                                                ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm border border-slate-200/60 dark:border-white/10'
+                                                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                                        }`}
+                                    >
+                                        <FileText size={14} className="text-emerald-500" />
+                                        <span>2. Lienzo / Resultado</span>
+                                        {generatedText && (
+                                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        )}
+                                    </button>
+                                </div>
+
+                                <div className="grid lg:grid-cols-12 min-h-[560px] lg:min-h-[640px]">
                                     {/* Left Column (5 cols): Controls & Prompt */}
-                                    <div className="lg:col-span-5 p-6 md:p-8 space-y-6 bg-slate-50/60 dark:bg-[#0c111d] border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between">
+                                    <div className={`lg:col-span-5 p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 bg-slate-50/60 dark:bg-[#0c111d] border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/[0.08] flex-col justify-between ${mobileStudioTab === "controls" ? "flex" : "hidden lg:flex"}`}>
+
                                         <div className="space-y-6">
                                             {/* Prompt Input */}
                                             <div>
@@ -2406,10 +2495,26 @@ const App = () => {
                                     </div>
 
                                     {/* Right Column (7 cols): Document Canvas */}
-                                    <div className="lg:col-span-7 p-6 md:p-8 flex flex-col justify-between bg-white dark:bg-[#07090e]">
+                                    <div className={`lg:col-span-7 p-4 sm:p-6 md:p-8 flex-col justify-between bg-white dark:bg-[#07090e] ${mobileStudioTab === "canvas" ? "flex" : "hidden lg:flex"}`}>
+
                                         <div className="h-full flex flex-col">
                                             {/* Canvas Header */}
-                                            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-slate-200/80 dark:border-white/[0.08]">
+                                            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-4 sm:mb-6 border-b border-slate-200/80 dark:border-white/[0.08]">
+                                                    <div className="lg:hidden w-full pb-2 flex items-center justify-between">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setMobileStudioTab('controls')}
+                                                            className="text-xs font-bold text-primary-600 dark:text-primary-400 flex items-center gap-1.5 hover:underline"
+                                                        >
+                                                            <ChevronLeft size={14} />
+                                                            <span>Volver a configurar prompt</span>
+                                                        </button>
+                                                        {wordCount > 0 && (
+                                                            <span className="text-[11px] font-mono text-slate-400">
+                                                                {wordCount} palabras
+                                                            </span>
+                                                        )}
+                                                    </div>
                                                 <div className="flex items-center gap-3">
                                                     <span className="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-300 flex items-center gap-2">
                                                         <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
@@ -2429,7 +2534,7 @@ const App = () => {
                                                         onClick={handleCopy}
                                                         disabled={!generatedText || generatedText === t.generator_status.loading}
                                                         title="Copiar texto"
-                                                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30"
+                                                        className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1 sm:gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30 shrink-0"
                                                     >
                                                         {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
                                                         <span>{copied ? t.generator.copied : t.generator.copy}</span>
@@ -2438,7 +2543,7 @@ const App = () => {
                                                         onClick={handleDownloadPDF}
                                                         disabled={!generatedText || generatedText === t.generator_status.loading}
                                                         title="Descargar en PDF"
-                                                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30"
+                                                        className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1 sm:gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30 shrink-0"
                                                     >
                                                         <FileText size={14} className="text-rose-500" />
                                                         <span>PDF</span>
@@ -2447,7 +2552,7 @@ const App = () => {
                                                         onClick={handleDownload}
                                                         disabled={!generatedText || generatedText === t.generator_status.loading}
                                                         title="Descargar archivo TXT"
-                                                        className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30"
+                                                        className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 transition-all border border-slate-200 dark:border-slate-700 flex items-center gap-1 sm:gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 disabled:opacity-30 shrink-0"
                                                     >
                                                         <Download size={14} />
                                                         <span>TXT</span>
@@ -2897,7 +3002,8 @@ const App = () => {
                             </p>
                         </div>
 
-                        <div className="grid md:grid-cols-3 gap-8 mb-20">
+                        {/* Desktop Grid View */}
+                        <div className="hidden md:grid md:grid-cols-3 gap-8 mb-20">
                             {t.testimonials_list.map((testimonial, i) => (
                                 <motion.div
                                     key={i}
@@ -2908,7 +3014,6 @@ const App = () => {
                                     className="bg-slate-900/60 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/[0.08] hover:border-primary-500/30 transition-all duration-300 flex flex-col justify-between shadow-xl"
                                 >
                                     <div>
-                                        {/* Header with Avatar & Verified Badge */}
                                         <div className="flex items-center justify-between mb-6">
                                             <div className="flex items-center gap-3.5">
                                                 <img
@@ -2926,26 +3031,117 @@ const App = () => {
                                             </span>
                                         </div>
 
-                                        {/* Stars */}
                                         <div className="flex items-center gap-1 mb-4">
                                             {[...Array(5)].map((_, s) => (
                                                 <Star key={s} size={15} className="text-amber-400 fill-amber-400" />
                                             ))}
                                         </div>
 
-                                        {/* Quote */}
                                         <p className="text-slate-300 leading-relaxed text-sm font-medium italic">
                                             "{testimonial.text}"
                                         </p>
                                     </div>
 
-                                    {/* Bottom metric tag */}
                                     <div className="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
                                         <span className="font-mono text-[11px] text-primary-400">Turnitin: 0% IA detectada</span>
                                         <span className="text-[11px] text-slate-500">Uso diario</span>
                                     </div>
                                 </motion.div>
                             ))}
+                        </div>
+
+                        {/* Mobile Interactive Carousel with Arrows */}
+                        <div className="md:hidden mb-16 relative">
+                            <div className="relative overflow-hidden">
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={activeTestimonial}
+                                        initial={{ opacity: 0, x: 20 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: -20 }}
+                                        transition={{ duration: 0.3 }}
+                                        className="bg-slate-900/80 backdrop-blur-2xl p-6 rounded-3xl border border-white/15 shadow-2xl flex flex-col justify-between min-h-[320px]"
+                                    >
+                                        <div>
+                                            <div className="flex items-center justify-between mb-5">
+                                                <div className="flex items-center gap-3">
+                                                    <img
+                                                        src={t.testimonials_list[activeTestimonial].avatar}
+                                                        alt={t.testimonials_list[activeTestimonial].name}
+                                                        className="w-11 h-11 rounded-full border border-white/10 bg-slate-800"
+                                                    />
+                                                    <div>
+                                                        <h4 className="font-bold text-white text-base leading-tight">
+                                                            {t.testimonials_list[activeTestimonial].name}
+                                                        </h4>
+                                                        <p className="text-xs text-slate-400 font-medium">
+                                                            {t.testimonials_list[activeTestimonial].role} • {t.testimonials_list[activeTestimonial].company}
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                                                    ✓ Verificado
+                                                </span>
+                                            </div>
+
+                                            <div className="flex items-center gap-1 mb-4">
+                                                {[...Array(5)].map((_, s) => (
+                                                    <Star key={s} size={15} className="text-amber-400 fill-amber-400" />
+                                                ))}
+                                            </div>
+
+                                            <p className="text-slate-200 leading-relaxed text-sm font-medium italic">
+                                                "{t.testimonials_list[activeTestimonial].text}"
+                                            </p>
+                                        </div>
+
+                                        <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400">
+                                            <span className="font-mono text-[11px] text-primary-400">Turnitin: 0% IA detectada</span>
+                                            <span className="text-[11px] font-mono text-slate-500">
+                                                {activeTestimonial + 1} / {t.testimonials_list.length}
+                                            </span>
+                                        </div>
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Carousel Arrow Controls & Dots */}
+                            <div className="flex items-center justify-between mt-6 px-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveTestimonial(prev => (prev === 0 ? t.testimonials_list.length - 1 : prev - 1))}
+                                    className="p-3 rounded-2xl bg-slate-900 border border-white/15 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg flex items-center gap-1.5 text-xs font-bold"
+                                    aria-label="Valoración anterior"
+                                >
+                                    <ChevronLeft size={16} />
+                                    <span>Anterior</span>
+                                </button>
+
+                                <div className="flex items-center gap-2">
+                                    {t.testimonials_list.map((_, dotIdx) => (
+                                        <button
+                                            key={dotIdx}
+                                            onClick={() => setActiveTestimonial(dotIdx)}
+                                            className={`transition-all rounded-full ${
+                                                activeTestimonial === dotIdx
+                                                    ? 'w-7 h-2 bg-emerald-400 shadow-sm shadow-emerald-400/50'
+                                                    : 'w-2 h-2 bg-slate-700 hover:bg-slate-500'
+                                            }`}
+                                            aria-label={`Ir a la reseña ${dotIdx + 1}`}
+                                        />
+                                    ))}
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setActiveTestimonial(prev => (prev === t.testimonials_list.length - 1 ? 0 : prev + 1))}
+                                    className="p-3 rounded-2xl bg-slate-900 border border-white/15 text-white hover:bg-slate-800 active:scale-95 transition-all shadow-lg flex items-center gap-1.5 text-xs font-bold"
+                                    aria-label="Siguiente valoración"
+                                >
+                                    <span>Siguiente</span>
+                                    <ChevronRight size={16} />
+                                </button>
+                            </div>
                         </div>
 
                         {/* Executive Stats Strip */}
@@ -2968,6 +3164,15 @@ const App = () => {
                                         </span>
                                     </div>
                                 ))}
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={handleNextComparison}
+                                    className="md:hidden w-10 h-10 rounded-2xl bg-slate-900 dark:bg-slate-800 text-white flex items-center justify-center border border-slate-700/80 shrink-0 shadow-md active:scale-90 transition-all"
+                                    aria-label="Siguiente caso"
+                                >
+                                    <ChevronRight size={18} />
+                                </button>
                             </div>
                         </div>
                     </div>
