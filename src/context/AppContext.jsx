@@ -130,8 +130,20 @@ export function AppProvider({ children }) {
         refreshSubscription();
     }, [refreshSubscription]);
 
-    const isPremium = !!user && (PREMIUM_USERS.includes(user.email.toLowerCase().trim()) || !!activePlan);
-    const isAdmin = !!user && ADMIN_EMAILS.includes(user.email.toLowerCase().trim());
+    const emailLower = (user?.email || '').toLowerCase().trim();
+    const isAdmin = !!user && ADMIN_EMAILS.includes(emailLower);
+    const isForcedPremium = !!user && PREMIUM_USERS.includes(emailLower);
+    const planTier = !user
+        ? 'free'
+        : isForcedPremium || /premium|empresa|enterprise/i.test(activePlan || '')
+            ? 'unlimited'
+            : /b[aá]sic/i.test(activePlan || '')
+                ? 'basic'
+                : 'free';
+    const isUnlimited = planTier === 'unlimited';
+    const isBasic = planTier === 'basic';
+    const isPremium = planTier !== 'free';
+    const monthlyLimit = isUnlimited ? Infinity : isBasic ? 50 : FREE_LIMIT;
 
     const login = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
@@ -198,7 +210,7 @@ export function AppProvider({ children }) {
 
     const registerGeneration = useCallback(
         async (contentType) => {
-            if (isPremium) return;
+            if (isUnlimited) return;
             const email = (user?.email || 'guest').toLowerCase().trim();
             const next = Math.max(usage, readLocalUsage(email)) + 1;
             writeLocalUsage(email, next);
@@ -211,7 +223,7 @@ export function AppProvider({ children }) {
                 }
             }
         },
-        [isPremium, usage, user]
+        [isUnlimited, usage, user]
     );
 
     const value = useMemo(
@@ -224,6 +236,10 @@ export function AppProvider({ children }) {
             login,
             logout,
             isPremium,
+            isBasic,
+            isUnlimited,
+            planTier,
+            monthlyLimit,
             isAdmin,
             activePlan,
             refreshSubscription,
@@ -238,7 +254,7 @@ export function AppProvider({ children }) {
             lenisRef,
             scrollTo,
         }),
-        [lang, setLang, t, L, user, login, logout, isPremium, isAdmin, activePlan, refreshSubscription, usage, refreshUsage, registerGeneration, modal, openModal, closeModal, toasts, toast, scrollTo]
+        [lang, setLang, t, L, user, login, logout, isPremium, isBasic, isUnlimited, planTier, monthlyLimit, isAdmin, activePlan, refreshSubscription, usage, refreshUsage, registerGeneration, modal, openModal, closeModal, toasts, toast, scrollTo]
     );
 
     return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

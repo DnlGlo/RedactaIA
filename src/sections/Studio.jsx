@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Copy, FileDown, FileText, Lock, Sparkles, Square, Wand2 } from 'lucide-react';
-import { FREE_LIMIT, useApp } from '../context/AppContext';
+import { useApp } from '../context/AppContext';
 import { downloadPdf, downloadTxt, streamGenerate } from '../lib/ai';
 import { EASE, Reveal, SectionHeading } from '../components/ui';
 
 const FREE_LANG_IDX = [0, 1];
+const BASIC_LANG_IDX = [0, 1, 2, 3, 4];
 const FREE_STYLE_IDX = [0, 1, 2, 3];
+const BASIC_STYLE_IDX = [0, 1, 2, 3, 4, 5];
 
 function Select({ label, value, options, onChange, lockedIdx, premium, lockedLabel }) {
     const [open, setOpen] = useState(false);
@@ -69,7 +71,7 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
 }
 
 export default function Studio() {
-    const { t, L, user, isPremium, usage, refreshUsage, registerGeneration, openModal, toast } = useApp();
+    const { t, L, user, isBasic, isUnlimited, monthlyLimit, usage, refreshUsage, registerGeneration, openModal, toast } = useApp();
     const s = t.studio;
     const [topic, setTopic] = useState('');
     const [langIdx, setLangIdx] = useState(0);
@@ -93,7 +95,9 @@ export default function Studio() {
     }, [text, status]);
 
     const words = text ? text.trim().split(/\s+/).filter(Boolean).length : 0;
-    const remaining = Math.max(0, FREE_LIMIT - usage);
+    const allowedLangIdx = isUnlimited ? null : isBasic ? BASIC_LANG_IDX : FREE_LANG_IDX;
+    const allowedStyleIdx = isUnlimited ? null : isBasic ? BASIC_STYLE_IDX : FREE_STYLE_IDX;
+    const remaining = isUnlimited ? Infinity : Math.max(0, monthlyLimit - usage);
 
     const onLocked = () => {
         toast(t.premiumOnly, 'info');
@@ -112,9 +116,9 @@ export default function Studio() {
             toast(s.errorEmpty, 'error');
             return;
         }
-        if (!isPremium) {
+        if (!isUnlimited) {
             const freshUsage = await refreshUsage();
-            if (freshUsage >= FREE_LIMIT) {
+            if (freshUsage >= monthlyLimit) {
                 openModal('limit');
                 return;
             }
@@ -231,8 +235,8 @@ export default function Studio() {
                                         label={s.language}
                                         value={langIdx}
                                         options={languages}
-                                        lockedIdx={FREE_LANG_IDX}
-                                        premium={isPremium}
+                                        lockedIdx={allowedLangIdx}
+                                        premium={isUnlimited}
                                         lockedLabel={s.locked}
                                         onChange={(i, locked) => (locked ? onLocked() : setLangIdx(i))}
                                     />
@@ -242,8 +246,8 @@ export default function Studio() {
                                     label={s.style}
                                     value={styleIdx}
                                     options={styles}
-                                    lockedIdx={FREE_STYLE_IDX}
-                                    premium={isPremium}
+                                    lockedIdx={allowedStyleIdx}
+                                    premium={isUnlimited}
                                     lockedLabel={s.locked}
                                     onChange={(i, locked) => (locked ? onLocked() : setStyleIdx(i))}
                                 />
@@ -290,7 +294,7 @@ export default function Studio() {
                                 </button>
 
                                 <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
-                                    {isPremium ? (
+                                    {isUnlimited ? (
                                         <p className="flex items-center gap-2 text-[13px] text-amber-300">
                                             <Sparkles size={14} /> {s.unlimited}
                                         </p>
@@ -299,13 +303,14 @@ export default function Studio() {
                                             <div className="mb-2.5 flex items-center justify-between text-[12px]">
                                                 <span className="text-paper/50">{s.usage}</span>
                                                 <span className="font-mono text-paper">
-                                                    {remaining}/{FREE_LIMIT}
+                                                    {remaining}/{monthlyLimit}
                                                 </span>
                                             </div>
-                                            <div className="flex gap-1">
-                                                {[...Array(FREE_LIMIT)].map((_, i) => (
-                                                    <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < remaining ? 'bg-gradient-to-r from-brand-400 to-aqua' : 'bg-white/10'}`} />
-                                                ))}
+                                            <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                                                <div
+                                                    className="h-full rounded-full bg-gradient-to-r from-brand-400 to-aqua transition-all duration-500"
+                                                    style={{ width: `${Math.min(100, (remaining / monthlyLimit) * 100)}%` }}
+                                                />
                                             </div>
                                         </>
                                     )}

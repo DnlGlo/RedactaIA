@@ -240,7 +240,7 @@ export const copy = {
         },
         limit: {
             title: 'Has llegado al límite',
-            sub: 'Has usado tus 5 generaciones gratis de este mes. Pásate a Premium para escribir sin límites.',
+            sub: 'Has alcanzado el límite de generaciones de este mes en tu plan actual. Pásate a Premium para escribir sin límites.',
             btn: 'Ver planes',
             later: 'Quizás luego',
             reset: 'Tu contador se reinicia el día 1 del mes que viene.',
@@ -484,7 +484,7 @@ export const copy = {
         },
         limit: {
             title: 'You’ve hit the limit',
-            sub: 'You’ve used your 5 free generations this month. Go Premium to write without limits.',
+            sub: 'You’ve reached this month’s generation limit on your current plan. Go Premium to write without limits.',
             btn: 'See plans',
             later: 'Maybe later',
             reset: 'Your counter resets on the 1st of next month.',
@@ -675,7 +675,7 @@ export const copy = {
         },
         limit: {
             title: 'Você chegou ao limite',
-            sub: 'Você usou suas 5 gerações grátis deste mês. Vire Premium para escrever sem limites.',
+            sub: 'Você atingiu o limite de gerações deste mês no seu plano atual. Vire Premium para escrever sem limites.',
             btn: 'Ver planos',
             later: 'Talvez depois',
             reset: 'Seu contador reinicia no dia 1 do próximo mês.',

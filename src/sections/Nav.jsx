@@ -64,7 +64,7 @@ function LangSwitch() {
 }
 
 function UserMenu() {
-    const { user, t, logout, isPremium, isAdmin, openModal, usage } = useApp();
+    const { user, t, logout, isUnlimited, isBasic, activePlan, monthlyLimit, isAdmin, openModal, usage } = useApp();
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
     useOutside(ref, () => setOpen(false));
@@ -72,7 +72,7 @@ function UserMenu() {
         <div ref={ref} className="relative">
             <button
                 onClick={() => setOpen((o) => !o)}
-                className={`flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 transition hover:bg-white/[0.08] ${isPremium ? 'ring-1 ring-amber-300/40' : ''}`}
+                className={`flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-3 transition hover:bg-white/[0.08] ${isUnlimited || isBasic ? 'ring-1 ring-amber-300/40' : ''}`}
             >
                 <img src={user.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 rounded-full object-cover" />
                 <span className="hidden max-w-[90px] truncate text-[13px] text-paper/80 sm:block">{user.name?.split(' ')[0]}</span>
@@ -95,14 +95,14 @@ function UserMenu() {
                             </div>
                         </div>
                         <div className="mx-3 mb-2 flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-[12px]">
-                            {isPremium ? (
+                            {isUnlimited ? (
                                 <span className="flex items-center gap-1.5 text-amber-300">
-                                    <Crown size={13} /> {t.nav.premium}
+                                    <Crown size={13} /> {activePlan || t.nav.premium}
                                 </span>
                             ) : (
                                 <>
-                                    <span className="text-paper/60">{t.nav.free}</span>
-                                    <span className="font-mono text-paper">{Math.min(usage, 5)}/5</span>
+                                    <span className="text-paper/60">{isBasic ? (activePlan || 'Básico') : t.nav.free}</span>
+                                    <span className="font-mono text-paper">{Math.min(usage, monthlyLimit)}/{monthlyLimit}</span>
                                 </>
                             )}
                         </div>
