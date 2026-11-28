@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: dark;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+        background: #05050a;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    html.lenis,
+    html.lenis body {
+        height: auto;
+    }
+
+    .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+        overflow: hidden;
+    }
+
+    body {
+        @apply bg-ink-950 font-sans text-paper antialiased;
+        overflow-x: hidden;
+        font-feature-settings: 'ss01', 'cv11';
+    }
+
+    ::selection {
+        background: #5468ff;
+        color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #05050a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #2a2a3d;
+        border-radius: 999px;
+        border: 2px solid #05050a;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #3d3d58;
+    }
+
+    :focus-visible {
+        outline: 2px solid #7c93ff;
+        outline-offset: 3px;
+        border-radius: 8px;
+    }
+}
+
+@layer components {
+    .container-x {
+        @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+    }
+
+    .serif-i {
+        @apply font-serif font-normal italic tracking-normal;
+    }
+
+    .text-gradient {
+        background: linear-gradient(100deg, #a9b8ff 0%, #5468ff 35%, #3ee0ff 70%, #a9b8ff 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .text-gradient-animated {
+        @apply text-gradient;
+        animation: gradient-pan 6s linear infinite;
+    }
+
+    .glass {
+        @apply border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl;
+    }
+
+    .hairline {
+        @apply border-white/[0.08];
+    }
+
+    .kicker {
+        @apply inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-paper/60;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .mask-fade-x {
+        mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .mask-fade-b {
+        mask-image: linear-gradient(to bottom, #000 60%, transparent);
+        -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    }
+
+    .grid-lines {
+        background-image:
+            linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 72px 72px;
+    }
+
+    .dot-grid {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+        background-size: 22px 22px;
+    }
+
+    /* Spotlight card: --mx / --my set from JS */
+    .spotlight {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .spotlight::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 147, 255, 0.55), transparent 45%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.4s var(--ease-out);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .spotlight::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(84, 104, 255, 0.08), transparent 40%);
+        opacity: 0;
+        transition: opacity 0.4s var(--ease-out);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .spotlight:hover::before,
+    .spotlight:hover::after {
+        opacity: 1;
+    }
+
+    /* Rotating conic border for the featured plan */
+    .conic-border {
+        position: relative;
+        isolation: isolate;
+    }
+
+    .conic-border::before {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: conic-gradient(from var(--angle), transparent 0%, #5468ff 12%, #3ee0ff 22%, transparent 34%, transparent 60%, #9b6bff 75%, transparent 88%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: spin-angle 5s linear infinite;
+        pointer-events: none;
+    }
+
+    .shimmer-text {
+        background: linear-gradient(90deg, rgba(244, 241, 234, 0.35) 0%, rgba(244, 241, 234, 1) 50%, rgba(244, 241, 234, 0.35) 100%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 2.4s linear infinite;
+    }
+
+    .caret::after {
+        content: '';
+        display: inline-block;
+        width: 2px;
+        height: 1.05em;
+        margin-left: 2px;
+        vertical-align: -0.15em;
+        background: #7c93ff;
+        animation: blink 1s steps(2, start) infinite;
+    }
+
+    .input-base {
+        @apply w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 text-[15px] text-paper outline-none transition placeholder:text-paper/30 focus:border-brand-400/60 focus:bg-white/[0.05] focus:ring-4 focus:ring-brand-500/10;
+    }
+}
+
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes spin-angle {
+    to {
+        --angle: 360deg;
+    }
+}
+
+@keyframes gradient-pan {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
