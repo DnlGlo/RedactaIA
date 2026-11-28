@@ -135,7 +135,7 @@ export function AppProvider({ children }) {
     }, [lang, toast]);
 
     const refreshUsage = useCallback(async () => {
-        const email = user?.email || 'guest';
+        const email = (user?.email || 'guest').toLowerCase().trim();
         const local = readLocalUsage(email);
         let remote = 0;
         if (user?.email) {
@@ -146,7 +146,7 @@ export function AppProvider({ children }) {
                 const { count, error } = await supabase
                     .from('generations')
                     .select('*', { count: 'exact', head: true })
-                    .eq('user_email', user.email)
+                    .eq('user_email', email)
                     .gte('created_at', start.toISOString());
                 if (!error && typeof count === 'number') remote = count;
             } catch {
@@ -156,6 +156,7 @@ export function AppProvider({ children }) {
         const eff = Math.max(local, remote);
         writeLocalUsage(email, eff);
         setUsage(eff);
+        return eff;
     }, [user]);
 
     useEffect(() => {
@@ -165,13 +166,13 @@ export function AppProvider({ children }) {
     const registerGeneration = useCallback(
         async (contentType) => {
             if (isPremium) return;
-            const email = user?.email || 'guest';
+            const email = (user?.email || 'guest').toLowerCase().trim();
             const next = Math.max(usage, readLocalUsage(email)) + 1;
             writeLocalUsage(email, next);
             setUsage(next);
             if (user?.email) {
                 try {
-                    await supabase.from('generations').insert({ user_email: user.email, content_type: contentType });
+                    await supabase.from('generations').insert({ user_email: email, content_type: contentType });
                 } catch {
                     /* ignore */
                 }
@@ -192,6 +193,7 @@ export function AppProvider({ children }) {
             isPremium,
             isAdmin,
             usage,
+            refreshUsage,
             registerGeneration,
             modal,
             openModal,
@@ -201,7 +203,7 @@ export function AppProvider({ children }) {
             lenisRef,
             scrollTo,
         }),
-        [lang, setLang, t, L, user, login, logout, isPremium, isAdmin, usage, registerGeneration, modal, openModal, closeModal, toasts, toast, scrollTo]
+        [lang, setLang, t, L, user, login, logout, isPremium, isAdmin, usage, refreshUsage, registerGeneration, modal, openModal, closeModal, toasts, toast, scrollTo]
     );
 
     return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

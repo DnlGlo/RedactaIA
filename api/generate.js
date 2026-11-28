@@ -25,19 +25,22 @@ const isAllowedOrigin = (origin) => {
 };
 
 export function buildPrompt({ topic, language, type, style, humanizer, mode }) {
+    const isTechnical = /t[eé]cnico|technical/i.test(style);
     const humanizerDirective = humanizer
         ? `
-DIRECTIVAS DE HUMANIZACIÓN AVANZADA (0% CLICHÉS DE IA):
-- Cadencia humana y variada: alterna oraciones cortas e incisivas con razonamientos fluidos.
-- PROHIBIDO usar muletillas robóticas como: "En conclusión", "En resumen", "Es fundamental destacar", "En el vasto tapiz", "No cabe duda de que", "Un viaje fascinante", "Juega un papel crucial", "Cabe destacar".
-- Usa conectores orgánicos, ejemplos concretos y una voz auténtica de redactor humano de primer nivel.`
+MODO HUMANIZADOR ACTIVO (ESCRIBE COMO UNA PERSONA REAL, 0% IA):
+- Usa un lenguaje claro, directo y natural. ${isTechnical ? 'Puedes usar términos técnicos propios del tema, pero explicados con fluidez humana.' : 'Evita palabras rebuscadas, pomposas o demasiado técnicas cuando exista una palabra normal y cotidiana.'}
+- PROHIBIDO sonar como una enciclopedia, un libro de texto o un informe robótico. Escribe como un buen redactor humano hablando con criterio propio.
+- Ritmo variable: alterna frases cortas y directas (4-8 palabras) con frases más desarrolladas. Ve al grano desde la primera línea, sin introducciones obvias ni rodeos.
+- PROHIBIDO usar clichés y metáforas típicas de IA como: "En conclusión", "En resumen", "Cabe destacar", "Es fundamental destacar", "Hoy en día", "En el mundo actual", "En el vasto tapiz", "La arquitectura silenciosa", "No cabe duda de que", "Un viaje fascinante", "Juega un papel crucial", "Paradigma", "Ecosistema".
+- Si el tono es Formal o Profesional, sé respetuoso y riguroso, pero cercano y legible: como un artículo bien escrito o una carta real, nunca acartonado.`
         : '';
 
     const formatRules = `
 REGLAS CRÍTICAS DE FORMATO:
 1. PROHIBIDO usar asteriscos (*), almohadillas (#), guiones bajos (_) o cualquier sintaxis Markdown.
 2. Texto 100% limpio: solo letras, números y puntuación normal.
-3. Si necesitas un título, escríbelo en MAYÚSCULAS sin símbolos.
+3. Si necesitas un título, escríbelo en MAYÚSCULAS sin símbolos (o omítelo si el formato es un email, carta o guion).
 4. Párrafos claros separados por saltos de línea.`;
 
     const length =
@@ -46,11 +49,13 @@ REGLAS CRÍTICAS DE FORMATO:
             : 'Genera el documento completo, bien estructurado y con la extensión adecuada para su tipo.';
 
     return {
-        system: 'Eres un redactor profesional de élite. Redactas con tono natural, coherente, libre de clichés de IA y con alta autoridad temática.',
-        user: `Actúa como un profesional experto en redacción.
+        system: humanizer
+            ? 'Eres una persona real que escribe con claridad, ritmo y voz propia. Nunca suenas como una enciclopedia, un libro de texto ni un modelo de IA.'
+            : 'Eres un redactor profesional experto. Redactas con coherencia y estructura clara.',
+        user: `Redacta el siguiente texto según estas indicaciones:
 Idioma: ${language}
 Tipo de texto: ${type}
-Estilo: ${style}
+Tono/Estilo: ${style}
 Tema: ${topic}
 ${humanizerDirective}
 ${formatRules}

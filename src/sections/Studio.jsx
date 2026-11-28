@@ -69,7 +69,7 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
 }
 
 export default function Studio() {
-    const { t, L, user, isPremium, usage, registerGeneration, openModal, toast } = useApp();
+    const { t, L, user, isPremium, usage, refreshUsage, registerGeneration, openModal, toast } = useApp();
     const s = t.studio;
     const [topic, setTopic] = useState('');
     const [langIdx, setLangIdx] = useState(0);
@@ -112,9 +112,12 @@ export default function Studio() {
             toast(s.errorEmpty, 'error');
             return;
         }
-        if (!isPremium && usage >= FREE_LIMIT) {
-            openModal('limit');
-            return;
+        if (!isPremium) {
+            const freshUsage = await refreshUsage();
+            if (freshUsage >= FREE_LIMIT) {
+                openModal('limit');
+                return;
+            }
         }
         setIsPreview(false);
         setText('');
