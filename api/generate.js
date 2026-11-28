@@ -1,7 +1,9 @@
 // Vercel Function (Node.js runtime) — server-side AI generation with streaming.
-// The Groq key never reaches the browser anymore.
+// Primary: Google Gemini (gemini-2.5-flash -> gemini-2.5-flash-lite).
+// Optional fallback: Groq if GROQ_API_KEY is configured.
 
-const MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 const MAX_TOPIC = 4000;
 
 const clean = (v, max = 60) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -22,7 +24,7 @@ const isAllowedOrigin = (origin) => {
     }
 };
 
-export function buildMessages({ topic, language, type, style, humanizer, mode }) {
+export function buildPrompt({ topic, language, type, style, humanizer, mode }) {
     const humanizerDirective = humanizer
         ? `
 DIRECTIVAS DE HUMANIZACIÓN AVANZADA (0% CLICHÉS DE IA):
@@ -43,15 +45,9 @@ REGLAS CRÍTICAS DE FORMATO:
             ? 'GENERA UNA VISTA PREVIA BREVE (2-3 párrafos).'
             : 'Genera el documento completo, bien estructurado y con la extensión adecuada para su tipo.';
 
-    return [
-        {
-            role: 'system',
-            content:
-                'Eres un redactor profesional de élite. Redactas con tono natural, coherente, libre de clichés de IA y con alta autoridad temática.',
-        },
-        {
-            role: 'user',
-            content: `Actúa como un profesional experto en redacción.
+    return {
+        system: 'Eres un redactor profesional de élite. Redactas con tono natural, coherente, libre de clichés de IA y con alta autoridad temática.',
+        user: `Actúa como un profesional experto en redacción.
 Idioma: ${language}
 Tipo de texto: ${type}
 Estilo: ${style}
@@ -61,8 +57,7 @@ ${formatRules}
 
 ${length}
 ATENCIÓN: EL CONTENIDO DEBE ESTAR OBLIGATORIAMENTE EN EL IDIOMA: ${language.toUpperCase()}.`,
-        },
-    ];
+    };
 }
 
 const json = (status, body) =>
@@ -71,52 +66,104 @@ const json = (status, body) =>
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
 
-async function tryStreamModel(apiKey, model, messages) {
-    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify({ model, messages, temperature: 0.75, stream: true }),
-    });
-    if (res.ok && res.body) return { ok: true, res };
-    let detail = '';
-    try {
-        detail = (await res.json())?.error?.message || '';
-    } catch {
-        /* ignore */
+async function openGeminiStream(apiKey, prompt) {
+    let lastError = 'No se pudo generar el texto con Gemini.';
+    for (const model of GEMINI_MODELS) {
+        try {
+            const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-goog-api-key': apiKey,
+                    },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: prompt.system }] },
+                        contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
+                        generationConfig: { temperature: 0.75 },
+                    }),
+                    signal: AbortSignal.timeout(20000),
+                }
+            );
+            if (res.ok && res.body) return res;
+            let detail = '';
+            try {
+                detail = (await res.json())?.error?.message || '';
+            } catch {
+                /* ignore */
+            }
+            lastError = `[${res.status}] ${detail || 'Error en Gemini'}`;
+            if (res.status === 401 || res.status === 403) break;
+        } catch (err) {
+            lastError = err.message || 'Timeout al conectar con Gemini';
+        }
     }
-    return { ok: false, status: res.status, error: `[${res.status}] ${detail || 'Error del proveedor de IA'}` };
+    throw new Error(lastError);
 }
 
-async function openGroqStream(apiKey, messages) {
+async function openGroqStream(apiKey, prompt) {
+    const messages = [
+        { role: 'system', content: prompt.system },
+        { role: 'user', content: prompt.user },
+    ];
     let lastError = 'No se pudo generar el texto.';
-    for (const model of MODELS) {
-        const attempt = await tryStreamModel(apiKey, model, messages);
-        if (attempt.ok) return attempt.res;
-        lastError = attempt.error;
-        if (attempt.status === 401) throw new Error(lastError);
-    }
-
-    // Dynamic fallback: discover active chat models on the account
-    try {
-        const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
-            headers: { Authorization: `Bearer ${apiKey}` },
+    for (const model of GROQ_MODELS) {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+            body: JSON.stringify({ model, messages, temperature: 0.75, stream: true }),
         });
-        if (modelsRes.ok) {
-            const modelsData = await modelsRes.json();
-            const available = (modelsData.data || [])
-                .map((m) => m.id)
-                .filter((id) => !MODELS.includes(id) && !/whisper|guard|tts|playai|distil/i.test(id));
-            for (const dynamicModel of available) {
-                const attempt = await tryStreamModel(apiKey, dynamicModel, messages);
-                if (attempt.ok) return attempt.res;
-                lastError = attempt.error;
-            }
+        if (res.ok && res.body) return res;
+        let detail = '';
+        try {
+            detail = (await res.json())?.error?.message || '';
+        } catch {
+            /* ignore */
         }
-    } catch {
-        /* ignore discovery errors */
+        lastError = `[${res.status}] ${detail || 'Error en Groq'}`;
+        if (res.status === 401) break;
     }
-
     throw new Error(lastError);
+}
+
+function createSseTextStream(upstreamBody, extractDelta) {
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    const reader = upstreamBody.getReader();
+
+    return new ReadableStream({
+        async start(controller) {
+            let buffer = '';
+            try {
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop() || '';
+                    for (const line of lines) {
+                        const trimmed = line.trim();
+                        if (!trimmed.startsWith('data:')) continue;
+                        const data = trimmed.slice(5).trim();
+                        if (!data || data === '[DONE]') continue;
+                        try {
+                            const delta = extractDelta(JSON.parse(data));
+                            if (delta) controller.enqueue(encoder.encode(delta));
+                        } catch {
+                            /* partial JSON line */
+                        }
+                    }
+                }
+                controller.close();
+            } catch (err) {
+                controller.error(err);
+            }
+        },
+        cancel() {
+            reader.cancel();
+        },
+    });
 }
 
 export async function POST(request) {
@@ -124,8 +171,11 @@ export async function POST(request) {
         return json(403, { error: 'Origen no permitido' });
     }
 
-    const apiKey = (process.env.GROQ_API_KEY || process.env.VITE_GROQ_KEY || '').trim();
-    if (!apiKey) return json(500, { error: 'Servicio de IA no configurado' });
+    const geminiKey = (process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_KEY || '').trim();
+    const groqKey = (process.env.GROQ_API_KEY || process.env.VITE_GROQ_KEY || '').trim();
+    if (!geminiKey && !groqKey) {
+        return json(500, { error: 'Falta configurar GEMINI_API_KEY en el servidor.' });
+    }
 
     let body;
     try {
@@ -137,7 +187,7 @@ export async function POST(request) {
     const topic = clean(body.topic, MAX_TOPIC);
     if (topic.length < 3) return json(400, { error: 'Describe un tema un poco más largo' });
 
-    const messages = buildMessages({
+    const prompt = buildPrompt({
         topic,
         language: clean(body.language) || 'Español',
         type: clean(body.type) || 'Redacción',
@@ -146,45 +196,21 @@ export async function POST(request) {
         mode: body.mode === 'preview' ? 'preview' : 'full',
     });
 
-    let upstream;
+    let stream;
     try {
-        upstream = await openGroqStream(apiKey, messages);
+        if (geminiKey) {
+            const upstream = await openGeminiStream(geminiKey, prompt);
+            stream = createSseTextStream(
+                upstream.body,
+                (p) => p.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join('') || ''
+            );
+        } else {
+            const upstream = await openGroqStream(groqKey, prompt);
+            stream = createSseTextStream(upstream.body, (p) => p.choices?.[0]?.delta?.content || '');
+        }
     } catch (err) {
         return json(502, { error: err.message });
     }
-
-    const encoder = new TextEncoder();
-    const decoder = new TextDecoder();
-    const reader = upstream.body.getReader();
-    let buffer = '';
-
-    const stream = new ReadableStream({
-        async pull(controller) {
-            const { done, value } = await reader.read();
-            if (done) {
-                controller.close();
-                return;
-            }
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop() || '';
-            for (const line of lines) {
-                const trimmed = line.trim();
-                if (!trimmed.startsWith('data:')) continue;
-                const data = trimmed.slice(5).trim();
-                if (data === '[DONE]') continue;
-                try {
-                    const delta = JSON.parse(data).choices?.[0]?.delta?.content;
-                    if (delta) controller.enqueue(encoder.encode(delta));
-                } catch {
-                    /* partial line */
-                }
-            }
-        },
-        cancel() {
-            reader.cancel();
-        },
-    });
 
     return new Response(stream, {
         headers: {

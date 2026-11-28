@@ -142,7 +142,7 @@ function HeroDemo() {
                 className="absolute -right-5 bottom-28 hidden items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/90 px-3.5 py-2.5 text-[12px] shadow-2xl backdrop-blur-xl xl:flex"
                 style={{ animation: 'float 8s ease-in-out infinite 1s' }}
             >
-                <Sparkles size={15} className="text-aqua" /> Llama 3.3 · LPU
+                <Sparkles size={15} className="text-aqua" /> Gemini 3.5 Flash
             </motion.div>
         </div>
     );

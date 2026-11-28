@@ -14,7 +14,7 @@ function localApi(env) {
                 }
                 let raw = '';
                 for await (const chunk of req) raw += chunk;
-                const key = env.GROQ_API_KEY || env.VITE_GROQ_KEY;
+                const key = env.GEMINI_API_KEY || env.VITE_GEMINI_KEY || env.GROQ_API_KEY || env.VITE_GROQ_KEY;
 
                 if (!key) {
                     const body = JSON.parse(raw || '{}');
@@ -28,7 +28,12 @@ function localApi(env) {
                     return res.end();
                 }
 
-                process.env.GROQ_API_KEY = key;
+                if (env.GEMINI_API_KEY || env.VITE_GEMINI_KEY) {
+                    process.env.GEMINI_API_KEY = env.GEMINI_API_KEY || env.VITE_GEMINI_KEY;
+                }
+                if (env.GROQ_API_KEY || env.VITE_GROQ_KEY) {
+                    process.env.GROQ_API_KEY = env.GROQ_API_KEY || env.VITE_GROQ_KEY;
+                }
                 const { POST } = await server.ssrLoadModule('/api/generate.js');
                 const response = await POST(
                     new Request('http://localhost/api/generate', {
