@@ -71,24 +71,51 @@ const json = (status, body) =>
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
 
+async function tryStreamModel(apiKey, model, messages) {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({ model, messages, temperature: 0.75, stream: true }),
+    });
+    if (res.ok && res.body) return { ok: true, res };
+    let detail = '';
+    try {
+        detail = (await res.json())?.error?.message || '';
+    } catch {
+        /* ignore */
+    }
+    return { ok: false, status: res.status, error: `[${res.status}] ${detail || 'Error del proveedor de IA'}` };
+}
+
 async function openGroqStream(apiKey, messages) {
     let lastError = 'No se pudo generar el texto.';
     for (const model of MODELS) {
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-            body: JSON.stringify({ model, messages, temperature: 0.75, stream: true }),
-        });
-        if (res.ok && res.body) return res;
-        let detail = '';
-        try {
-            detail = (await res.json())?.error?.message || '';
-        } catch {
-            /* ignore */
-        }
-        lastError = `[${res.status}] ${detail || 'Error del proveedor de IA'}`;
-        if (res.status === 401) break;
+        const attempt = await tryStreamModel(apiKey, model, messages);
+        if (attempt.ok) return attempt.res;
+        lastError = attempt.error;
+        if (attempt.status === 401) throw new Error(lastError);
     }
+
+    // Dynamic fallback: discover active chat models on the account
+    try {
+        const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
+            headers: { Authorization: `Bearer ${apiKey}` },
+        });
+        if (modelsRes.ok) {
+            const modelsData = await modelsRes.json();
+            const available = (modelsData.data || [])
+                .map((m) => m.id)
+                .filter((id) => !MODELS.includes(id) && !/whisper|guard|tts|playai|distil/i.test(id));
+            for (const dynamicModel of available) {
+                const attempt = await tryStreamModel(apiKey, dynamicModel, messages);
+                if (attempt.ok) return attempt.res;
+                lastError = attempt.error;
+            }
+        }
+    } catch {
+        /* ignore discovery errors */
+    }
+
     throw new Error(lastError);
 }
 
