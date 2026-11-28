@@ -104,6 +104,10 @@ export default function Studio() {
             abortRef.current?.abort();
             return;
         }
+        if (!user) {
+            openModal('login');
+            return;
+        }
         if (topic.trim().length < 3) {
             toast(s.errorEmpty, 'error');
             return;
@@ -112,8 +116,7 @@ export default function Studio() {
             openModal('limit');
             return;
         }
-        const preview = !user;
-        setIsPreview(preview);
+        setIsPreview(false);
         setText('');
         setStatus('generating');
         setMobileTab('canvas');
@@ -125,18 +128,14 @@ export default function Studio() {
             type: types[typeIdx],
             style: styles[styleIdx],
             humanizer,
-            mode: preview ? 'preview' : 'full',
+            mode: 'full',
         };
         try {
             const final = await streamGenerate(params, { onChunk: setText, signal: controller.signal });
             setText(final);
             setStatus('done');
-            if (preview) {
-                setTimeout(() => openModal('login'), 900);
-            } else {
-                registerGeneration(params.type);
-                toast(s.success);
-            }
+            registerGeneration(params.type);
+            toast(s.success);
         } catch (e) {
             if (e.name === 'AbortError') {
                 setStatus('done');

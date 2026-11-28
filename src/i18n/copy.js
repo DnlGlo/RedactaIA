@@ -232,8 +232,8 @@ export const copy = {
             top: 'Volver arriba',
         },
         login: {
-            title: 'Entra y sigue escribiendo',
-            sub: 'Ya tienes tu vista previa. Inicia sesión gratis para obtener el documento completo y guardar tu progreso.',
+            title: 'Inicia sesión para redactar',
+            sub: 'Crea tu cuenta gratis en un clic con Google para empezar a generar documentos con calidad humana.',
             perks: ['5 generaciones completas al mes', 'Documentos completos sin cortes', 'Exportación PDF y TXT'],
             btn: 'Continuar con Google',
             legal: 'Al continuar aceptas los Términos y la Política de Privacidad.',
@@ -476,8 +476,8 @@ export const copy = {
             top: 'Back to top',
         },
         login: {
-            title: 'Sign in and keep writing',
-            sub: 'Your preview is ready. Sign in for free to get the full document and keep your progress.',
+            title: 'Sign in to start writing',
+            sub: 'Create your free account in one click with Google to start generating human-quality documents.',
             perks: ['5 full generations per month', 'Complete documents, no cut-offs', 'PDF & TXT export'],
             btn: 'Continue with Google',
             legal: 'By continuing you accept the Terms and Privacy Policy.',
@@ -667,8 +667,8 @@ export const copy = {
             top: 'Voltar ao topo',
         },
         login: {
-            title: 'Entre e continue escrevendo',
-            sub: 'Sua prévia está pronta. Entre grátis para obter o documento completo e salvar seu progresso.',
+            title: 'Entre para começar a redigir',
+            sub: 'Crie sua conta grátis em um clique com o Google para gerar documentos com qualidade humana.',
             perks: ['5 gerações completas por mês', 'Documentos completos sem cortes', 'Exportação PDF e TXT'],
             btn: 'Continuar com Google',
             legal: 'Ao continuar você aceita os Termos e a Política de Privacidade.',
