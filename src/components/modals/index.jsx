@@ -139,7 +139,7 @@ function LegalModal({ which }) {
 }
 
 function CheckoutModal({ plan }) {
-    const { t, user, closeModal, toast } = useApp();
+    const { t, user, closeModal, toast, refreshSubscription } = useApp();
     const p = t.pricing;
     const yearly = plan.cycle === 'annual';
     const amount = plan.price.toFixed(2);
@@ -166,14 +166,23 @@ function CheckoutModal({ plan }) {
                             }
                             onApprove={(data, actions) =>
                                 actions.order.capture().then(async (details) => {
-                                    if (plan.id !== 'enterprise') {
-                                        await supabase.from('subscriptions').insert({
-                                            user_email: user?.email || details.payer.email_address,
-                                            plan: plan.name,
-                                            status: 'active',
-                                            paypal_order_id: details.id,
-                                        });
-                                    }
+                                    const buyerEmail = (user?.email || details.payer?.email_address || '').toLowerCase().trim();
+                                    await supabase.from('subscriptions').insert({
+                                        user_email: buyerEmail,
+                                        plan: plan.name,
+                                        status: 'active',
+                                        paypal_order_id: details.id,
+                                    });
+                                    fetch('/api/contact', {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify({
+                                            name: `Nueva venta: ${plan.name}`,
+                                            email: buyerEmail || 'hola.redactaia@gmail.com',
+                                            message: `Plan: ${plan.name} (${yearly ? 'Anual' : 'Mensual'})\nImporte: ${amount} EUR\nUsuario: ${buyerEmail}\nOrder ID: ${details.id}`,
+                                        }),
+                                    }).catch(() => {});
+                                    await refreshSubscription();
                                     toast(plan.id === 'enterprise' ? p.enterpriseThanks : p.thanks);
                                     closeModal();
                                 })

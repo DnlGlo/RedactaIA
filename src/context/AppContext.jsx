@@ -55,6 +55,7 @@ export function AppProvider({ children }) {
     const [modal, setModal] = useState(null); // { name, payload }
     const [toasts, setToasts] = useState([]);
     const [usage, setUsage] = useState(0);
+    const [activePlan, setActivePlan] = useState(null);
     const lenisRef = useRef(null);
 
     const t = copy[lang];
@@ -97,8 +98,40 @@ export function AppProvider({ children }) {
         else window.scrollTo({ top: 0, behavior: 'smooth' });
     }, []);
 
-    const isPremium = !!user && PREMIUM_USERS.includes(user.email);
-    const isAdmin = !!user && ADMIN_EMAILS.includes(user.email);
+    const refreshSubscription = useCallback(async () => {
+        if (!user?.email) {
+            setActivePlan(null);
+            return null;
+        }
+        const email = user.email.toLowerCase().trim();
+        if (PREMIUM_USERS.includes(email)) {
+            setActivePlan('Premium');
+            return 'Premium';
+        }
+        try {
+            const { data, error } = await supabase
+                .from('subscriptions')
+                .select('plan,status')
+                .eq('user_email', email)
+                .eq('status', 'active')
+                .limit(1);
+            if (!error && Array.isArray(data) && data.length > 0) {
+                setActivePlan(data[0].plan || 'Premium');
+                return data[0].plan || 'Premium';
+            }
+        } catch {
+            /* ignore */
+        }
+        setActivePlan(null);
+        return null;
+    }, [user]);
+
+    useEffect(() => {
+        refreshSubscription();
+    }, [refreshSubscription]);
+
+    const isPremium = !!user && (PREMIUM_USERS.includes(user.email.toLowerCase().trim()) || !!activePlan);
+    const isAdmin = !!user && ADMIN_EMAILS.includes(user.email.toLowerCase().trim());
 
     const login = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
@@ -192,6 +225,8 @@ export function AppProvider({ children }) {
             logout,
             isPremium,
             isAdmin,
+            activePlan,
+            refreshSubscription,
             usage,
             refreshUsage,
             registerGeneration,
@@ -203,7 +238,7 @@ export function AppProvider({ children }) {
             lenisRef,
             scrollTo,
         }),
-        [lang, setLang, t, L, user, login, logout, isPremium, isAdmin, usage, refreshUsage, registerGeneration, modal, openModal, closeModal, toasts, toast, scrollTo]
+        [lang, setLang, t, L, user, login, logout, isPremium, isAdmin, activePlan, refreshSubscription, usage, refreshUsage, registerGeneration, modal, openModal, closeModal, toasts, toast, scrollTo]
     );
 
     return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
