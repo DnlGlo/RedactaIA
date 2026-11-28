@@ -54,7 +54,7 @@ function GoogleIcon() {
 }
 
 function LoginModal() {
-    const { t, login, closeModal } = useApp();
+    const { t, L, login, closeModal, openModal } = useApp();
     return (
         <Shell onClose={closeModal}>
             <div className="relative overflow-hidden p-8 sm:p-10">
@@ -75,7 +75,12 @@ function LoginModal() {
                     <button onClick={() => login()} className="mt-8 flex h-14 w-full items-center justify-center gap-3 rounded-2xl bg-paper text-[15px] font-medium text-ink-950 transition hover:bg-white active:scale-[0.98]">
                         <GoogleIcon /> {t.login.btn}
                     </button>
-                    <p className="mt-4 text-center text-[11px] text-paper/35">{t.login.legal}</p>
+                    <p className="mt-4 text-center text-[11px] text-paper/45">
+                        {t.login.legal}{' '}
+                        <button type="button" onClick={() => openModal('legal', 'terms')} className="underline hover:text-paper/80">{L.footer.terms}</button>
+                        {' · '}
+                        <button type="button" onClick={() => openModal('legal', 'privacy')} className="underline hover:text-paper/80">{L.footer.privacy}</button>
+                    </p>
                 </div>
             </div>
         </Shell>
