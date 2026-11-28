@@ -305,14 +305,22 @@ export function Contact() {
     const submit = async (e) => {
         e.preventDefault();
         const f = e.target;
-        setSending(true);
-        const { error } = await supabase.from('contact_messages').insert({
+        const payload = {
             name: f.elements.name.value,
             email: f.elements.email.value,
             message: f.elements.message.value,
-        });
+        };
+        setSending(true);
+        const [{ error }, emailRes] = await Promise.all([
+            supabase.from('contact_messages').insert(payload),
+            fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            }).catch(() => ({ ok: false })),
+        ]);
         setSending(false);
-        if (error) toast(L.alerts.contact_error, 'error');
+        if (error && !emailRes.ok) toast(L.alerts.contact_error, 'error');
         else {
             toast(L.alerts.contact_success);
             f.reset();
