@@ -90,7 +90,7 @@ export async function downloadPdf(text, { topic, type, style, language }) {
         doc.setPage(p);
         doc.setFontSize(8);
         doc.setTextColor(150, 150, 165);
-        doc.text(`${p} / ${pages} · redactaia.vercel.app`, W / 2, H - 10, { align: 'center' });
+        doc.text(`${p} / ${pages} · www.redactaia.site`, W / 2, H - 10, { align: 'center' });
     }
     doc.save(`redactaia_${slugify(topic)}.pdf`);
 }

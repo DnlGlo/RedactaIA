@@ -118,7 +118,7 @@ export const legacy = {
         legal_content: {
             privacy: {
                 title: 'Política de Privacidad y Protección de Datos (RGPD)',
-                intro: 'En RedactaIA (redactaia.vercel.app) nos comprometemos a proteger y respetar tu privacidad de acuerdo con el Reglamento General de Protección de Datos (RGPD UE 2016/679) y la LOPDGDD 3/2018.',
+                intro: 'En RedactaIA (www.redactaia.site) nos comprometemos a proteger y respetar tu privacidad de acuerdo con el Reglamento General de Protección de Datos (RGPD UE 2016/679) y la LOPDGDD 3/2018.',
                 items: [
                     { b: '1. Responsable del Tratamiento:', t: 'RedactaIA. Para cualquier consulta o ejercicio de derechos RGPD, puedes escribir a hola.redactaia@gmail.com.' },
                     { b: '2. Datos que Recopilamos y Edad Mínima:', t: 'Nombre, correo electrónico y foto de perfil procedentes de la autenticación segura con Google OAuth, así como los prompts y temas introducidos para procesar las peticiones y los datos del formulario de contacto. El servicio está dirigido a mayores de 14 años (o menores con autorización de sus padres o tutores legales).' },
@@ -133,7 +133,7 @@ export const legacy = {
             },
             terms: {
                 title: 'Términos y Condiciones de Uso',
-                intro: 'El acceso y uso de RedactaIA (redactaia.vercel.app) implica la aceptación plena de las presentes condiciones de uso y contratación:',
+                intro: 'El acceso y uso de RedactaIA (www.redactaia.site) implica la aceptación plena de las presentes condiciones de uso y contratación:',
                 items: [
                     { b: '1. Objeto de la Plataforma:', t: 'RedactaIA ofrece un servicio de software en la nube (SaaS) para la asistencia, generación y optimización de contenidos escritos mediante inteligencia artificial.' },
                     { b: '2. Propiedad de las Generaciones:', t: 'El usuario conserva el 100% de la propiedad y los derechos de uso sobre todos los textos que genere en la plataforma, pudiendo utilizarlos con fines personales o profesionales sin regalías.' },
@@ -160,7 +160,7 @@ export const legacy = {
                 title: 'Aviso Legal e Información General',
                 intro: 'En cumplimiento de las obligaciones de información general de la Ley 34/2002 (LSSI-CE):',
                 items: [
-                    { b: '1. Servicio y Contacto:', t: 'Plataforma digital RedactaIA (redactaia.vercel.app). Correo electrónico oficial de contacto técnico y legal: hola.redactaia@gmail.com.' },
+                    { b: '1. Servicio y Contacto:', t: 'Plataforma digital RedactaIA (www.redactaia.site). Correo electrónico oficial de contacto técnico y legal: hola.redactaia@gmail.com.' },
                     { b: '2. Finalidad del Sitio Web:', t: 'Proveer herramientas de productividad y software como servicio (SaaS) para la redacción asistida por modelos de lenguaje de inteligencia artificial.' },
                     { b: '3. Propiedad Intelectual e Industrial:', t: 'El diseño gráfico, código fuente, logotipos, arquitectura de software y contenidos propios de este portal están protegidos por la normativa de propiedad intelectual.' },
                     { b: '4. Exención de Responsabilidad:', t: 'RedactaIA no se hace responsable de las opiniones, inexactitudes o usos indebidos que terceras partes puedan realizar a partir de los textos generados mediante inteligencia artificial.' },
@@ -287,7 +287,7 @@ export const legacy = {
         legal_content: {
             privacy: {
                 title: 'Política de Privacidade e Proteção de Dados (RGPD)',
-                intro: 'Na RedactaIA (redactaia.vercel.app), sua privacidade e segurança são prioridades. Cumprimos as normas de proteção de dados vigentes (RGPD UE 2016/679 e LOPDGDD 3/2018).',
+                intro: 'Na RedactaIA (www.redactaia.site), sua privacidade e segurança são prioridades. Cumprimos as normas de proteção de dados vigentes (RGPD UE 2016/679 e LOPDGDD 3/2018).',
                 items: [
                     { b: '1. Responsável pelo Tratamento:', t: 'RedactaIA. Contato oficial para privacidade e suporte: hola.redactaia@gmail.com.' },
                     { b: '2. Dados Coletados e Idade Mínima:', t: 'Nome, email e foto de perfil fornecidos via Google OAuth seguro, além dos tópicos e prompts enviados para geração de texto e dados do formulário de contato. Destinado a maiores de 14 anos.' },
@@ -301,7 +301,7 @@ export const legacy = {
             },
             terms: {
                 title: 'Termos e Condições de Serviço',
-                intro: 'Ao utilizar a RedactaIA (redactaia.vercel.app), você aceita os seguintes termos e condições:',
+                intro: 'Ao utilizar a RedactaIA (www.redactaia.site), você aceita os seguintes termos e condições:',
                 items: [
                     { b: '1. Objeto do Serviço:', t: 'A RedactaIA é uma plataforma SaaS de geração e assistência de escrita com inteligência artificial para criadores, estudantes e profissionais.' },
                     { b: '2. Propriedade do Conteúdo:', t: 'Você detém 100% dos direitos autorais e de uso sobre os textos gerados por você na plataforma.' },
@@ -326,7 +326,7 @@ export const legacy = {
                 title: 'Aviso Legal e Informações Gerais',
                 intro: 'Informações legais sobre a plataforma RedactaIA:',
                 items: [
-                    { b: '1. Serviço e Contato:', t: 'Plataforma digital RedactaIA (redactaia.vercel.app). Contato geral e legal: hola.redactaia@gmail.com.' },
+                    { b: '1. Serviço e Contato:', t: 'Plataforma digital RedactaIA (www.redactaia.site). Contato geral e legal: hola.redactaia@gmail.com.' },
                     { b: '2. Propriedade Intelectual:', t: 'Marca, código-fonte, arquitetura, design e logotipos são protegidos por direitos autorais.' },
                     { b: '3. Contato Legal:', t: 'Para qualquer dúvida ou solicitação legal, entre em contato através de hola.redactaia@gmail.com.' }
                 ]
@@ -451,7 +451,7 @@ export const legacy = {
         legal_content: {
             privacy: {
                 title: 'Privacy Policy & Data Protection (GDPR)',
-                intro: 'At RedactaIA (redactaia.vercel.app), your privacy and data security are top priorities. We comply with the EU General Data Protection Regulation (GDPR 2016/679) and Spanish LOPDGDD 3/2018.',
+                intro: 'At RedactaIA (www.redactaia.site), your privacy and data security are top priorities. We comply with the EU General Data Protection Regulation (GDPR 2016/679) and Spanish LOPDGDD 3/2018.',
                 items: [
                     { b: '1. Data Controller:', t: 'RedactaIA. Official contact for privacy and data rights: hola.redactaia@gmail.com.' },
                     { b: '2. Data We Collect & Minimum Age:', t: 'Basic profile information provided via secure Google OAuth (name, email, profile photo), prompts entered for text generation, and contact form messages. Intended for users aged 14+ (or with parental consent).' },
@@ -465,7 +465,7 @@ export const legacy = {
             },
             terms: {
                 title: 'Terms and Conditions of Service',
-                intro: 'By accessing or using RedactaIA (redactaia.vercel.app), you agree to the following Terms and Conditions:',
+                intro: 'By accessing or using RedactaIA (www.redactaia.site), you agree to the following Terms and Conditions:',
                 items: [
                     { b: '1. Service Scope:', t: 'RedactaIA provides cloud-based software (SaaS) for AI-assisted writing, drafting, and content creation.' },
                     { b: '2. Content Ownership:', t: 'You retain 100% ownership and usage rights over all texts generated by you on the platform for personal or professional use.' },
@@ -491,7 +491,7 @@ export const legacy = {
                 title: 'Legal Notice & General Information',
                 intro: 'General legal information regarding the RedactaIA platform (Law 34/2002 LSSI-CE):',
                 items: [
-                    { b: '1. Service & Contact:', t: 'RedactaIA Digital Platform (redactaia.vercel.app). Official technical and legal contact: hola.redactaia@gmail.com.' },
+                    { b: '1. Service & Contact:', t: 'RedactaIA Digital Platform (www.redactaia.site). Official technical and legal contact: hola.redactaia@gmail.com.' },
                     { b: '2. Purpose:', t: 'Provide AI-assisted writing and productivity SaaS tools.' },
                     { b: '3. Intellectual Property:', t: 'The RedactaIA brand, software architecture, UI design, and logos are protected by intellectual property laws.' },
                     { b: '4. Legal Inquiries:', t: 'For any legal queries, notices, or formal communications, contact hola.redactaia@gmail.com.' }
