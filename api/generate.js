@@ -17,6 +17,8 @@ const isAllowedOrigin = (origin) => {
             hostname === '127.0.0.1' ||
             hostname === 'redactaia.vercel.app' ||
             hostname.endsWith('.vercel.app') ||
+            hostname === 'redactaia.site' ||
+            hostname.endsWith('.redactaia.site') ||
             hostname.endsWith('redactaia.com')
         );
     } catch {
