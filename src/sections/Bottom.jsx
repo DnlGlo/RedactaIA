@@ -421,7 +421,6 @@ export function Footer() {
                         <ul className="space-y-3 text-[14px] text-paper/65">
                             <li><a href="mailto:hola.redactaia@gmail.com" className="transition hover:text-paper">hola.redactaia@gmail.com</a></li>
                             <li><a href="https://www.tiktok.com/@redactaia" target="_blank" rel="noopener noreferrer" className="transition hover:text-paper">TikTok ↗</a></li>
-                            <li><a href="https://www.linkedin.com/in/daniel-gallego-8778593a8" target="_blank" rel="noopener noreferrer" className="transition hover:text-paper">LinkedIn ↗</a></li>
                         </ul>
                     </div>
                 </div>
