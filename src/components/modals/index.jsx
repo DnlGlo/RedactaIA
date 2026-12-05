@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
-import { AlertCircle, Check, CheckCircle2, Cookie, Crown, FileText, Info, LayoutDashboard, Lock, Mail, Scale, ShieldCheck, Users, X, Zap } from 'lucide-react';
+import { Activity, AlertCircle, BarChart3, Check, CheckCircle2, Cookie, Crown, FileText, Info, LayoutDashboard, Lock, Mail, RefreshCw, Scale, ShieldCheck, TrendingUp, Users, X, Zap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { supabase } from '../../lib/supabase';
 import { Button, EASE } from '../ui';
@@ -204,65 +204,293 @@ function CheckoutModal({ plan }) {
 }
 
 function AdminModal() {
-    const { closeModal } = useApp();
-    const [data, setData] = useState({ users: [], subs: [], msgs: [] });
+    const { closeModal, user } = useApp();
+    const [tab, setTab] = useState('overview');
+    const [data, setData] = useState({ users: [], subs: [], msgs: [], gens: [] });
     const [loading, setLoading] = useState(true);
-    useEffect(() => {
-        (async () => {
-            const [{ data: users }, { data: subs }, { data: msgs }] = await Promise.all([
+    const [lastUpdated, setLastUpdated] = useState(null);
+
+    const fetchAnalytics = useCallback(async () => {
+        setLoading(true);
+        try {
+            const [uRes, sRes, mRes, gRes] = await Promise.all([
                 supabase.from('profiles').select('*').order('last_login', { ascending: false }),
                 supabase.from('subscriptions').select('*').order('created_at', { ascending: false }),
                 supabase.from('contact_messages').select('*').order('created_at', { ascending: false }),
+                supabase.from('generations').select('*').order('created_at', { ascending: false }).limit(1000),
             ]);
-            setData({ users: users || [], subs: subs || [], msgs: msgs || [] });
+            setData({
+                users: uRes.data || [],
+                subs: sRes.data || [],
+                msgs: mRes.data || [],
+                gens: gRes.data || [],
+            });
+            setLastUpdated(new Date());
+        } finally {
             setLoading(false);
-        })();
+        }
     }, []);
-    const cols = [
-        { title: 'Usuarios', icon: Users, items: data.users, render: (u) => (
-            <div className="flex items-center gap-3">
-                <img src={u.picture} alt="" referrerPolicy="no-referrer" className="h-9 w-9 rounded-full bg-white/10" />
-                <div className="min-w-0"><p className="truncate text-[13px] font-medium">{u.name}</p><p className="truncate text-[11px] text-paper/45">{u.email}</p></div>
-            </div>
-        ) },
-        { title: 'Ventas / Planes', icon: Crown, items: data.subs, render: (s) => (
-            <div>
-                <div className="flex justify-between"><span className="font-mono text-[10px] uppercase text-brand-300">{s.plan}</span><span className={`font-mono text-[10px] uppercase ${s.status === 'active' ? 'text-human' : 'text-robot'}`}>{s.status}</span></div>
-                <p className="mt-1 truncate text-[12px]">{s.user_email}</p>
-                <p className="text-[10px] text-paper/40">{new Date(s.created_at).toLocaleDateString()}</p>
-            </div>
-        ) },
-        { title: 'Mensajes', icon: Mail, items: data.msgs, render: (m) => (
-            <div>
-                <div className="flex justify-between gap-2"><p className="text-[13px] font-medium">{m.name}</p><span className="text-[10px] text-paper/40">{new Date(m.created_at).toLocaleDateString()}</span></div>
-                <a href={`mailto:${m.email}?subject=RE: RedactaIA`} className="text-[11px] text-brand-300 hover:underline">{m.email}</a>
-                <p className="mt-2 line-clamp-3 text-[12px] italic text-paper/55">“{m.message}”</p>
-            </div>
-        ) },
+
+    useEffect(() => {
+        fetchAnalytics();
+    }, [fetchAnalytics]);
+
+    const metrics = useMemo(() => {
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+        const activeSubs = data.subs.filter((s) => s.status === 'active');
+        const planPrice = (p = '') => {
+            const low = p.toLowerCase();
+            if (low.includes('empresa') || low.includes('enterprise')) return 59.99;
+            if (low.includes('premium')) return 19.99;
+            if (low.includes('básico') || low.includes('basico') || low.includes('basic')) return 9.99;
+            return 9.99;
+        };
+        const mrr = activeSubs.reduce((acc, s) => acc + planPrice(s.plan), 0);
+        const gensToday = data.gens.filter((g) => new Date(g.created_at) >= startOfToday).length;
+        const gensMonth = data.gens.filter((g) => new Date(g.created_at) >= startOfMonth).length;
+        const activeUsers7d = data.users.filter((u) => u.last_login && new Date(u.last_login) >= sevenDaysAgo).length;
+        const convRate = data.users.length > 0 ? ((activeSubs.length / data.users.length) * 100).toFixed(1) : '0.0';
+
+        // Last 7 days bar chart data
+        const days = [];
+        for (let i = 6; i >= 0; i--) {
+            const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+            const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+            const count = data.gens.filter((g) => {
+                const gd = new Date(g.created_at);
+                return gd >= d && gd < next;
+            }).length;
+            days.push({
+                label: d.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric' }),
+                count,
+            });
+        }
+        const maxDay = Math.max(1, ...days.map((d) => d.count));
+
+        // Top content types
+        const typeMap = {};
+        data.gens.forEach((g) => {
+            const k = g.content_type || 'Redacción';
+            typeMap[k] = (typeMap[k] || 0) + 1;
+        });
+        const topTypes = Object.entries(typeMap)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5);
+
+        return { activeSubs, mrr, gensToday, gensMonth, activeUsers7d, convRate, days, maxDay, topTypes };
+    }, [data]);
+
+    const kpis = [
+        { label: 'Usuarios registrados', value: data.users.length, sub: `${metrics.activeUsers7d} activos (7d)`, icon: Users, accent: 'text-brand-300' },
+        { label: 'Generaciones totales', value: data.gens.length, sub: `${metrics.gensToday} hoy · ${metrics.gensMonth} este mes`, icon: Zap, accent: 'text-amber-300' },
+        { label: 'Suscripciones activas', value: metrics.activeSubs.length, sub: `Conversión ${metrics.convRate}%`, icon: Crown, accent: 'text-human' },
+        { label: 'Ingresos est. (MRR)', value: `${metrics.mrr.toFixed(2).replace('.', ',')} €`, sub: `${data.msgs.length} mensajes recibidos`, icon: TrendingUp, accent: 'text-human' },
     ];
+
+    const tabs = [
+        { id: 'overview', label: 'Analíticas', count: null },
+        { id: 'users', label: 'Usuarios', count: data.users.length },
+        { id: 'subs', label: 'Ventas / Planes', count: data.subs.length },
+        { id: 'msgs', label: 'Mensajes', count: data.msgs.length },
+    ];
+
     return (
         <Shell onClose={closeModal} wide>
-            <div className="p-6 sm:p-10">
-                <div className="flex items-center gap-3">
-                    <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-500 text-white"><LayoutDashboard size={19} /></span>
-                    <div><h3 className="text-2xl font-medium tracking-tightest">Panel de Control</h3><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/40">Administración RedactaIA</p></div>
+            <div className="max-h-[88vh] overflow-y-auto p-6 sm:p-8">
+                {/* Header */}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5 pr-8">
+                    <div className="flex items-center gap-3">
+                        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-500 text-white">
+                            <LayoutDashboard size={19} />
+                        </span>
+                        <div>
+                            <h3 className="text-xl font-medium tracking-tightest sm:text-2xl">Panel Admin · Analíticas Reales</h3>
+                            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/45">
+                                {user?.email} · Supabase Live {lastUpdated ? `· ${lastUpdated.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}` : ''}
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={fetchAnalytics}
+                        disabled={loading}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[12px] font-medium text-paper/85 transition hover:bg-white/[0.08] disabled:opacity-50"
+                    >
+                        <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
+                        {loading ? 'Actualizando…' : 'Actualizar datos'}
+                    </button>
                 </div>
-                <div className="mt-8 grid gap-5 lg:grid-cols-3">
-                    {cols.map(({ title, icon: Icon, items, render }) => (
-                        <div key={title} className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4">
-                            <div className="mb-4 flex items-center justify-between">
-                                <span className="flex items-center gap-2 text-[14px] font-medium"><Icon size={15} className="text-brand-300" /> {title}</span>
-                                <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 font-mono text-[11px]">{items.length}</span>
+
+                {/* KPI Strip */}
+                <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+                    {kpis.map(({ label, value, sub, icon: Icon, accent }) => (
+                        <div key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[11.5px] text-paper/50">{label}</span>
+                                <Icon size={15} className={accent} />
                             </div>
-                            <div className="max-h-[55vh] space-y-2 overflow-y-auto pr-1">
-                                {loading && <p className="text-[12px] text-paper/40">Cargando…</p>}
-                                {!loading && !items.length && <p className="text-[12px] text-paper/40">Sin datos</p>}
-                                {items.map((it, i) => (
-                                    <div key={it.id || i} className="rounded-xl border border-white/[0.06] bg-ink-850 p-3">{render(it)}</div>
-                                ))}
-                            </div>
+                            <p className="mt-2 text-2xl font-medium tracking-tight text-paper sm:text-3xl">{loading ? '—' : value}</p>
+                            <p className="mt-1 font-mono text-[10.5px] text-paper/40">{sub}</p>
                         </div>
                     ))}
+                </div>
+
+                {/* Tabs */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                    {tabs.map((tb) => (
+                        <button
+                            key={tb.id}
+                            type="button"
+                            onClick={() => setTab(tb.id)}
+                            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-medium transition ${
+                                tab === tb.id
+                                    ? 'bg-paper text-ink-950'
+                                    : 'border border-white/10 bg-white/[0.03] text-paper/65 hover:text-paper'
+                            }`}
+                        >
+                            <span>{tb.label}</span>
+                            {tb.count !== null && (
+                                <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] ${tab === tb.id ? 'bg-ink-950/10' : 'bg-white/10'}`}>
+                                    {tb.count}
+                                </span>
+                            )}
+                        </button>
+                    ))}
+                </div>
+
+                {/* Tab Content */}
+                <div className="mt-6">
+                    {tab === 'overview' && (
+                        <div className="grid gap-5 lg:grid-cols-12">
+                            {/* 7-day Activity Bar Chart */}
+                            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 lg:col-span-7">
+                                <div className="mb-5 flex items-center justify-between">
+                                    <span className="flex items-center gap-2 text-[14px] font-medium">
+                                        <BarChart3 size={15} className="text-brand-300" /> Generaciones (últimos 7 días)
+                                    </span>
+                                    <span className="font-mono text-[11px] text-paper/45">Total: {data.gens.length}</span>
+                                </div>
+                                <div className="flex h-44 items-end gap-2.5 pt-4">
+                                    {metrics.days.map((d) => (
+                                        <div key={d.label} className="flex flex-1 flex-col items-center gap-2">
+                                            <span className="font-mono text-[11px] text-paper/70">{d.count}</span>
+                                            <div className="flex h-28 w-full items-end rounded-xl bg-white/[0.03] p-1">
+                                                <div
+                                                    className="w-full rounded-lg bg-gradient-to-t from-brand-600 to-human transition-all duration-500"
+                                                    style={{ height: `${Math.max(d.count > 0 ? 12 : 4, (d.count / metrics.maxDay) * 100)}%`, opacity: d.count > 0 ? 1 : 0.25 }}
+                                                />
+                                            </div>
+                                            <span className="font-mono text-[10px] capitalize text-paper/45">{d.label}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Top Formats */}
+                            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 lg:col-span-5">
+                                <div className="mb-4 flex items-center gap-2 text-[14px] font-medium">
+                                    <Activity size={15} className="text-human" /> Formatos más usados
+                                </div>
+                                <div className="space-y-3">
+                                    {!metrics.topTypes.length && <p className="text-[12px] text-paper/40">Aún no hay generaciones registradas.</p>}
+                                    {metrics.topTypes.map(([type, count]) => {
+                                        const pct = data.gens.length ? Math.round((count / data.gens.length) * 100) : 0;
+                                        return (
+                                            <div key={type}>
+                                                <div className="mb-1 flex justify-between text-[12.5px]">
+                                                    <span className="text-paper/85">{type}</span>
+                                                    <span className="font-mono text-[11px] text-paper/50">{count} ({pct}%)</span>
+                                                </div>
+                                                <div className="h-2 w-full overflow-hidden rounded-full bg-white/[0.06]">
+                                                    <div className="h-full rounded-full bg-brand-400" style={{ width: `${pct}%` }} />
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+
+                            {/* Recent Generations Feed */}
+                            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 lg:col-span-12">
+                                <div className="mb-3 flex items-center justify-between">
+                                    <span className="text-[14px] font-medium">Últimas generaciones en vivo</span>
+                                    <span className="font-mono text-[10px] uppercase text-paper/40">Últimas 10</span>
+                                </div>
+                                <div className="divide-y divide-white/[0.06]">
+                                    {!data.gens.length && <p className="py-3 text-[12px] text-paper/40">Sin generaciones todavía.</p>}
+                                    {data.gens.slice(0, 10).map((g, i) => (
+                                        <div key={g.id || i} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-[12.5px]">
+                                            <span className="font-medium text-paper/85">{g.user_email}</span>
+                                            <div className="flex items-center gap-3">
+                                                <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] text-brand-300">
+                                                    {g.content_type || 'Redacción'}
+                                                </span>
+                                                <span className="font-mono text-[11px] text-paper/40">
+                                                    {g.created_at ? new Date(g.created_at).toLocaleString('es-ES', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : ''}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {tab === 'users' && (
+                        <div className="grid max-h-[50vh] gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                            {!data.users.length && <p className="text-[12px] text-paper/40">Sin usuarios registrados.</p>}
+                            {data.users.map((u, i) => (
+                                <div key={u.id || u.email || i} className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-ink-850 p-3.5">
+                                    <img src={u.picture} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded-full bg-white/10" />
+                                    <div className="min-w-0">
+                                        <p className="truncate text-[13px] font-medium">{u.name || 'Sin nombre'}</p>
+                                        <p className="truncate text-[11px] text-paper/50">{u.email}</p>
+                                        {u.last_login && (
+                                            <p className="mt-0.5 font-mono text-[10px] text-paper/35">
+                                                Último acceso: {new Date(u.last_login).toLocaleDateString('es-ES')}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {tab === 'subs' && (
+                        <div className="grid max-h-[50vh] gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                            {!data.subs.length && <p className="text-[12px] text-paper/40">Aún no hay suscripciones registradas.</p>}
+                            {data.subs.map((s, i) => (
+                                <div key={s.id || i} className="rounded-xl border border-white/[0.07] bg-ink-850 p-3.5">
+                                    <div className="flex justify-between">
+                                        <span className="font-mono text-[10.5px] uppercase text-brand-300">{s.plan}</span>
+                                        <span className={`font-mono text-[10.5px] uppercase ${s.status === 'active' ? 'text-human' : 'text-robot'}`}>{s.status}</span>
+                                    </div>
+                                    <p className="mt-1.5 truncate text-[13px] font-medium">{s.user_email}</p>
+                                    <p className="mt-1 font-mono text-[10px] text-paper/40">{new Date(s.created_at).toLocaleDateString('es-ES')}</p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    {tab === 'msgs' && (
+                        <div className="grid max-h-[50vh] gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2">
+                            {!data.msgs.length && <p className="text-[12px] text-paper/40">Sin mensajes de contacto.</p>}
+                            {data.msgs.map((m, i) => (
+                                <div key={m.id || i} className="rounded-xl border border-white/[0.07] bg-ink-850 p-4">
+                                    <div className="flex justify-between gap-2">
+                                        <p className="text-[13px] font-medium">{m.name}</p>
+                                        <span className="font-mono text-[10px] text-paper/40">{new Date(m.created_at).toLocaleDateString('es-ES')}</span>
+                                    </div>
+                                    <a href={`mailto:${m.email}?subject=RE: RedactaIA`} className="text-[11.5px] text-brand-300 hover:underline">{m.email}</a>
+                                    <p className="mt-2 text-[12.5px] leading-relaxed text-paper/65">“{m.message}”</p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </Shell>

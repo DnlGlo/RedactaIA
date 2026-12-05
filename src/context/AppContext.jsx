@@ -4,8 +4,8 @@ import { supabase } from '../lib/supabase';
 import { copy } from '../i18n/copy';
 import { legacy } from '../i18n/legacy';
 
-export const ADMIN_EMAILS = ['hola.redactaia@gmail.com', 'redactaia9@gmail.com'];
-export const PREMIUM_USERS = ['hola.redactaia@gmail.com', 'redactaia9@gmail.com', 'cliente-ejemplo@gmail.com'];
+export const ADMIN_EMAILS = ['hola.redactaia@gmail.com', 'redactaia9@gmail.com', 'danielgallegoolmo@gmail.com'];
+export const PREMIUM_USERS = ['hola.redactaia@gmail.com', 'redactaia9@gmail.com', 'danielgallegoolmo@gmail.com', 'cliente-ejemplo@gmail.com'];
 export const FREE_LIMIT = 5;
 
 const AppContext = createContext(null);
