@@ -206,7 +206,7 @@ function CheckoutModal({ plan }) {
 function AdminModal() {
     const { closeModal, user } = useApp();
     const [tab, setTab] = useState('overview');
-    const [data, setData] = useState({ users: [], subs: [], msgs: [], gens: [] });
+    const [data, setData] = useState({ users: [], subs: [], msgs: [], gens: [], gensTotal: 0 });
     const [loading, setLoading] = useState(true);
     const [lastUpdated, setLastUpdated] = useState(null);
 
@@ -217,13 +217,14 @@ function AdminModal() {
                 supabase.from('profiles').select('*').order('last_login', { ascending: false }),
                 supabase.from('subscriptions').select('*').order('created_at', { ascending: false }),
                 supabase.from('contact_messages').select('*').order('created_at', { ascending: false }),
-                supabase.from('generations').select('*').order('created_at', { ascending: false }).limit(1000),
+                supabase.from('generations').select('*', { count: 'exact' }).order('created_at', { ascending: false }).limit(1000),
             ]);
             setData({
                 users: uRes.data || [],
                 subs: sRes.data || [],
                 msgs: mRes.data || [],
                 gens: gRes.data || [],
+                gensTotal: typeof gRes.count === 'number' ? gRes.count : (gRes.data || []).length,
             });
             setLastUpdated(new Date());
         } finally {
@@ -286,7 +287,7 @@ function AdminModal() {
 
     const kpis = [
         { label: 'Usuarios registrados', value: data.users.length, sub: `${metrics.activeUsers7d} activos (7d)`, icon: Users, accent: 'text-brand-300' },
-        { label: 'Generaciones totales', value: data.gens.length, sub: `${metrics.gensToday} hoy · ${metrics.gensMonth} este mes`, icon: Zap, accent: 'text-amber-300' },
+        { label: 'Generaciones totales', value: data.gensTotal, sub: `${metrics.gensToday} hoy · ${metrics.gensMonth} este mes`, icon: Zap, accent: 'text-amber-300' },
         { label: 'Suscripciones activas', value: metrics.activeSubs.length, sub: `Conversión ${metrics.convRate}%`, icon: Crown, accent: 'text-human' },
         { label: 'Ingresos est. (MRR)', value: `${metrics.mrr.toFixed(2).replace('.', ',')} €`, sub: `${data.msgs.length} mensajes recibidos`, icon: TrendingUp, accent: 'text-human' },
     ];

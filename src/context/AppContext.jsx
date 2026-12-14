@@ -208,13 +208,26 @@ export function AppProvider({ children }) {
         refreshUsage();
     }, [refreshUsage]);
 
+    useEffect(() => {
+        if (!user?.email) return;
+        const payload = {
+            email: user.email,
+            name: user.name,
+            picture: user.picture,
+            last_login: new Date().toISOString(),
+        };
+        if (user.sub) payload.id = user.sub;
+        supabase.from('profiles').upsert(payload).then(() => {}).catch(() => {});
+    }, [user?.email, user?.sub, user?.name, user?.picture]);
+
     const registerGeneration = useCallback(
         async (contentType) => {
-            if (isUnlimited) return;
             const email = (user?.email || 'guest').toLowerCase().trim();
-            const next = Math.max(usage, readLocalUsage(email)) + 1;
-            writeLocalUsage(email, next);
-            setUsage(next);
+            if (!isUnlimited) {
+                const next = Math.max(usage, readLocalUsage(email)) + 1;
+                writeLocalUsage(email, next);
+                setUsage(next);
+            }
             if (user?.email) {
                 try {
                     await supabase.from('generations').insert({ user_email: email, content_type: contentType });
