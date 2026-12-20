@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Crown, Minus, Plus, Mail, Clock, Send, ShieldCheck, Star, Building2, Feather, ArrowUp } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { supabase } from '../lib/supabase';
+import { trackEvent } from '../lib/analytics';
 import ShaderBackground from '../components/fx/ShaderBackground';
 import { Button, EASE, Logo, Magnetic, Marquee, Reveal, SectionHeading, SplitWords, SpotlightCard } from '../components/ui';
 
@@ -12,6 +13,25 @@ export function Pricing() {
     const p = t.pricing;
     const [cycle, setCycle] = useState('monthly');
     const yearly = cycle === 'annual';
+    const pricingRef = useRef(null);
+
+    useEffect(() => {
+        const el = pricingRef.current;
+        if (!el || typeof IntersectionObserver === 'undefined') return;
+        let sent = false;
+        const io = new IntersectionObserver(
+            (entries) => {
+                if (!sent && entries.some((e) => e.isIntersecting)) {
+                    sent = true;
+                    trackEvent('ver_precios');
+                    io.disconnect();
+                }
+            },
+            { threshold: 0.25 }
+        );
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
 
     const plans = [
         {
@@ -44,7 +64,7 @@ export function Pricing() {
     const fmt = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
 
     return (
-        <section id="pricing" className="relative py-28 sm:py-40">
+        <section id="pricing" ref={pricingRef} className="relative py-28 sm:py-40">
             <div className="container-x">
                 <div className="flex flex-col items-center text-center">
                     <SectionHeading kicker={p.kicker} l1={p.title1} l2={p.title2} align="center" />
@@ -132,7 +152,13 @@ export function Pricing() {
                             <span className="text-[15px] font-medium">{p.free}</span>
                             <span className="ml-3 text-[14px] text-paper/50">{p.freeFeatures.join(' · ')}</span>
                         </div>
-                        <button onClick={() => scrollTo('studio')} className="text-[14px] text-brand-300 underline-offset-4 hover:underline">
+                        <button
+                            onClick={() => {
+                                trackEvent('clic_probar_gratis', { source: 'pricing_free' });
+                                scrollTo('studio');
+                            }}
+                            className="text-[14px] text-brand-300 underline-offset-4 hover:underline"
+                        >
                             {p.freeCta} →
                         </button>
                     </div>
@@ -285,7 +311,13 @@ export function FinalCTA() {
                         <p className="mx-auto mt-8 max-w-lg text-[17px] text-paper/70">{t.cta.sub}</p>
                         <div className="mt-10">
                             <Magnetic strength={0.4}>
-                                <Button size="lg" onClick={() => scrollTo('studio')}>
+                                <Button
+                                    size="lg"
+                                    onClick={() => {
+                                        trackEvent('clic_probar_gratis', { source: 'final_cta' });
+                                        scrollTo('studio');
+                                    }}
+                                >
                                     {t.cta.btn}
                                 </Button>
                             </Magnetic>

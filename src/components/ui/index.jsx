@@ -158,11 +158,15 @@ export function Marquee({ children, duration = 40, reverse = false, className = 
 
 export function Counter({ value, decimals = 0, prefix = '', suffix = '', duration = 2, locale = 'es-ES' }) {
     const ref = useRef(null);
-    const inView = useInView(ref, { once: true, amount: 0.6 });
-    const [display, setDisplay] = useState(0);
+    const inView = useInView(ref, { once: true, amount: 0.1 });
+    const [display, setDisplay] = useState(value);
     useEffect(() => {
-        if (!inView) return;
-        const controls = animate(0, value, {
+        if (!inView) {
+            setDisplay(value);
+            return;
+        }
+        const from = value > 1 ? Math.max(1, Math.floor(value * 0.4)) : value;
+        const controls = animate(from, value, {
             duration,
             ease: EASE,
             onUpdate: (v) => setDisplay(v),

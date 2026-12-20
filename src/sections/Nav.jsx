@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
 import { ChevronDown, LayoutDashboard, LogOut, Menu, X, Crown, Globe } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { trackEvent } from '../lib/analytics';
 import { Button, EASE, Logo } from '../components/ui';
 
 const LANGS = [
@@ -216,7 +217,14 @@ export default function Nav() {
                                 {t.nav.login}
                             </button>
                         )}
-                        <Button size="sm" className="hidden sm:inline-flex" onClick={() => go('studio')}>
+                        <Button
+                            size="sm"
+                            className="hidden sm:inline-flex"
+                            onClick={() => {
+                                trackEvent('clic_probar_gratis', { source: 'nav' });
+                                go('studio');
+                            }}
+                        >
                             {t.nav.cta}
                         </Button>
                         <button
@@ -267,7 +275,13 @@ export default function Nav() {
                                     {t.nav.login}
                                 </Button>
                             )}
-                            <Button size="lg" onClick={() => go('studio')}>
+                            <Button
+                                size="lg"
+                                onClick={() => {
+                                    trackEvent('clic_probar_gratis', { source: 'nav_mobile' });
+                                    go('studio');
+                                }}
+                            >
                                 {t.nav.cta}
                             </Button>
                         </motion.div>

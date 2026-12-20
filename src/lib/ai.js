@@ -9,14 +9,23 @@ export async function streamGenerate(params, { onChunk, signal }) {
 
     if (!res.ok || !res.body) {
         let msg = `Error ${res.status}`;
+        let code = null;
+        let payload = null;
         try {
-            msg = (await res.json()).error || msg;
+            payload = await res.json();
+            msg = payload.error || msg;
+            code = payload.code || null;
         } catch {
             /* ignore */
         }
-        throw new Error(msg);
+        const err = new Error(msg);
+        err.code = code;
+        err.status = res.status;
+        err.payload = payload;
+        throw err;
     }
 
+    const recordedByServer = res.headers.get('X-RedactaIA-Recorded') === '1';
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let full = '';
@@ -28,7 +37,10 @@ export async function streamGenerate(params, { onChunk, signal }) {
         full += chunk;
         onChunk?.(full.replace(/[*#_]{1,3}/g, ''));
     }
-    return full.replace(/[*#_]{1,3}/g, '').trim();
+    return {
+        text: full.replace(/[*#_]{1,3}/g, '').trim(),
+        recordedByServer,
+    };
 }
 
 export const slugify = (s) =>

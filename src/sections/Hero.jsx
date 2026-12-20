@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { Sparkles, Star, Zap, FileText, ShieldCheck } from 'lucide-react';
+import { Sparkles, Zap, FileText, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { trackEvent } from '../lib/analytics';
 import ShaderBackground from '../components/fx/ShaderBackground';
 import { Button, EASE, Magnetic, SplitWords } from '../components/ui';
 
@@ -37,8 +38,6 @@ function HeroDemo() {
     }, [phase, promptLen, wordCount, demo, words.length, demos.length]);
 
     const progress = phase === 'done' ? 1 : phase === 'writing' ? wordCount / words.length : 0;
-    const scoreNum = parseFloat(demo.score.replace(',', '.'));
-    const shownScore = (scoreNum * progress).toFixed(1);
 
     return (
         <div className="relative">
@@ -107,9 +106,9 @@ function HeroDemo() {
                 <div className="grid grid-cols-3 border-t border-white/[0.06]">
                     <div className="border-r border-white/[0.06] px-5 py-4">
                         <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">{t.hero.demo.human}</p>
-                        <p className="mt-1 text-xl font-medium tabular-nums text-human">{shownScore}%</p>
+                        <p className="mt-1 text-base font-medium text-human sm:text-lg">{phase === 'done' ? (t.hero.demo.natural || 'Voz humana') : t.hero.demo.writing}</p>
                         <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/[0.06]">
-                            <motion.div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-human" animate={{ width: `${progress * scoreNum}%` }} transition={{ ease: 'linear', duration: 0.1 }} />
+                            <motion.div className="h-full rounded-full bg-gradient-to-r from-brand-400 to-human" animate={{ width: `${progress * 100}%` }} transition={{ ease: 'linear', duration: 0.1 }} />
                         </div>
                     </div>
                     <div className="border-r border-white/[0.06] px-5 py-4">
@@ -133,7 +132,7 @@ function HeroDemo() {
                 transition={{ delay: 1.6, duration: 0.8, ease: EASE }}
                 className="absolute -left-6 top-24 hidden animate-float items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/90 px-3.5 py-2.5 text-[12px] shadow-2xl backdrop-blur-xl xl:flex"
             >
-                <ShieldCheck size={15} className="text-human" /> 0 clichés de IA
+                <ShieldCheck size={15} className="text-human" /> {t.hero.demo.chipLeft || 'Sin frases de plantilla'}
             </motion.div>
             <motion.div
                 initial={{ opacity: 0, x: 20 }}
@@ -142,23 +141,31 @@ function HeroDemo() {
                 className="absolute -right-5 bottom-28 hidden items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/90 px-3.5 py-2.5 text-[12px] shadow-2xl backdrop-blur-xl xl:flex"
                 style={{ animation: 'float 8s ease-in-out infinite 1s' }}
             >
-                <Sparkles size={15} className="text-aqua" /> Gemini 3.5 Flash
+                <Sparkles size={15} className="text-aqua" /> {t.hero.demo.chipRight || 'Humanizador integrado'}
             </motion.div>
         </div>
     );
 }
 
 export default function Hero() {
-    const { t, scrollTo } = useApp();
+    const { t, user, openModal, scrollTo } = useApp();
     const ref = useRef(null);
     const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
     const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
     const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
     const demoY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-    const avatars = ['maria', 'carlos', 'ana', 'lucia', 'pablo'];
+
+    const handlePrimaryCta = () => {
+        trackEvent('clic_probar_gratis', { source: 'hero' });
+        if (user) {
+            scrollTo('studio');
+        } else {
+            openModal('login');
+        }
+    };
 
     return (
-        <section id="top" ref={ref} className="relative isolate min-h-[100svh] overflow-hidden pb-24 pt-32 sm:pt-40">
+        <section id="top" ref={ref} className="relative isolate min-h-[100svh] overflow-hidden pb-24 pt-24 sm:pt-40">
             <ShaderBackground />
             <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
             <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-ink-950" />
@@ -203,10 +210,10 @@ export default function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1.15, duration: 0.9, ease: EASE }}
-                            className="mt-9 flex flex-wrap items-center gap-3"
+                            className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9"
                         >
                             <Magnetic>
-                                <Button size="lg" onClick={() => scrollTo('studio')}>
+                                <Button size="lg" onClick={handlePrimaryCta}>
                                     {t.hero.cta}
                                 </Button>
                             </Magnetic>
@@ -227,30 +234,14 @@ export default function Hero() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1.45, duration: 0.9, ease: EASE }}
-                            className="mt-10 flex items-center gap-4"
+                            className="mt-8 flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 sm:mt-10"
                         >
-                            <div className="flex -space-x-2.5">
-                                {avatars.map((a) => (
-                                    <img
-                                        key={a}
-                                        src={`https://api.dicebear.com/7.x/notionists/svg?seed=${a}&backgroundColor=c0aede,b6e3f4,d1d4f9`}
-                                        alt=""
-                                        className="h-9 w-9 rounded-full border-2 border-ink-950 bg-paper"
-                                        loading="lazy"
-                                    />
-                                ))}
-                            </div>
-                            <div>
-                                <div className="flex items-center gap-0.5 text-amber-300">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} size={13} fill="currentColor" />
-                                    ))}
-                                    <span className="ml-1.5 text-[13px] font-medium text-paper">4,9</span>
-                                </div>
-                                <p className="text-[13px] text-paper/55">
-                                    +2.000 {t.hero.trust}
-                                </p>
-                            </div>
+                            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-human/15 text-human">
+                                <Sparkles size={16} />
+                            </span>
+                            <p className="text-[13.5px] leading-snug text-paper/70">
+                                {t.hero.trust}
+                            </p>
                         </motion.div>
                     </div>
 

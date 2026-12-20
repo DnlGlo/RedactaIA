@@ -34,6 +34,12 @@ function localApi(env) {
                 if (env.GROQ_API_KEY || env.VITE_GROQ_KEY) {
                     process.env.GROQ_API_KEY = env.GROQ_API_KEY || env.VITE_GROQ_KEY;
                 }
+                if (env.SUPABASE_URL || env.VITE_SUPABASE_URL) {
+                    process.env.VITE_SUPABASE_URL = env.SUPABASE_URL || env.VITE_SUPABASE_URL;
+                }
+                if (env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY) {
+                    process.env.VITE_SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY || env.VITE_SUPABASE_ANON_KEY;
+                }
                 const { POST } = await server.ssrLoadModule('/api/generate.js');
                 const response = await POST(
                     new Request('http://localhost/api/generate', {

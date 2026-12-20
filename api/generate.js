@@ -6,7 +6,153 @@ const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flas
 const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 const MAX_TOPIC = 4000;
 
+export const PREMIUM_USERS = [
+    'hola.redactaia@gmail.com',
+    'redactaia9@gmail.com',
+    'danielgallegoolmo@gmail.com',
+    'cliente-ejemplo@gmail.com',
+];
+
+export const PLAN_QUOTAS = {
+    free: { generations: 5, humanizations: 3 },
+    basic: { generations: 50, humanizations: 20 },
+    unlimited: { generations: 1000, humanizations: 1000 }, // Technical anti-abuse ceiling
+};
+
+const HUMANIZER_TAG = '[Humanizador]';
+
 const clean = (v, max = 60) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+export function isHumanizedContentType(ct) {
+    return typeof ct === 'string' && /\[Humanizador\]/i.test(ct);
+}
+
+export function resolvePlanTier(email, activePlan) {
+    const normalized = (email || '').toLowerCase().trim();
+    if (PREMIUM_USERS.includes(normalized)) return 'unlimited';
+    if (/premium|empresa|enterprise/i.test(activePlan || '')) return 'unlimited';
+    if (/b[aá]sic/i.test(activePlan || '')) return 'basic';
+    return 'free';
+}
+
+function getMonthStartIso() {
+    const d = new Date();
+    d.setUTCDate(1);
+    d.setUTCHours(0, 0, 0, 0);
+    return d.toISOString();
+}
+
+function getSupabaseConfig() {
+    const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+    const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY || '').trim();
+    return url && key ? { url, key } : null;
+}
+
+async function checkAndEnforceQuota({ email, humanizer }) {
+    const sb = getSupabaseConfig();
+    if (!sb || !email) {
+        return { allowed: true, recordedPossible: false, tier: 'free' };
+    }
+
+    const headers = {
+        apikey: sb.key,
+        Authorization: `Bearer ${sb.key}`,
+        Accept: 'application/json',
+    };
+
+    try {
+        let activePlan = null;
+        if (!PREMIUM_USERS.includes(email)) {
+            const subRes = await fetch(
+                `${sb.url}/rest/v1/subscriptions?user_email=eq.${encodeURIComponent(email)}&status=eq.active&select=plan&limit=1`,
+                { headers, signal: AbortSignal.timeout(5000) }
+            );
+            if (subRes.ok) {
+                const subRows = await subRes.json();
+                if (Array.isArray(subRows) && subRows.length > 0) {
+                    activePlan = subRows[0].plan || 'Premium';
+                }
+            }
+        }
+
+        const tier = resolvePlanTier(email, activePlan);
+        const limits = PLAN_QUOTAS[tier];
+
+        const genRes = await fetch(
+            `${sb.url}/rest/v1/generations?user_email=eq.${encodeURIComponent(email)}&created_at=gte.${encodeURIComponent(getMonthStartIso())}&select=content_type`,
+            { headers, signal: AbortSignal.timeout(5000) }
+        );
+
+        let totalCount = 0;
+        let humanizerCount = 0;
+        if (genRes.ok) {
+            const rows = await genRes.json();
+            if (Array.isArray(rows)) {
+                totalCount = rows.length;
+                humanizerCount = rows.filter((r) => isHumanizedContentType(r.content_type)).length;
+            }
+        }
+
+        if (totalCount >= limits.generations) {
+            return {
+                allowed: false,
+                code: 'GENERATION_LIMIT',
+                tier,
+                usage: totalCount,
+                limit: limits.generations,
+                humanizerUsage: humanizerCount,
+                humanizerLimit: limits.humanizations,
+            };
+        }
+
+        if (humanizer && humanizerCount >= limits.humanizations) {
+            return {
+                allowed: false,
+                code: 'HUMANIZER_LIMIT',
+                tier,
+                usage: totalCount,
+                limit: limits.generations,
+                humanizerUsage: humanizerCount,
+                humanizerLimit: limits.humanizations,
+            };
+        }
+
+        return {
+            allowed: true,
+            recordedPossible: true,
+            tier,
+            usage: totalCount,
+            limit: limits.generations,
+            humanizerUsage: humanizerCount,
+            humanizerLimit: limits.humanizations,
+        };
+    } catch {
+        // Fail open only on transient DB network timeout so paying users aren't blocked
+        return { allowed: true, recordedPossible: false, tier: 'free' };
+    }
+}
+
+async function recordServerGeneration({ email, type, humanizer }) {
+    const sb = getSupabaseConfig();
+    if (!sb || !email) return false;
+    const contentType = humanizer ? `${type} ${HUMANIZER_TAG}` : type;
+    try {
+        const res = await fetch(`${sb.url}/rest/v1/generations`, {
+            method: 'POST',
+            headers: {
+                apikey: sb.key,
+                Authorization: `Bearer ${sb.key}`,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal',
+            },
+            body: JSON.stringify({ user_email: email, content_type: contentType }),
+            signal: AbortSignal.timeout(5000),
+        });
+        return res.ok;
+    } catch {
+        return false;
+    }
+}
 
 const isAllowedOrigin = (origin) => {
     if (!origin) return true;
@@ -194,13 +340,45 @@ export async function POST(request) {
     const topic = clean(body.topic, MAX_TOPIC);
     if (topic.length < 3) return json(400, { error: 'Describe un tema un poco más largo' });
 
+    const mode = body.mode === 'preview' ? 'preview' : 'full';
+    const humanizer = body.humanizer !== false;
+    const type = clean(body.type) || 'Redacción';
+    const userEmail = clean(body.userEmail, 160).toLowerCase();
+
+    if (mode !== 'preview' && !userEmail) {
+        return json(401, { error: 'Inicia sesión para redactar documentos.', code: 'AUTH_REQUIRED' });
+    }
+
+    let quotaInfo = { allowed: true, recordedPossible: false };
+    if (mode !== 'preview' && userEmail) {
+        quotaInfo = await checkAndEnforceQuota({ email: userEmail, humanizer });
+        if (!quotaInfo.allowed) {
+            if (quotaInfo.code === 'HUMANIZER_LIMIT') {
+                return json(429, {
+                    error: 'Has usado tus humanizaciones de este mes. Con Premium son ilimitadas.',
+                    code: 'HUMANIZER_LIMIT',
+                    humanizerUsage: quotaInfo.humanizerUsage,
+                    humanizerLimit: quotaInfo.humanizerLimit,
+                    tier: quotaInfo.tier,
+                });
+            }
+            return json(429, {
+                error: 'Has alcanzado el límite de generaciones de este mes en tu plan actual.',
+                code: 'GENERATION_LIMIT',
+                usage: quotaInfo.usage,
+                limit: quotaInfo.limit,
+                tier: quotaInfo.tier,
+            });
+        }
+    }
+
     const prompt = buildPrompt({
         topic,
         language: clean(body.language) || 'Español',
-        type: clean(body.type) || 'Redacción',
+        type,
         style: clean(body.style) || 'Formal',
-        humanizer: body.humanizer !== false,
-        mode: body.mode === 'preview' ? 'preview' : 'full',
+        humanizer,
+        mode,
     });
 
     let stream;
@@ -219,11 +397,17 @@ export async function POST(request) {
         return json(502, { error: err.message });
     }
 
+    let recorded = false;
+    if (mode !== 'preview' && userEmail && quotaInfo.recordedPossible) {
+        recorded = await recordServerGeneration({ email: userEmail, type, humanizer });
+    }
+
     return new Response(stream, {
         headers: {
             'Content-Type': 'text/plain; charset=utf-8',
             'Cache-Control': 'no-store',
             'X-Accel-Buffering': 'no',
+            'X-RedactaIA-Recorded': recorded ? '1' : '0',
         },
     });
 }

@@ -6,7 +6,7 @@ import Hero from './sections/Hero';
 import { Comparison, TypesMarquee } from './sections/Comparison';
 import { Features, HowItWorks, Stats } from './sections/Features';
 import Studio from './sections/Studio';
-import { Contact, FAQ, FinalCTA, Footer, Pricing, Testimonials } from './sections/Bottom';
+import { Contact, FAQ, FinalCTA, Footer, Pricing } from './sections/Bottom';
 
 export default function App() {
     return (
@@ -26,7 +26,6 @@ export default function App() {
                 <Studio />
                 <Stats />
                 <Pricing />
-                <Testimonials />
                 <FAQ />
                 <FinalCTA />
                 <Contact />

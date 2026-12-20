@@ -96,7 +96,7 @@ export function Comparison() {
                             <div className="flex items-center justify-between">
                                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/50">{c.generic}</span>
                                 <span className="flex items-center gap-2 rounded-full border border-robot/30 bg-robot/10 px-3 py-1.5 font-mono text-[11px] text-robot">
-                                    <AlertTriangle size={12} /> {data.bad} {c.detected}
+                                    <AlertTriangle size={12} /> {c.detected}
                                 </span>
                             </div>
                             <AnimatePresence mode="wait">
@@ -126,7 +126,7 @@ export function Comparison() {
                             <div className="dot-grid absolute inset-0 opacity-30" />
                             <div className="relative flex items-center justify-end gap-3">
                                 <span className="flex items-center gap-2 rounded-full border border-human/30 bg-human/10 px-3 py-1.5 font-mono text-[11px] text-human">
-                                    <CheckCircle2 size={12} /> {data.good} {c.human}
+                                    <CheckCircle2 size={12} /> {c.human}
                                 </span>
                                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper">{c.ours}</span>
                             </div>

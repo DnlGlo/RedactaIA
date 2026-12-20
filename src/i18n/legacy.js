@@ -45,9 +45,9 @@ export const legacy = {
             premium_title: 'Premium', premium_desc: 'Para creadores que necesitan potencia ilimitada.', popular: 'El más popular',
             enterprise_title: 'Empresa', enterprise_desc: 'Soluciones a medida para equipos corporativos.', enterprise_manual: 'Activación manual en menos de 2h laborables.',
             month_unit: 'mes', year_unit: 'año', start_btn: 'Empezar Ahora',
-            basic_features: ['50 Generaciones Mensuales', '5 Idiomas Disponibles', '6 Estilos Disponibles', 'Exportación Básica', 'Soporte por Email'],
-            premium_features: ['Generaciones ilimitadas', 'Todos los idiomas (11+)', 'Todos los estilos (10+)', 'Exportación HD', 'Soporte prioritario'],
-            enterprise_features: ['Cuentas múltiples (5)', 'Acceso vía API', 'Consultoría de prompts', 'Seguridad nivel bancario']
+            basic_features: ['50 generaciones al mes', '20 humanizaciones al mes', '5 idiomas disponibles', '6 tonos disponibles', 'Exportación en PDF y TXT', 'Soporte por correo'],
+            premium_features: ['Generaciones ilimitadas', 'Todos los idiomas (11)', 'Todos los tonos (10)', 'Exportación en PDF y TXT', 'Soporte prioritario'],
+            enterprise_features: ['Humanizaciones ilimitadas', 'Cuentas múltiples (5)', 'Acceso vía API', 'Consultoría de prompts', 'Soporte dedicado']
         },
         testimonials: { title: 'Lo que dicen nuestros usuarios', subtitle: 'Más de 2.000 profesionales ya confían en RedactaIA para sus proyectos más importantes.' },
         contact: { title: '¿Alguna duda o problema?', subtitle: 'Nuestro equipo está listo para ayudarte a llevar tu redacción al siguiente nivel.', name: 'Nombre', email: 'Email', message: 'Mensaje', btn: 'Enviar Mensaje', placeholder_name: 'Tu nombre', placeholder_email: 'correo@ejemplo.com', placeholder_msg: '¿En qué podemos ayudarte?' },
@@ -101,18 +101,18 @@ export const legacy = {
             preview: 'Vista previa generada parcialmente. Inicia sesión para ver el resultado completo...',
         },
         options: {
-            languages: ['Español', 'Inglés', 'Francés', 'Alemán', 'Italiano', 'Português', 'Holandés', 'Ruso', 'Chino', 'Japonés', 'Árabe'],
-            types: ['Redacción', 'Informe', 'Guion', 'Email', 'Redes Sociales', 'Blog Post', 'Newsletter', 'Resumen Ejecutivo', 'Carta Formal', 'Poema', 'Diálogo'],
+            languages: ['Español', 'Inglés', 'Francés', 'Alemán', 'Italiano', 'Portugués', 'Neerlandés', 'Ruso', 'Chino', 'Japonés', 'Árabe'],
+            types: ['Redacción', 'Informe', 'Guion', 'Correo', 'Redes sociales', 'Artículo de blog', 'Boletín', 'Resumen ejecutivo', 'Carta formal', 'Poema', 'Diálogo'],
             styles: ['Formal', 'Informal', 'Humorístico', 'Profesional', 'Optimista', 'Persuasivo', 'Técnico', 'Narrativo', 'Descriptivo', 'Inspiracional']
         },
         faq: {
-            title: 'Preguntas Frecuentes',
-            subtitle: 'Todo lo que necesitas saber para empezar a crear con RedactaIA.',
+            title: 'Preguntas frecuentes',
+            subtitle: 'Todo lo que necesitas saber para empezar a escribir con RedactaIA.',
             questions: [
-                { q: '¿Cómo funciona la prueba gratuita?', a: 'Ofrecemos 5 generaciones completamente gratuitas cada mes para todos los usuarios registrados. No necesitas tarjeta de crédito para empezar. Esta cuota se reinicia automáticamente el primer día de cada mes, permitiéndote probar la calidad de nuestros modelos Llama 3.3 sin ningún compromiso.' },
-                { q: '¿Qué incluye la suscripción Premium?', a: 'El plan Premium desbloquea el potencial ilimitado de RedactaIA: generaciones infinitas, acceso exclusivo a los 11+ idiomas, todos los estilos de escritura avanzados (técnico, persuasivo, etc.) y soporte prioritario. Además, permite guardar y organizar todo tu historial de textos para acceder a ellos desde cualquier dispositivo.' },
-                { q: '¿Es el contenido seguro y original?', a: 'Absolutamente. Cada texto generado es único y creado desde cero por nuestra inteligencia artificial basándose en tus instrucciones. No reciclamos textos. Además, utilizamos protocolos de seguridad SSL y encriptación de datos para asegurar que tus prompts y resultados sean totalmente privados y confidenciales.' },
-                { q: '¿Puedo cancelar mi plan en cualquier momento?', a: 'Sí, la flexibilidad es clave. Puedes cancelar tu suscripción mensual o anual en cualquier momento directamente desde tu panel de usuario o vía PayPal. No hay contratos de permanencia ni costes ocultos. Si cancelas, seguirás teniendo acceso a las funciones Premium hasta que termine tu periodo de facturación actual.' }
+                { q: '¿Qué incluye el plan gratis?', a: 'Incluye 5 generaciones y 3 humanizaciones gratis cada mes, sin tarjeta. También te da acceso a español e inglés, 4 tonos esenciales y exportación en PDF y TXT. La cuota se reinicia automáticamente el día 1 de cada mes.' },
+                { q: '¿Qué es el Humanizador y cuántas veces puedo probarlo gratis?', a: 'El Modo Humanizador elimina las frases hechas típicas de chatbot y ajusta el ritmo de las frases para que el texto suene más natural y con voz propia. Puedes probarlo gratis 3 veces al mes en el plan Gratis, 20 veces al mes en Básico y de forma ilimitada en Premium y Empresa.' },
+                { q: '¿Puedo cancelar mi plan en cualquier momento?', a: 'Sí. Puedes cancelar tu suscripción mensual o anual en cualquier momento desde tu cuenta de PayPal, sin permanencia ni costes ocultos.' },
+                { q: '¿Qué incluye la suscripción Premium?', a: 'Premium incluye generaciones y humanizaciones ilimitadas, los 11 idiomas, los 10 tonos de escritura, exportación en PDF y TXT y soporte prioritario.' }
             ]
         },
         legal_content: {
@@ -138,7 +138,7 @@ export const legacy = {
                     { b: '1. Objeto de la Plataforma:', t: 'RedactaIA ofrece un servicio de software en la nube (SaaS) para la asistencia, generación y optimización de contenidos escritos mediante inteligencia artificial.' },
                     { b: '2. Propiedad de las Generaciones:', t: 'El usuario conserva el 100% de la propiedad y los derechos de uso sobre todos los textos que genere en la plataforma, pudiendo utilizarlos con fines personales o profesionales sin regalías.' },
                     { b: '3. Uso Aceptable y Restricciones:', t: 'El usuario se compromete a no emplear la plataforma para crear contenidos ilícitos, difamatorios, de odio, violentos, fraudulentos o que vulneren derechos de terceros.' },
-                    { b: '4. Planes, Precios y Cuotas:', t: 'El plan Gratis incluye 5 generaciones al mes, 2 idiomas y 4 estilos. El plan Básico incluye 50 generaciones al mes, 5 idiomas y 6 estilos. Los planes Premium y Empresa ofrecen generaciones ilimitadas y acceso a todos los idiomas y estilos. Todos los precios mostrados en euros (€) son precios finales con los impuestos aplicables incluidos.' },
+                    { b: '4. Planes, Precios y Cuotas:', t: 'El plan Gratis incluye 5 generaciones y 3 humanizaciones al mes, 2 idiomas y 4 tonos. El plan Básico incluye 50 generaciones y 20 humanizaciones al mes, 5 idiomas y 6 tonos. Los planes Premium y Empresa ofrecen generaciones y humanizaciones ilimitadas y acceso a todos los idiomas y tonos. Todos los precios mostrados en euros (€) son precios finales con los impuestos aplicables incluidos.' },
                     { b: '5. Renovación, Cancelación y Reembolsos:', t: 'Las suscripciones se renuevan de forma mensual o anual según el ciclo elegido y pueden cancelarse en cualquier momento desde PayPal sin permanencia ni penalizaciones. Al tratarse de un servicio digital de activación inmediata, además de la normativa de consumo aplicable, ofrecemos 7 días naturales de garantía de reembolso en tu primera suscripción escribiendo a hola.redactaia@gmail.com con tu correo de cuenta o ID de pedido de PayPal.' },
                     { b: '6. Responsabilidad sobre el Contenido:', t: 'La inteligencia artificial es una herramienta de asistencia; el usuario es el responsable final de revisar la veracidad, precisión técnica e idoneidad de los textos generados y de respetar las normas académicas o editoriales aplicables.' },
                     { b: '7. Ley y Jurisdicción:', t: 'Estas condiciones se rigen por la legislación española y de la Unión Europea. Para cualquier controversia, serán competentes los juzgados y tribunales que correspondan conforme a la normativa vigente de protección de consumidores y usuarios.' }

@@ -4,6 +4,7 @@ import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
 import { Activity, AlertCircle, BarChart3, Check, CheckCircle2, Cookie, Crown, FileText, Info, LayoutDashboard, Lock, Mail, RefreshCw, Scale, ShieldCheck, TrendingUp, Users, X, Zap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { supabase } from '../../lib/supabase';
+import { trackEvent } from '../../lib/analytics';
 import { Button, EASE } from '../ui';
 
 const PAYPAL_CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID || 'test';
@@ -87,16 +88,29 @@ function LoginModal() {
     );
 }
 
-function LimitModal() {
+function LimitModal({ payload }) {
     const { t, closeModal, scrollTo } = useApp();
+    const isHumanizer = payload?.reason === 'humanizer';
+    const title = isHumanizer ? (t.limit.humanizerTitle || t.limit.title) : t.limit.title;
+    const sub = isHumanizer ? (t.limit.humanizerSub || 'Has usado tus humanizaciones de este mes. Con Premium son ilimitadas.') : t.limit.sub;
+    const btn = isHumanizer ? (t.limit.humanizerBtn || 'Ver plan Premium') : t.limit.btn;
+    const later = isHumanizer ? (t.limit.humanizerLater || 'Seguir sin Humanizador') : t.limit.later;
+
+    const handleLater = () => {
+        if (isHumanizer && typeof payload?.onContinueWithout === 'function') {
+            payload.onContinueWithout();
+        }
+        closeModal();
+    };
+
     return (
         <Shell onClose={closeModal}>
             <div className="p-8 text-center sm:p-10">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-amber-300/15 text-amber-300">
                     <Crown size={24} />
                 </span>
-                <h3 className="mt-6 text-3xl font-medium tracking-tightest">{t.limit.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-paper/60">{t.limit.sub}</p>
+                <h3 className="mt-6 text-3xl font-medium tracking-tightest">{title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-paper/60">{sub}</p>
                 <div className="mt-8 flex flex-col gap-2">
                     <Button
                         size="lg"
@@ -105,10 +119,10 @@ function LimitModal() {
                             setTimeout(() => scrollTo('pricing'), 200);
                         }}
                     >
-                        {t.limit.btn}
+                        {btn}
                     </Button>
-                    <button onClick={closeModal} className="py-3 text-[14px] text-paper/50 hover:text-paper">
-                        {t.limit.later}
+                    <button onClick={handleLater} className="py-3 text-[14px] text-paper/50 hover:text-paper">
+                        {later}
                     </button>
                 </div>
                 <p className="mt-2 text-[12px] text-paper/35">{t.limit.reset}</p>
@@ -148,6 +162,9 @@ function CheckoutModal({ plan }) {
     const p = t.pricing;
     const yearly = plan.cycle === 'annual';
     const amount = plan.price.toFixed(2);
+    useEffect(() => {
+        trackEvent('inicio_pago', { plan: plan.id, cycle: plan.cycle, price: plan.price });
+    }, [plan.id, plan.cycle, plan.price]);
     return (
         <Shell onClose={closeModal}>
             <div className="p-8 sm:p-10">
@@ -188,6 +205,7 @@ function CheckoutModal({ plan }) {
                                         }),
                                     }).catch(() => {});
                                     await refreshSubscription();
+                                    trackEvent('compra', { plan: plan.id, cycle: plan.cycle, price: plan.price, order_id: details.id });
                                     toast(plan.id === 'enterprise' ? p.enterpriseThanks : p.thanks);
                                     closeModal();
                                 })
@@ -503,7 +521,7 @@ export function Modals() {
     return (
         <AnimatePresence>
             {modal?.name === 'login' && <LoginModal key="login" />}
-            {modal?.name === 'limit' && <LimitModal key="limit" />}
+            {modal?.name === 'limit' && <LimitModal key="limit" payload={modal.payload} />}
             {modal?.name === 'legal' && <LegalModal key="legal" which={modal.payload} />}
             {modal?.name === 'checkout' && <CheckoutModal key="checkout" plan={modal.payload} />}
             {modal?.name === 'admin' && <AdminModal key="admin" />}

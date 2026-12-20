@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.redactaia.site/sitemap.xml
+
+Sitemap: https://redactaia.site/sitemap.xml

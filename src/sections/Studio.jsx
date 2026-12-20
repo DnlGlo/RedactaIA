@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Copy, FileDown, FileText, Lock, Sparkles, Square, Wand2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { downloadPdf, downloadTxt, streamGenerate } from '../lib/ai';
+import { trackEvent } from '../lib/analytics';
 import { EASE, Reveal, SectionHeading } from '../components/ui';
 
 const FREE_LANG_IDX = [0, 1];
@@ -71,7 +72,23 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
 }
 
 export default function Studio() {
-    const { t, L, user, isBasic, isUnlimited, monthlyLimit, usage, refreshUsage, registerGeneration, openModal, toast } = useApp();
+    const {
+        t,
+        L,
+        user,
+        isBasic,
+        isUnlimited,
+        planTier,
+        monthlyLimit,
+        humanizerLimit,
+        usage,
+        humanizerUsage,
+        humanizerRemaining,
+        refreshUsage,
+        registerGeneration,
+        openModal,
+        toast,
+    } = useApp();
     const s = t.studio;
     const [topic, setTopic] = useState('');
     const [langIdx, setLangIdx] = useState(0);
@@ -103,6 +120,15 @@ export default function Studio() {
         toast(t.premiumOnly, 'info');
     };
 
+    const toggleHumanizer = () => {
+        if (!humanizer && user && !isUnlimited && humanizerUsage >= humanizerLimit) {
+            trackEvent('limite_humanizador', { plan: planTier });
+            openModal('limit', { reason: 'humanizer' });
+            return;
+        }
+        setHumanizer((h) => !h);
+    };
+
     const generate = async () => {
         if (status === 'generating') {
             abortRef.current?.abort();
@@ -117,9 +143,17 @@ export default function Studio() {
             return;
         }
         if (!isUnlimited) {
-            const freshUsage = await refreshUsage();
-            if (freshUsage >= monthlyLimit) {
-                openModal('limit');
+            const fresh = await refreshUsage();
+            if (fresh.usage >= monthlyLimit) {
+                openModal('limit', { reason: 'generations' });
+                return;
+            }
+            if (humanizer && fresh.humanizerUsage >= humanizerLimit) {
+                trackEvent('limite_humanizador', { plan: planTier });
+                openModal('limit', {
+                    reason: 'humanizer',
+                    onContinueWithout: () => setHumanizer(false),
+                });
                 return;
             }
         }
@@ -135,17 +169,34 @@ export default function Studio() {
             type: types[typeIdx],
             style: styles[styleIdx],
             humanizer,
+            userEmail: user.email,
             mode: 'full',
         };
         try {
-            const final = await streamGenerate(params, { onChunk: setText, signal: controller.signal });
+            const { text: final, recordedByServer } = await streamGenerate(params, { onChunk: setText, signal: controller.signal });
             setText(final);
             setStatus('done');
-            registerGeneration(params.type);
+            registerGeneration(params.type, { humanizer, recordedByServer });
             toast(s.success);
         } catch (e) {
             if (e.name === 'AbortError') {
                 setStatus('done');
+                return;
+            }
+            if (e.code === 'HUMANIZER_LIMIT') {
+                setStatus('idle');
+                await refreshUsage();
+                trackEvent('limite_humanizador', { plan: planTier });
+                openModal('limit', {
+                    reason: 'humanizer',
+                    onContinueWithout: () => setHumanizer(false),
+                });
+                return;
+            }
+            if (e.code === 'GENERATION_LIMIT') {
+                setStatus('idle');
+                await refreshUsage();
+                openModal('limit', { reason: 'generations' });
                 return;
             }
             setStatus('error');
@@ -178,10 +229,10 @@ export default function Studio() {
                                 <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
                                 <span className="h-3 w-3 rounded-full bg-[#28c840]" />
                             </div>
-                            <span className="font-mono text-[11px] text-paper/40">redactaia.app — {s.window}</span>
+                            <span className="font-mono text-[11px] text-paper/40">redactaia.site — {s.window}</span>
                             <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-paper/50 sm:flex">
                                 <span className={`h-1.5 w-1.5 rounded-full ${status === 'generating' ? 'animate-pulse bg-aqua' : 'bg-human'}`} />
-                                {status === 'generating' ? 'streaming' : 'ready'}
+                                {status === 'generating' ? (s.statusStreaming || 'escribiendo') : (s.statusReady || 'listo')}
                             </span>
                         </div>
 
@@ -253,7 +304,8 @@ export default function Studio() {
                                 />
 
                                 <button
-                                    onClick={() => setHumanizer((h) => !h)}
+                                    type="button"
+                                    onClick={toggleHumanizer}
                                     className={`flex items-center justify-between rounded-2xl border p-4 text-left transition ${humanizer ? 'border-human/30 bg-human/[0.06]' : 'border-white/[0.08] bg-white/[0.02]'}`}
                                 >
                                     <span className="flex items-center gap-3">
@@ -265,7 +317,7 @@ export default function Studio() {
                                             <span className="block text-[12px] text-paper/50">{s.humanizerDesc}</span>
                                         </span>
                                     </span>
-                                    <span className={`relative h-6 w-11 rounded-full transition ${humanizer ? 'bg-human' : 'bg-white/15'}`}>
+                                    <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${humanizer ? 'bg-human' : 'bg-white/15'}`}>
                                         <motion.span
                                             layout
                                             transition={{ type: 'spring', stiffness: 500, damping: 30 }}
@@ -299,20 +351,36 @@ export default function Studio() {
                                             <Sparkles size={14} /> {s.unlimited}
                                         </p>
                                     ) : (
-                                        <>
-                                            <div className="mb-2.5 flex items-center justify-between text-[12px]">
-                                                <span className="text-paper/50">{s.usage}</span>
-                                                <span className="font-mono text-paper">
-                                                    {remaining}/{monthlyLimit}
-                                                </span>
+                                        <div className="space-y-3">
+                                            <div>
+                                                <div className="mb-2 flex items-center justify-between text-[12px]">
+                                                    <span className="text-paper/50">{isBasic ? (s.usageBasic || s.usage) : s.usage}</span>
+                                                    <span className="font-mono text-paper">
+                                                        {remaining}/{monthlyLimit}
+                                                    </span>
+                                                </div>
+                                                <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                                                    <div
+                                                        className="h-full rounded-full bg-gradient-to-r from-brand-400 to-aqua transition-all duration-500"
+                                                        style={{ width: `${Math.min(100, (remaining / monthlyLimit) * 100)}%` }}
+                                                    />
+                                                </div>
                                             </div>
-                                            <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                                                <div
-                                                    className="h-full rounded-full bg-gradient-to-r from-brand-400 to-aqua transition-all duration-500"
-                                                    style={{ width: `${Math.min(100, (remaining / monthlyLimit) * 100)}%` }}
-                                                />
+                                            <div>
+                                                <div className="mb-2 flex items-center justify-between text-[12px]">
+                                                    <span className="text-paper/50">{s.humanizerUsage || 'Humanizaciones este mes'}</span>
+                                                    <span className="font-mono text-human">
+                                                        {humanizerRemaining}/{humanizerLimit}
+                                                    </span>
+                                                </div>
+                                                <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                                                    <div
+                                                        className="h-full rounded-full bg-human transition-all duration-500"
+                                                        style={{ width: `${Math.min(100, (humanizerRemaining / humanizerLimit) * 100)}%` }}
+                                                    />
+                                                </div>
                                             </div>
-                                        </>
+                                        </div>
                                     )}
                                 </div>
                             </div>
@@ -393,7 +461,7 @@ export default function Studio() {
                                     ) : (
                                         humanizer && (
                                             <span className="flex items-center gap-1.5 text-human">
-                                                <span className="h-1.5 w-1.5 rounded-full bg-human" /> Humanizer ON
+                                                <span className="h-1.5 w-1.5 rounded-full bg-human" /> {s.humanizerOn || 'Humanizador activo'}
                                             </span>
                                         )
                                     )}
