@@ -11,7 +11,7 @@ void main(){ gl_Position = vec4(p,0.,1.); }
 `;
 
 const FRAG = `
-precision highp float;
+precision mediump float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
@@ -26,7 +26,7 @@ float noise(vec2 p){
 float fbm(vec2 p){
   float v = 0.0; float a = 0.5;
   mat2 r = mat2(0.8,-0.6,0.6,0.8);
-  for(int i=0;i<5;i++){ v += a*noise(p); p = r*p*2.02; a *= 0.5; }
+  for(int i=0;i<3;i++){ v += a*noise(p); p = r*p*2.02; a *= 0.5; }
   return v;
 }
 
@@ -108,7 +108,8 @@ export default function ShaderBackground({ className = '', intensity = 1 }) {
         const uIntensity = gl.getUniformLocation(prog, 'uIntensity');
 
         const mouse = { x: 0.62, y: 0.55, tx: 0.62, ty: 0.55 };
-        const scale = Math.min(window.devicePixelRatio, 1.5) * 0.5;
+        const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+        const scale = isCoarse ? 0.25 : Math.min(window.devicePixelRatio, 1.25) * 0.35;
 
         const resize = () => {
             const { clientWidth: w, clientHeight: h } = canvas;
@@ -126,34 +127,43 @@ export default function ShaderBackground({ className = '', intensity = 1 }) {
             mouse.tx = (e.clientX - r.left) / r.width;
             mouse.ty = 1 - (e.clientY - r.top) / r.height;
         };
-        window.addEventListener('pointermove', onMove, { passive: true });
+        if (!isCoarse) window.addEventListener('pointermove', onMove, { passive: true });
 
         let visible = true;
-        const io = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            if (visible) raf = requestAnimationFrame(frame);
-        });
-        io.observe(canvas);
-
         let raf;
         const start = performance.now();
+        let lastDraw = 0;
+        const frameInterval = isCoarse ? 50 : 33; // ~20fps mobile / ~30fps desktop for soft fluid bg
+
         const frame = (now) => {
-            if (!visible) return;
-            mouse.x += (mouse.tx - mouse.x) * 0.04;
-            mouse.y += (mouse.ty - mouse.y) * 0.04;
+            if (!visible || document.hidden) return;
+            if (!reduce) raf = requestAnimationFrame(frame);
+            if (lastDraw && now - lastDraw < frameInterval) return;
+            lastDraw = now;
+            mouse.x += (mouse.tx - mouse.x) * 0.06;
+            mouse.y += (mouse.ty - mouse.y) * 0.06;
             gl.uniform1f(uTime, reduce ? 20 : (now - start) / 1000 + 20);
             gl.uniform2f(uMouse, mouse.x, mouse.y);
             gl.uniform1f(uIntensity, intensity);
             gl.drawArrays(gl.TRIANGLES, 0, 3);
-            if (!reduce) raf = requestAnimationFrame(frame);
         };
+
+        const io = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            if (visible) {
+                cancelAnimationFrame(raf);
+                raf = requestAnimationFrame(frame);
+            }
+        });
+        io.observe(canvas);
+
         raf = requestAnimationFrame(frame);
 
         return () => {
             cancelAnimationFrame(raf);
             ro.disconnect();
             io.disconnect();
-            window.removeEventListener('pointermove', onMove);
+            if (!isCoarse) window.removeEventListener('pointermove', onMove);
         };
     }, [intensity]);
 

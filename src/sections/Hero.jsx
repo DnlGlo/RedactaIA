@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useInView, useScroll, useTransform } from 'framer-motion';
 import { Sparkles, Zap, FileText, ShieldCheck } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { trackEvent } from '../lib/analytics';
@@ -16,6 +16,8 @@ function HeroDemo() {
     const [wordCount, setWordCount] = useState(0);
     const demo = demos[idx];
     const words = demo.text.split(' ');
+    const cardRef = useRef(null);
+    const inView = useInView(cardRef, { amount: 0.1 });
 
     useEffect(() => {
         setPhase('prompt');
@@ -24,6 +26,7 @@ function HeroDemo() {
     }, [idx, demos]);
 
     useEffect(() => {
+        if (!inView) return;
         let timer;
         if (phase === 'prompt') {
             if (promptLen < demo.prompt.length) timer = setTimeout(() => setPromptLen((n) => n + 1), 22);
@@ -35,15 +38,15 @@ function HeroDemo() {
             timer = setTimeout(() => setIdx((i) => (i + 1) % demos.length), 3600);
         }
         return () => clearTimeout(timer);
-    }, [phase, promptLen, wordCount, demo, words.length, demos.length]);
+    }, [inView, phase, promptLen, wordCount, demo, words.length, demos.length]);
 
     const progress = phase === 'done' ? 1 : phase === 'writing' ? wordCount / words.length : 0;
 
     return (
-        <div className="relative">
+        <div ref={cardRef} className="relative">
             {/* glow */}
             <div className="absolute -inset-10 -z-10 rounded-[3rem] bg-brand-500/20 blur-3xl" />
-            <div className="overflow-hidden rounded-[28px] border border-white/10 bg-ink-900/70 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] backdrop-blur-2xl">
+            <div className="overflow-hidden rounded-[28px] border border-white/10 bg-ink-900/90 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
                 {/* chrome */}
                 <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5">
                     <div className="flex gap-1.5">
@@ -94,7 +97,7 @@ function HeroDemo() {
                     </div>
                     <p className="min-h-[168px] font-serif text-[19px] leading-[1.5] text-paper sm:text-[21px]">
                         {words.slice(0, wordCount).map((w, i) => (
-                            <motion.span key={`${idx}-${i}`} initial={{ opacity: 0, filter: 'blur(4px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ duration: 0.35 }}>
+                            <motion.span key={`${idx}-${i}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
                                 {w}{' '}
                             </motion.span>
                         ))}

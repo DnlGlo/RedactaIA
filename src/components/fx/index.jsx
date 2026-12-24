@@ -4,12 +4,13 @@ import Lenis from 'lenis';
 import { useApp } from '../../context/AppContext';
 import { EASE } from '../ui';
 
-/* Smooth scrolling (Lenis) wired into the app context */
+/* Smooth scrolling (Lenis) on desktop fine-pointer only; mobile uses native 60/120Hz inertial scroll */
 export function SmoothScroll() {
     const { lenisRef } = useApp();
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: 0.95 });
+        if (!window.matchMedia('(pointer: fine)').matches) return;
+        const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, wheelMultiplier: 1.0 });
         lenisRef.current = lenis;
         let raf;
         const loop = (time) => {
@@ -38,16 +39,8 @@ export function ScrollProgress() {
 }
 
 export function Grain() {
-    return (
-        <div
-            aria-hidden
-            className="pointer-events-none fixed inset-0 z-[80] opacity-[0.045] mix-blend-overlay"
-            style={{
-                backgroundImage:
-                    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-            }}
-        />
-    );
+    // Skip full-screen SVG feTurbulence overlay to avoid per-frame compositor overdraw on scroll
+    return null;
 }
 
 /* Soft glow that trails the cursor (desktop only) */

@@ -38,19 +38,25 @@ function ClicheStripper({ items }) {
 }
 
 function SpeedMeter({ label }) {
-    const bars = 28;
+    const ref = useRef(null);
+    const inView = useInView(ref, { amount: 0.2 });
+    const bars = 24;
     return (
-        <div>
+        <div ref={ref}>
             <div className="flex items-end gap-1 h-24">
-                {[...Array(bars)].map((_, i) => (
-                    <motion.span
-                        key={i}
-                        className="flex-1 rounded-sm bg-gradient-to-t from-brand-600 to-aqua"
-                        initial={{ height: '10%' }}
-                        whileInView={{ height: [`${20 + ((i * 37) % 60)}%`, `${40 + ((i * 53) % 60)}%`, `${20 + ((i * 37) % 60)}%`] }}
-                        transition={{ duration: 1.6 + (i % 5) * 0.2, repeat: Infinity, ease: 'easeInOut', delay: i * 0.03 }}
-                    />
-                ))}
+                {[...Array(bars)].map((_, i) => {
+                    const lo = 0.2 + ((i * 37) % 55) / 100;
+                    const hi = 0.45 + ((i * 53) % 55) / 100;
+                    return (
+                        <motion.span
+                            key={i}
+                            className="h-full flex-1 origin-bottom rounded-sm bg-gradient-to-t from-brand-600 to-aqua will-change-transform"
+                            initial={{ scaleY: lo }}
+                            animate={inView ? { scaleY: [lo, hi, lo] } : { scaleY: lo }}
+                            transition={{ duration: 1.6 + (i % 5) * 0.2, repeat: inView ? Infinity : 0, ease: 'easeInOut', delay: i * 0.03 }}
+                        />
+                    );
+                })}
             </div>
             <p className="mt-4 text-4xl font-medium tracking-tightest">
                 <Counter value={450} /> <span className="text-base text-paper/50">{label}</span>

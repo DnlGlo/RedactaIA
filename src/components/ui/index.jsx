@@ -4,16 +4,16 @@ import { ArrowUpRight } from 'lucide-react';
 
 export const EASE = [0.22, 1, 0.36, 1];
 
-/* Fade + rise when entering the viewport */
-export function Reveal({ children, delay = 0, y = 28, className = '', as = 'div', once = true, amount = 0.25 }) {
+/* Fade + rise when entering the viewport (GPU-only transform + opacity, zero blur repaint) */
+export function Reveal({ children, delay = 0, y = 22, className = '', as = 'div', once = true, amount = 0.15 }) {
     const Comp = motion[as];
     return (
         <Comp
             className={className}
-            initial={{ opacity: 0, y, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            initial={{ opacity: 0, y }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once, amount }}
-            transition={{ duration: 0.9, delay, ease: EASE }}
+            transition={{ duration: 0.65, delay, ease: EASE }}
         >
             {children}
         </Comp>
