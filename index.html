@@ -66,13 +66,58 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
         rel="stylesheet" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: #05050a;
+            color: #f5f5fa;
+        }
+
+        .seo-fallback {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .boot-splash {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: #05050a;
+            font-family: 'Geist', system-ui, -apple-system, sans-serif;
+            letter-spacing: -0.04em;
+            font-size: 20px;
+            font-weight: 600;
+            color: #f5f5fa;
+            user-select: none;
+        }
+
+        .boot-splash-accent {
+            background: linear-gradient(90deg, #7c93ff, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
 </head>
 
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NWW4FWSN" height="0" width="0"
             style="display:none;visibility:hidden"></iframe></noscript>
     <div id="root">
-        <main style="background:#05050A;color:#F5F5FA;font-family:Geist,system-ui,sans-serif;padding:48px 24px;max-width:960px;margin:0 auto;">
+        <div class="boot-splash" aria-hidden="true">
+            <span>Redacta<span class="boot-splash-accent">IA</span></span>
+        </div>
+        <main class="seo-fallback">
             <h1>Escribe como un humano, a la velocidad de una máquina</h1>
             <p>Ensayos, TFG, guiones, correos e informes con voz propia, en segundos. Sin frases hechas de chatbot y sin sonar a plantilla. Solo textos que suenan a ti.</p>
             <p>5 generaciones gratis al mes · 3 humanizaciones gratis al mes · Sin tarjeta.</p>
