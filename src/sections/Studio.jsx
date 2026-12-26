@@ -143,6 +143,54 @@ function HoloDocumentIcon() {
     );
 }
 
+function TypewriterHeading({ text }) {
+    const [count, setCount] = useState(0);
+    const [deleting, setDeleting] = useState(false);
+
+    useEffect(() => {
+        setCount(0);
+        setDeleting(false);
+    }, [text]);
+
+    useEffect(() => {
+        if (!text) return undefined;
+        let delay = deleting ? 32 : 55;
+        if (!deleting && count === text.length) {
+            delay = 1600;
+        } else if (deleting && count === 0) {
+            delay = 450;
+        }
+
+        const id = setTimeout(() => {
+            if (!deleting) {
+                if (count < text.length) {
+                    setCount((c) => c + 1);
+                } else {
+                    setDeleting(true);
+                }
+            } else if (count > 0) {
+                setCount((c) => c - 1);
+            } else {
+                setDeleting(false);
+            }
+        }, delay);
+
+        return () => clearTimeout(id);
+    }, [count, deleting, text]);
+
+    return (
+        <p className="relative font-serif text-[26px] leading-snug text-paper/90 sm:text-[30px]" aria-label={text}>
+            <span aria-hidden="true" className="pointer-events-none invisible select-none">
+                {text}
+            </span>
+            <span aria-hidden="true" className="absolute inset-0">
+                {text.slice(0, count)}
+                <span className="caret" />
+            </span>
+        </p>
+    );
+}
+
 export default function Studio() {
     const {
         t,
@@ -666,10 +714,7 @@ export default function Studio() {
                                                 >
                                                     <div className="max-w-md">
                                                         <HoloDocumentIcon />
-                                                        <p className="font-serif text-[26px] leading-snug text-paper/90 sm:text-[30px]">
-                                                            {s.empty}
-                                                            <span className="caret" />
-                                                        </p>
+                                                        <TypewriterHeading text={s.empty} />
                                                         <p className="mt-2.5 text-[13.5px] text-paper/45">
                                                             Escribe tu tema a la izquierda y pulsa «{s.generate}»
                                                         </p>
