@@ -200,8 +200,8 @@ export default function Hero() {
                     </span>
                 </h1>
 
-                <div className="mt-7 grid items-end gap-12 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
-                    <div className="lg:col-span-5">
+                <div className="mt-[18svh] grid items-end gap-36 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
+                    <div className="pb-6 sm:pb-0 lg:col-span-5">
                         <motion.p
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -215,7 +215,7 @@ export default function Hero() {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.36, duration: 0.5, ease: EASE }}
-                            className="mt-10 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
+                            className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
                         >
                             <Magnetic className="w-full sm:w-auto">
                                 <Button size="lg" className="w-full sm:w-auto" onClick={handlePrimaryCta}>
