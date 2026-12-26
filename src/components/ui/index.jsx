@@ -198,7 +198,7 @@ export function Logo({ className = '', showText = true }) {
     return (
         <span className={`inline-flex items-center gap-2.5 ${className}`}>
             <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-xl ring-1 ring-white/15">
-                <img src="/logo-pro.png" alt="" className="h-full w-full scale-[1.9] object-cover object-[50%_42%]" />
+                <img src="/logo-pro.png" alt="RedactaIA" className="h-full w-full object-cover" />
             </span>
             {showText && (
                 <span className="text-[19px] font-semibold tracking-[-0.04em]">
