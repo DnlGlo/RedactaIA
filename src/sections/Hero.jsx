@@ -168,7 +168,7 @@ export default function Hero() {
     };
 
     return (
-        <section id="top" ref={ref} className="relative isolate min-h-[100svh] overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-40">
+        <section id="top" ref={ref} className="relative isolate min-h-[100svh] overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-28 lg:pt-28">
             <ShaderBackground />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] bg-[radial-gradient(ellipse_110%_65%_at_50%_12%,rgba(84,104,255,0.52)_0%,rgba(62,224,255,0.18)_42%,rgba(124,58,237,0.10)_68%,transparent_88%)] sm:opacity-60" />
             <div className="grid-lines absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_center,#000_25%,transparent_80%)]" />
@@ -181,7 +181,7 @@ export default function Hero() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05, duration: 0.45, ease: EASE }}
-                    className="group mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-1.5 pr-3.5 text-[11px] backdrop-blur-xl transition hover:border-white/25 sm:mb-8 sm:pr-4 sm:text-[12.5px]"
+                    className="group mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-1.5 pr-3.5 text-[11px] backdrop-blur-xl transition hover:border-white/25 sm:mb-6 sm:pr-4 sm:text-[12.5px]"
                 >
                     <span className="shrink-0 rounded-full bg-brand-500 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">v4</span>
                     <span className="shimmer-text truncate">{t.hero.badge}</span>
@@ -189,7 +189,7 @@ export default function Hero() {
                 </motion.button>
 
                 {/* headline */}
-                <h1 className="text-[clamp(2.85rem,10vw,8.6rem)] font-medium leading-[0.94] tracking-tightest sm:leading-[0.9]">
+                <h1 className="text-[clamp(2.85rem,10vw,4.4rem)] font-medium leading-[0.94] tracking-tightest lg:text-[clamp(3.6rem,5.4vw,5.4rem)] lg:leading-[0.96]">
                     <span className="block">
                         <SplitWords text={t.hero.l1a} animateNow delay={0.08} stagger={0.04} />{' '}
                         <SplitWords text={t.hero.l1b} animateNow delay={0.16} stagger={0.04} wordClassName="serif-i text-gradient-animated pr-[0.08em]" />
@@ -200,7 +200,7 @@ export default function Hero() {
                     </span>
                 </h1>
 
-                <div className="mt-[15svh] grid items-end gap-36 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
+                <div className="mt-[15svh] grid items-start gap-36 sm:mt-9 sm:gap-12 lg:mt-9 lg:grid-cols-12 lg:items-start lg:gap-10">
                     <div className="pb-6 sm:pb-0 lg:col-span-5">
                         <motion.p
                             initial={{ opacity: 0, y: 12 }}
