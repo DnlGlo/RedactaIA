@@ -200,8 +200,8 @@ export default function Hero() {
                     </span>
                 </h1>
 
-                <div className="mt-[15svh] grid items-start gap-36 sm:mt-9 sm:gap-12 lg:mt-9 lg:grid-cols-12 lg:items-start lg:gap-10">
-                    <div className="pb-6 sm:pb-0 lg:col-span-5">
+                <div className="mt-[15svh] grid items-start gap-36 sm:mt-9 sm:gap-12 lg:mt-9 lg:grid-cols-12 lg:items-center lg:gap-10">
+                    <div className="pb-6 sm:pb-0 lg:col-span-5 lg:pt-6">
                         <motion.p
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -260,23 +260,6 @@ export default function Hero() {
                         <HeroDemo />
                     </motion.div>
                 </div>
-            </motion.div>
-
-            {/* scroll cue */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2 }}
-                className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
-            >
-                <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/40">{t.hero.scroll}</span>
-                <span className="relative h-10 w-px overflow-hidden bg-white/10">
-                    <motion.span
-                        className="absolute inset-x-0 top-0 h-1/2 bg-paper"
-                        animate={{ y: ['-100%', '200%'] }}
-                        transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                    />
-                </span>
             </motion.div>
         </section>
     );
