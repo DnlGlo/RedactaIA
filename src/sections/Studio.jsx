@@ -1,6 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronDown, Copy, FileDown, FileText, Lock, Sparkles, Square, Wand2 } from 'lucide-react';
+import {
+    Check,
+    ChevronDown,
+    Copy,
+    FileDown,
+    FileText,
+    History,
+    Lock,
+    Maximize2,
+    Minimize2,
+    PenLine,
+    Sparkles,
+    Square,
+    Trash2,
+    Wand2,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { downloadPdf, downloadTxt, streamGenerate } from '../lib/ai';
 import { trackEvent } from '../lib/analytics';
@@ -11,7 +26,27 @@ const BASIC_LANG_IDX = [0, 1, 2, 3, 4];
 const FREE_STYLE_IDX = [0, 1, 2, 3];
 const BASIC_STYLE_IDX = [0, 1, 2, 3, 4, 5];
 
-function Select({ label, value, options, onChange, lockedIdx, premium, lockedLabel }) {
+const LANG_FLAGS = ['🇪🇸', '🇬🇧', '🇫🇷', '🇩🇪', '🇮🇹', '🇵🇹', '🇳🇱', '🇷🇺', '🇨🇳', '🇯🇵', '🇸🇦'];
+const STYLE_ICONS = ['🎩', '💬', '😄', '💼', '☀️', '🎯', '⚙️', '📖', '🎨', '✨'];
+
+const historyKey = (email) => `redactaia_history_${(email || 'guest').toLowerCase().trim()}`;
+const readHistory = (email) => {
+    try {
+        const parsed = JSON.parse(localStorage.getItem(historyKey(email)) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+};
+const writeHistory = (email, items) => {
+    try {
+        localStorage.setItem(historyKey(email), JSON.stringify(items.slice(0, 20)));
+    } catch {
+        /* ignore */
+    }
+};
+
+function Select({ label, value, options, icons, onChange, lockedIdx, premium, lockedLabel }) {
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
     useEffect(() => {
@@ -21,14 +56,21 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
     }, []);
     return (
         <div ref={ref} className="relative">
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">{label}</p>
+            <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/45">{label}</p>
             <button
                 type="button"
                 onClick={() => setOpen((o) => !o)}
-                className="flex w-full items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-3 text-left text-[14px] transition hover:border-white/20"
+                className="flex w-full items-center justify-between gap-2 rounded-xl border border-white/[0.1] bg-[#0B0F1E]/90 px-3 py-2.5 text-left text-[13.5px] text-paper/90 transition hover:border-brand-400/40"
             >
-                <span className="truncate">{options[value]}</span>
-                <ChevronDown size={14} className={`shrink-0 text-paper/50 transition ${open ? 'rotate-180' : ''}`} />
+                <span className="flex min-w-0 items-center gap-2 truncate">
+                    {icons?.[value] ? (
+                        <span className="shrink-0 text-[14px] leading-none">{icons[value]}</span>
+                    ) : (
+                        <FileText size={13} className="shrink-0 text-paper/45" />
+                    )}
+                    <span className="truncate">{options[value]}</span>
+                </span>
+                <ChevronDown size={14} className={`shrink-0 text-paper/45 transition ${open ? 'rotate-180' : ''}`} />
             </button>
             <AnimatePresence>
                 {open && (
@@ -36,9 +78,9 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
                         initial={{ opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.18 }}
+                        transition={{ duration: 0.16 }}
                         data-lenis-prevent
-                        className="absolute z-30 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-white/10 bg-ink-850 p-1 shadow-2xl"
+                        className="absolute z-40 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border border-white/15 bg-[#0C1020] p-1 shadow-2xl"
                     >
                         {options.map((o, i) => {
                             const locked = !premium && lockedIdx && !lockedIdx.includes(i);
@@ -50,15 +92,18 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
                                             onChange(i, locked);
                                             setOpen(false);
                                         }}
-                                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[13px] transition hover:bg-white/[0.06] ${i === value ? 'text-paper' : locked ? 'text-paper/35' : 'text-paper/70'}`}
+                                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-[13px] transition hover:bg-white/[0.07] ${i === value ? 'bg-brand-500/15 text-paper' : locked ? 'text-paper/35' : 'text-paper/75'}`}
                                     >
-                                        {o}
+                                        <span className="flex items-center gap-2 truncate">
+                                            {icons?.[i] && <span className="text-[13px]">{icons[i]}</span>}
+                                            <span className="truncate">{o}</span>
+                                        </span>
                                         {locked ? (
-                                            <span className="flex items-center gap-1 font-mono text-[9px] uppercase text-amber-300/70">
+                                            <span className="flex shrink-0 items-center gap-1 font-mono text-[9px] uppercase text-amber-300/75">
                                                 <Lock size={10} /> {lockedLabel}
                                             </span>
                                         ) : (
-                                            i === value && <Check size={13} className="text-brand-300" />
+                                            i === value && <Check size={13} className="shrink-0 text-aqua" />
                                         )}
                                     </button>
                                 </li>
@@ -67,6 +112,38 @@ function Select({ label, value, options, onChange, lockedIdx, premium, lockedLab
                     </motion.ul>
                 )}
             </AnimatePresence>
+        </div>
+    );
+}
+
+function HoloDocumentIcon() {
+    return (
+        <div className="relative mx-auto mb-6 grid h-28 w-28 place-items-center">
+            <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-violet/35 via-brand-500/30 to-aqua/35 blur-2xl" />
+            <svg viewBox="0 0 120 120" className="relative h-28 w-28 drop-shadow-[0_0_24px_rgba(56,189,248,0.45)]" aria-hidden>
+                <defs>
+                    <linearGradient id="holoDocGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.9" />
+                        <stop offset="50%" stopColor="#818CF8" stopOpacity="0.85" />
+                        <stop offset="100%" stopColor="#C084FC" stopOpacity="0.9" />
+                    </linearGradient>
+                    <linearGradient id="holoRing" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.95" />
+                        <stop offset="50%" stopColor="#A855F7" stopOpacity="0.2" />
+                        <stop offset="100%" stopColor="#34D399" stopOpacity="0.95" />
+                    </linearGradient>
+                </defs>
+                <ellipse cx="60" cy="64" rx="48" ry="18" fill="none" stroke="url(#holoRing)" strokeWidth="2.2" transform="rotate(-22 60 64)" />
+                <ellipse cx="60" cy="64" rx="44" ry="15" fill="none" stroke="url(#holoRing)" strokeWidth="1.4" opacity="0.65" transform="rotate(18 60 64)" />
+                <rect x="34" y="28" width="44" height="56" rx="8" fill="rgba(15,23,42,0.55)" stroke="url(#holoDocGrad)" strokeWidth="1.5" transform="rotate(-9 56 56)" />
+                <rect x="40" y="24" width="46" height="60" rx="9" fill="rgba(30,41,75,0.68)" stroke="url(#holoDocGrad)" strokeWidth="2" transform="rotate(6 63 54)" />
+                <line x1="50" y1="42" x2="74" y2="45" stroke="#E0F2FE" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+                <line x1="49" y1="52" x2="72" y2="55" stroke="#BAE6FD" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+                <line x1="48" y1="62" x2="66" y2="64" stroke="#C4B5FD" strokeWidth="3" strokeLinecap="round" opacity="0.65" />
+                <circle cx="92" cy="30" r="2.6" fill="#38BDF8" />
+                <circle cx="28" cy="40" r="2" fill="#C084FC" />
+                <circle cx="88" cy="84" r="2" fill="#34D399" />
+            </svg>
         </div>
     );
 }
@@ -100,12 +177,19 @@ export default function Studio() {
     const [isPreview, setIsPreview] = useState(false);
     const [copied, setCopied] = useState(false);
     const [mobileTab, setMobileTab] = useState('controls');
+    const [viewMode, setViewMode] = useState('studio'); // studio | history
+    const [expanded, setExpanded] = useState(false);
+    const [history, setHistory] = useState(() => readHistory(user?.email));
     const abortRef = useRef(null);
     const canvasRef = useRef(null);
 
     const languages = L.options.languages;
     const types = L.options.types;
     const styles = L.options.styles;
+
+    useEffect(() => {
+        setHistory(readHistory(user?.email));
+    }, [user?.email]);
 
     useEffect(() => {
         if (canvasRef.current && status === 'generating') canvasRef.current.scrollTop = canvasRef.current.scrollHeight;
@@ -127,6 +211,18 @@ export default function Studio() {
             return;
         }
         setHumanizer((h) => !h);
+    };
+
+    const saveToHistory = (entry) => {
+        const next = [entry, ...readHistory(user?.email)].slice(0, 20);
+        writeHistory(user?.email, next);
+        setHistory(next);
+    };
+
+    const deleteHistoryItem = (id) => {
+        const next = history.filter((item) => item.id !== id);
+        writeHistory(user?.email, next);
+        setHistory(next);
     };
 
     const generate = async () => {
@@ -157,6 +253,7 @@ export default function Studio() {
                 return;
             }
         }
+        setViewMode('studio');
         setIsPreview(false);
         setText('');
         setStatus('generating');
@@ -177,6 +274,16 @@ export default function Studio() {
             setText(final);
             setStatus('done');
             registerGeneration(params.type, { humanizer, recordedByServer });
+            saveToHistory({
+                id: `${Date.now()}`,
+                topic: params.topic,
+                type: params.type,
+                style: params.style,
+                language: languages[langIdx],
+                humanizer,
+                text: final,
+                createdAt: new Date().toISOString(),
+            });
             toast(s.success);
         } catch (e) {
             if (e.name === 'AbortError') {
@@ -205,6 +312,7 @@ export default function Studio() {
     };
 
     const copy = async () => {
+        if (!text) return;
         await navigator.clipboard.writeText(text);
         setCopied(true);
         toast(s.copied);
@@ -212,127 +320,199 @@ export default function Studio() {
     };
 
     const meta = { topic, type: types[typeIdx], style: styles[styleIdx], language: languages[langIdx] };
-    const hasText = text && status !== 'error';
+    const hasText = Boolean(text && status !== 'error');
+    const ideaPrefixes = ['✨', '✉️', '🎬'];
 
     return (
-        <section id="studio" className="relative py-28 sm:py-40">
-            <div className="absolute inset-x-0 top-1/3 -z-10 h-[600px] bg-[radial-gradient(ellipse_at_center,rgba(84,104,255,0.14),transparent_65%)]" />
-            <div className="container-x">
+        <section id="studio" className="relative overflow-x-clip py-28 sm:py-36">
+            <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[560px] w-[1080px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(84,104,255,0.16),rgba(34,211,238,0.06)_50%,transparent_75%)] blur-3xl" />
+            <div className={`container-x ${expanded ? 'max-w-[1480px]' : ''}`}>
                 <SectionHeading kicker={s.kicker} l1={s.title1} l2={s.title2} sub={s.sub} align="center" />
 
-                <Reveal delay={0.1} className="mt-16">
-                    <div className="overflow-hidden rounded-[30px] border border-white/10 bg-ink-900/80 shadow-[0_60px_160px_-40px_rgba(84,104,255,0.35)] backdrop-blur-2xl">
-                        {/* window chrome */}
-                        <div className="flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5">
-                            <div className="flex gap-1.5">
-                                <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
-                                <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
-                                <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+                <Reveal delay={0.1} className="mt-14">
+                    <div className="overflow-hidden rounded-[26px] border border-white/[0.11] bg-[#0B0F1D]/95 shadow-[0_50px_140px_-30px_rgba(0,0,0,0.95),0_0_80px_-30px_rgba(84,104,255,0.28)]">
+                        {/* macOS + Studio Header Bar */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0E1325]/95 px-4 py-3 sm:px-5">
+                            <div className="flex items-center gap-3">
+                                <div className="flex gap-1.5">
+                                    <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
+                                    <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
+                                    <span className="h-3 w-3 rounded-full bg-[#28c840]" />
+                                </div>
+                                <div className="h-4 w-px bg-white/10" />
+                                <div className="flex items-center gap-2 text-[13px]">
+                                    <span className="grid h-6 w-6 place-items-center overflow-hidden rounded-lg ring-1 ring-white/15">
+                                        <img src="/logo-pro.png" alt="RedactaIA" className="h-full w-full object-cover" />
+                                    </span>
+                                    <span className="font-semibold text-paper">redactaia.site</span>
+                                    <span className="hidden text-paper/30 sm:inline">›</span>
+                                    <span className="hidden text-paper/65 sm:inline">{s.window}</span>
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-human/30 bg-human/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-human">
+                                    <span className={`h-1.5 w-1.5 rounded-full ${status === 'generating' ? 'animate-pulse bg-aqua' : 'bg-human'}`} />
+                                    {status === 'generating' ? (s.statusStreaming || 'escribiendo') : (s.statusReady || 'listo')}
+                                </span>
                             </div>
-                            <span className="font-mono text-[11px] text-paper/40">redactaia.site — {s.window}</span>
-                            <span className="hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-paper/50 sm:flex">
-                                <span className={`h-1.5 w-1.5 rounded-full ${status === 'generating' ? 'animate-pulse bg-aqua' : 'bg-human'}`} />
-                                {status === 'generating' ? (s.statusStreaming || 'escribiendo') : (s.statusReady || 'listo')}
-                            </span>
+
+                            <div className="flex items-center gap-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setExpanded((e) => !e)}
+                                    title={expanded ? 'Tamaño normal' : 'Ampliar estudio'}
+                                    aria-label={expanded ? 'Tamaño normal' : 'Ampliar estudio'}
+                                    className="hidden h-8 w-8 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-paper/60 transition hover:border-white/20 hover:text-paper lg:grid"
+                                >
+                                    {expanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                                </button>
+                                <div className="flex items-center rounded-xl border border-white/[0.08] bg-[#080B16] p-0.5 text-[12px]">
+                                    <button
+                                        type="button"
+                                        onClick={() => setViewMode('studio')}
+                                        className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition ${viewMode === 'studio' ? 'bg-white/[0.1] text-paper shadow-sm' : 'text-paper/50 hover:text-paper/80'}`}
+                                    >
+                                        <PenLine size={12} /> Estudio
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            setViewMode('history');
+                                            setMobileTab('canvas');
+                                        }}
+                                        className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition ${viewMode === 'history' ? 'bg-white/[0.1] text-paper shadow-sm' : 'text-paper/50 hover:text-paper/80'}`}
+                                    >
+                                        <History size={12} /> Historial
+                                        {history.length > 0 && (
+                                            <span className="rounded-full bg-brand-500/25 px-1.5 font-mono text-[10px] text-brand-300">{history.length}</span>
+                                        )}
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
-                        {/* mobile tabs */}
-                        <div className="flex border-b border-white/[0.06] lg:hidden">
-                            {['controls', 'canvas'].map((k) => (
+                        {/* Mobile tabs */}
+                        <div className="flex border-b border-white/[0.07] bg-[#0B0F1D] lg:hidden">
+                            {[
+                                { k: 'controls', label: s.controls },
+                                { k: 'canvas', label: viewMode === 'history' ? 'Historial' : s.canvas },
+                            ].map(({ k, label }) => (
                                 <button
                                     key={k}
+                                    type="button"
                                     onClick={() => setMobileTab(k)}
-                                    className={`relative flex-1 py-3 text-[13px] ${mobileTab === k ? 'text-paper' : 'text-paper/50'}`}
+                                    className={`relative flex-1 py-3 text-[13px] font-medium ${mobileTab === k ? 'text-paper' : 'text-paper/50'}`}
                                 >
-                                    {s[k]}
-                                    {mobileTab === k && <motion.span layoutId="studio-tab" className="absolute inset-x-6 bottom-0 h-px bg-brand-400" />}
+                                    {label}
+                                    {mobileTab === k && <motion.span layoutId="studio-tab" className="absolute inset-x-8 bottom-0 h-0.5 rounded-full bg-gradient-to-r from-brand-400 to-aqua" />}
                                 </button>
                             ))}
                         </div>
 
-                        <div className="grid lg:grid-cols-[400px_1fr]">
-                            {/* controls */}
-                            <div className={`flex-col gap-5 border-white/[0.06] p-5 sm:p-6 lg:flex lg:border-r ${mobileTab === 'controls' ? 'flex' : 'hidden'}`}>
-                                <div>
-                                    <label htmlFor="topic" className="mb-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">
-                                        {s.topic}
+                        <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[390px_1fr]">
+                            {/* LEFT CONTROLS COLUMN */}
+                            <div className={`flex-col gap-3.5 lg:flex ${mobileTab === 'controls' ? 'flex' : 'hidden'}`}>
+                                {/* Card 1: Instruction / Topic */}
+                                <div className="studio-card rounded-2xl p-4">
+                                    <label htmlFor="topic" className="mb-2.5 flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-paper/75">
+                                        <Wand2 size={12} className="text-violet" /> {s.topic}
                                     </label>
                                     <textarea
                                         id="topic"
                                         value={topic}
                                         onChange={(e) => setTopic(e.target.value)}
                                         placeholder={s.placeholder}
-                                        rows={5}
+                                        rows={4}
                                         maxLength={4000}
                                         data-lenis-prevent
-                                        className="input-base resize-none leading-relaxed"
+                                        className="w-full resize-none rounded-xl border border-white/[0.09] bg-[#080B16]/90 px-3.5 py-3 text-[14px] leading-relaxed text-paper outline-none transition placeholder:text-paper/35 focus:border-aqua/50 focus:ring-2 focus:ring-aqua/15"
                                         onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && generate()}
                                     />
-                                    <div className="mt-2 flex flex-wrap gap-1.5">
-                                        {s.ideas.map((idea) => (
+                                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                                        {s.ideas.map((idea, idx) => (
                                             <button
                                                 key={idea}
+                                                type="button"
                                                 onClick={() => setTopic(idea)}
-                                                className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11.5px] text-paper/55 transition hover:border-brand-400/40 hover:text-paper"
+                                                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.03] px-2.5 py-1.5 text-[11.5px] text-paper/70 transition hover:border-aqua/40 hover:bg-white/[0.06] hover:text-paper"
                                             >
-                                                {idea}
+                                                <span>{ideaPrefixes[idx] || '✨'}</span>
+                                                <span className="truncate max-w-[230px]">{idea}</span>
                                             </button>
                                         ))}
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-3">
-                                    <Select
-                                        label={s.language}
-                                        value={langIdx}
-                                        options={languages}
-                                        lockedIdx={allowedLangIdx}
-                                        premium={isUnlimited}
-                                        lockedLabel={s.locked}
-                                        onChange={(i, locked) => (locked ? onLocked() : setLangIdx(i))}
-                                    />
-                                    <Select label={s.type} value={typeIdx} options={types} onChange={(i) => setTypeIdx(i)} />
+                                {/* Card 2: Text Configuration */}
+                                <div className="studio-card rounded-2xl p-4">
+                                    <p className="mb-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-paper/75">
+                                        Configuración de texto
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-2.5">
+                                        <Select
+                                            label={s.language}
+                                            value={langIdx}
+                                            options={languages}
+                                            icons={LANG_FLAGS}
+                                            lockedIdx={allowedLangIdx}
+                                            premium={isUnlimited}
+                                            lockedLabel={s.locked}
+                                            onChange={(i, locked) => (locked ? onLocked() : setLangIdx(i))}
+                                        />
+                                        <Select
+                                            label={s.type}
+                                            value={typeIdx}
+                                            options={types}
+                                            onChange={(i) => setTypeIdx(i)}
+                                        />
+                                    </div>
+                                    <div className="mt-3">
+                                        <Select
+                                            label={s.style}
+                                            value={styleIdx}
+                                            options={styles}
+                                            icons={STYLE_ICONS}
+                                            lockedIdx={allowedStyleIdx}
+                                            premium={isUnlimited}
+                                            lockedLabel={s.locked}
+                                            onChange={(i, locked) => (locked ? onLocked() : setStyleIdx(i))}
+                                        />
+                                    </div>
                                 </div>
-                                <Select
-                                    label={s.style}
-                                    value={styleIdx}
-                                    options={styles}
-                                    lockedIdx={allowedStyleIdx}
-                                    premium={isUnlimited}
-                                    lockedLabel={s.locked}
-                                    onChange={(i, locked) => (locked ? onLocked() : setStyleIdx(i))}
-                                />
 
+                                {/* Card 3: Humanizer with looping orbiting light */}
+                                <div className="studio-card rounded-2xl p-4">
+                                    <p className="mb-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-paper/75">
+                                        {s.humanizer}
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={toggleHumanizer}
+                                        className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-left transition ${humanizer ? 'studio-orbit studio-orbit-mint bg-human/[0.08] shadow-[0_0_30px_-10px_rgba(52,211,153,0.45)]' : 'border border-white/[0.09] bg-[#080B16]/80'}`}
+                                    >
+                                        <span className="flex items-center gap-3">
+                                            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${humanizer ? 'border-aqua/40 bg-gradient-to-br from-violet/30 to-aqua/25 text-aqua' : 'border-white/10 bg-white/5 text-paper/45'}`}>
+                                                <Wand2 size={17} />
+                                            </span>
+                                            <span>
+                                                <span className="block text-[13.5px] font-semibold text-paper">{s.humanizer}</span>
+                                                <span className="block text-[11.5px] text-paper/55">{s.humanizerDesc}</span>
+                                            </span>
+                                        </span>
+                                        <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${humanizer ? 'bg-gradient-to-r from-brand-400 to-aqua' : 'bg-white/15'}`}>
+                                            <motion.span
+                                                layout
+                                                transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                                                className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow ${humanizer ? 'right-1' : 'left-1'}`}
+                                            />
+                                        </span>
+                                    </button>
+                                </div>
+
+                                {/* Primary Generate CTA Button with looping orbiting border light */}
                                 <button
                                     type="button"
-                                    onClick={toggleHumanizer}
-                                    className={`flex items-center justify-between rounded-2xl border p-4 text-left transition ${humanizer ? 'border-human/30 bg-human/[0.06]' : 'border-white/[0.08] bg-white/[0.02]'}`}
-                                >
-                                    <span className="flex items-center gap-3">
-                                        <span className={`grid h-9 w-9 place-items-center rounded-xl ${humanizer ? 'bg-human/15 text-human' : 'bg-white/5 text-paper/50'}`}>
-                                            <Wand2 size={16} />
-                                        </span>
-                                        <span>
-                                            <span className="block text-[14px] font-medium">{s.humanizer}</span>
-                                            <span className="block text-[12px] text-paper/50">{s.humanizerDesc}</span>
-                                        </span>
-                                    </span>
-                                    <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${humanizer ? 'bg-human' : 'bg-white/15'}`}>
-                                        <motion.span
-                                            layout
-                                            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                                            className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow ${humanizer ? 'right-1' : 'left-1'}`}
-                                        />
-                                    </span>
-                                </button>
-
-                                <button
                                     onClick={generate}
-                                    className={`group relative flex h-14 items-center justify-center gap-2.5 overflow-hidden rounded-2xl text-[15px] font-medium transition active:scale-[0.98] ${status === 'generating' ? 'bg-white/10 text-paper' : 'bg-brand-500 text-white shadow-[0_14px_50px_-12px_rgba(84,104,255,0.9)] hover:bg-brand-400'}`}
+                                    className={`studio-orbit group relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-[15px] font-semibold transition active:scale-[0.98] ${status === 'generating' ? 'bg-white/10 text-paper' : 'bg-gradient-to-r from-[#8B5CF6] via-[#5468FF] to-[#2DD4BF] text-white shadow-[0_14px_45px_-10px_rgba(84,104,255,0.85)] hover:brightness-110'}`}
                                 >
-                                    {status !== 'generating' && (
-                                        <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-                                    )}
                                     {status === 'generating' ? (
                                         <>
                                             <Square size={14} fill="currentColor" /> {s.stop}
@@ -340,35 +520,38 @@ export default function Studio() {
                                     ) : (
                                         <>
                                             <Sparkles size={17} /> {s.generate}
-                                            <kbd className="ml-1 hidden rounded border border-white/20 px-1.5 font-mono text-[10px] text-white/70 sm:inline">Ctrl ↵</kbd>
+                                            <kbd className="ml-1 hidden rounded-md border border-white/25 bg-black/20 px-1.5 py-0.5 font-mono text-[10px] text-white/85 sm:inline">Ctrl ↵</kbd>
                                         </>
                                     )}
                                 </button>
 
-                                <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4">
+                                {/* Quota / Unlimited Box with looping orbiting border light */}
+                                <div
+                                    className={`studio-orbit rounded-xl p-3.5 ${isUnlimited ? 'studio-orbit-gold bg-gradient-to-r from-amber-500/15 via-yellow-400/10 to-amber-600/15 shadow-[0_0_32px_-12px_rgba(251,191,36,0.45)]' : 'studio-orbit-mint bg-[#0D1224]/95'}`}
+                                >
                                     {isUnlimited ? (
-                                        <p className="flex items-center gap-2 text-[13px] text-amber-300">
-                                            <Sparkles size={14} /> {s.unlimited}
+                                        <p className="flex items-center gap-2 text-[13.5px] font-medium text-amber-200">
+                                            <Sparkles size={15} className="shrink-0 text-amber-300" /> {s.unlimited}
                                         </p>
                                     ) : (
-                                        <div className="space-y-3">
+                                        <div className="space-y-2.5">
                                             <div>
-                                                <div className="mb-2 flex items-center justify-between text-[12px]">
-                                                    <span className="text-paper/50">{isBasic ? (s.usageBasic || s.usage) : s.usage}</span>
+                                                <div className="mb-1.5 flex items-center justify-between text-[12px]">
+                                                    <span className="text-paper/60">{isBasic ? (s.usageBasic || s.usage) : s.usage}</span>
                                                     <span className="font-mono text-paper">
                                                         {remaining}/{monthlyLimit}
                                                     </span>
                                                 </div>
                                                 <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
                                                     <div
-                                                        className="h-full rounded-full bg-gradient-to-r from-brand-400 to-aqua transition-all duration-500"
+                                                        className="h-full rounded-full bg-gradient-to-r from-violet via-brand-400 to-aqua transition-all duration-500"
                                                         style={{ width: `${Math.min(100, (remaining / monthlyLimit) * 100)}%` }}
                                                     />
                                                 </div>
                                             </div>
                                             <div>
-                                                <div className="mb-2 flex items-center justify-between text-[12px]">
-                                                    <span className="text-paper/50">{s.humanizerUsage || 'Humanizaciones este mes'}</span>
+                                                <div className="mb-1.5 flex items-center justify-between text-[12px]">
+                                                    <span className="text-paper/60">{s.humanizerUsage || 'Humanizaciones este mes'}</span>
                                                     <span className="font-mono text-human">
                                                         {humanizerRemaining}/{humanizerLimit}
                                                     </span>
@@ -385,16 +568,22 @@ export default function Studio() {
                                 </div>
                             </div>
 
-                            {/* canvas */}
-                            <div className={`relative min-h-[560px] flex-col lg:flex ${mobileTab === 'canvas' ? 'flex' : 'hidden'}`}>
-                                <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-5 py-3">
-                                    <div className="flex items-center gap-2 overflow-hidden font-mono text-[11px] text-paper/45">
-                                        <FileText size={13} className="shrink-0" />
-                                        <span className="truncate">
-                                            {types[typeIdx]} · {styles[styleIdx]} · {languages[langIdx]}
+                            {/* RIGHT CANVAS COLUMN */}
+                            <div className={`studio-card relative min-h-[560px] flex-col overflow-hidden rounded-2xl lg:flex ${mobileTab === 'canvas' ? 'flex' : 'hidden'}`}>
+                                {/* Top Canvas Toolbar */}
+                                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0B0F1E]/75 px-4 py-3 sm:px-5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <span className="rounded-full border border-aqua/40 bg-brand-500/15 px-3 py-1 text-[12px] font-medium text-paper shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]">
+                                            {types[typeIdx]}
+                                        </span>
+                                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
+                                            {styles[styleIdx]}
+                                        </span>
+                                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
+                                            {languages[langIdx]}
                                         </span>
                                     </div>
-                                    <div className="flex shrink-0 gap-1">
+                                    <div className="flex shrink-0 gap-1.5">
                                         {[
                                             { icon: copied ? Check : Copy, label: copied ? s.copied : s.copy, fn: copy },
                                             { icon: FileDown, label: s.pdf, fn: () => downloadPdf(text, meta) },
@@ -402,9 +591,10 @@ export default function Studio() {
                                         ].map(({ icon: Icon, label, fn }) => (
                                             <button
                                                 key={label}
+                                                type="button"
                                                 disabled={!hasText || status === 'generating' || isPreview}
                                                 onClick={fn}
-                                                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12px] text-paper/70 transition hover:bg-white/[0.06] hover:text-paper disabled:pointer-events-none disabled:opacity-30"
+                                                className="flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-3 py-1.5 text-[12px] text-paper/80 transition hover:border-aqua/40 hover:bg-white/[0.07] hover:text-paper disabled:pointer-events-none disabled:opacity-35"
                                             >
                                                 <Icon size={13} /> <span className="hidden sm:inline">{label}</span>
                                             </button>
@@ -412,58 +602,130 @@ export default function Studio() {
                                     </div>
                                 </div>
 
-                                <div ref={canvasRef} data-lenis-prevent className="relative flex-1 overflow-y-auto px-6 py-8 sm:px-12 sm:py-12" style={{ maxHeight: 620 }}>
-                                    <AnimatePresence mode="wait">
-                                        {!text && status !== 'generating' ? (
-                                            <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid h-full min-h-[420px] place-items-center text-center">
-                                                <div>
-                                                    <div className="relative mx-auto mb-6 h-20 w-16">
-                                                        {[0, 1, 2].map((i) => (
-                                                            <motion.div
-                                                                key={i}
-                                                                className="absolute inset-0 rounded-lg border border-white/10 bg-ink-800"
-                                                                animate={{ rotate: (i - 1) * 8, y: [0, -4, 0] }}
-                                                                transition={{ y: { duration: 3, repeat: Infinity, delay: i * 0.3 } }}
-                                                            />
-                                                        ))}
+                                {/* Document Canvas / History View */}
+                                <div
+                                    ref={canvasRef}
+                                    data-lenis-prevent
+                                    className="dot-grid relative flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
+                                    style={{ maxHeight: 620 }}
+                                >
+                                    {viewMode === 'history' ? (
+                                        <div className="space-y-3">
+                                            <div className="mb-4 flex items-center justify-between">
+                                                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-paper/55">
+                                                    Documentos recientes ({history.length})
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setViewMode('studio')}
+                                                    className="text-[12px] text-aqua hover:underline"
+                                                >
+                                                    Volver al editor
+                                                </button>
+                                            </div>
+                                            {history.length === 0 ? (
+                                                <div className="grid min-h-[360px] place-items-center text-center">
+                                                    <div>
+                                                        <History size={32} className="mx-auto mb-3 text-paper/30" />
+                                                        <p className="text-[15px] text-paper/60">Todavía no has guardado ningún documento.</p>
+                                                        <p className="mt-1 text-[13px] text-paper/40">Los textos que generes aparecerán aquí automáticamente.</p>
                                                     </div>
-                                                    <p className="font-serif text-2xl text-paper/70">{s.empty}</p>
                                                 </div>
-                                            </motion.div>
-                                        ) : (
-                                            <motion.div key="doc" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }}>
-                                                {status === 'generating' && !text && (
-                                                    <div className="space-y-3">
-                                                        {[90, 75, 85, 60].map((w, i) => (
-                                                            <div key={i} className="h-4 animate-shimmer rounded bg-[linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.12),rgba(255,255,255,0.04))] bg-[length:200%_100%]" style={{ width: `${w}%` }} />
-                                                        ))}
+                                            ) : (
+                                                history.map((item) => (
+                                                    <div
+                                                        key={item.id}
+                                                        className="group flex items-start justify-between gap-4 rounded-xl border border-white/[0.09] bg-[#0B0F1E]/90 p-4 transition hover:border-aqua/35"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setTopic(item.topic);
+                                                                setText(item.text);
+                                                                setStatus('done');
+                                                                setViewMode('studio');
+                                                            }}
+                                                            className="min-w-0 flex-1 text-left"
+                                                        >
+                                                            <p className="truncate text-[14px] font-medium text-paper">{item.topic}</p>
+                                                            <p className="mt-1 line-clamp-2 text-[12.5px] text-paper/55">{item.text}</p>
+                                                            <div className="mt-2 flex flex-wrap items-center gap-2 font-mono text-[10px] text-paper/45">
+                                                                <span>{item.type}</span>
+                                                                <span>·</span>
+                                                                <span>{item.style}</span>
+                                                                <span>·</span>
+                                                                <span>{item.language}</span>
+                                                                {item.humanizer && <span className="text-human">· Humanizado</span>}
+                                                            </div>
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => deleteHistoryItem(item.id)}
+                                                            aria-label="Eliminar del historial"
+                                                            className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-paper/35 transition hover:bg-robot/15 hover:text-robot"
+                                                        >
+                                                            <Trash2 size={14} />
+                                                        </button>
                                                     </div>
-                                                )}
-                                                <div className={`whitespace-pre-wrap font-serif text-[19px] leading-[1.7] text-paper/90 sm:text-[21px] ${status === 'generating' ? 'caret' : ''} ${status === 'error' ? 'text-robot' : ''}`}>
-                                                    {text}
-                                                </div>
-                                                {isPreview && status === 'done' && (
-                                                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-900 to-transparent" />
-                                                )}
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
+                                                ))
+                                            )}
+                                        </div>
+                                    ) : (
+                                        <AnimatePresence mode="wait">
+                                            {!text && status !== 'generating' ? (
+                                                <motion.div
+                                                    key="empty"
+                                                    initial={{ opacity: 0 }}
+                                                    animate={{ opacity: 1 }}
+                                                    exit={{ opacity: 0 }}
+                                                    className="grid h-full min-h-[420px] place-items-center text-center"
+                                                >
+                                                    <div className="max-w-md">
+                                                        <HoloDocumentIcon />
+                                                        <p className="font-serif text-[26px] leading-snug text-paper/90 sm:text-[30px]">
+                                                            {s.empty}
+                                                            <span className="caret" />
+                                                        </p>
+                                                        <p className="mt-2.5 text-[13.5px] text-paper/45">
+                                                            Escribe tu tema a la izquierda y pulsa «{s.generate}»
+                                                        </p>
+                                                    </div>
+                                                </motion.div>
+                                            ) : (
+                                                <motion.div key="doc" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease: EASE }}>
+                                                    {status === 'generating' && !text && (
+                                                        <div className="space-y-3">
+                                                            {[90, 75, 85, 60].map((w, i) => (
+                                                                <div key={i} className="h-4 animate-shimmer rounded bg-[linear-gradient(90deg,rgba(255,255,255,0.04),rgba(255,255,255,0.12),rgba(255,255,255,0.04))] bg-[length:200%_100%]" style={{ width: `${w}%` }} />
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                    <div className={`whitespace-pre-wrap font-serif text-[19px] leading-[1.7] text-paper/90 sm:text-[21px] ${status === 'generating' ? 'caret' : ''} ${status === 'error' ? 'text-robot' : ''}`}>
+                                                        {text}
+                                                    </div>
+                                                    {isPreview && status === 'done' && (
+                                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B0F1D] to-transparent" />
+                                                    )}
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    )}
                                 </div>
 
-                                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] px-5 py-3 font-mono text-[11px] text-paper/45">
+                                {/* Bottom Status Bar */}
+                                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0F1E]/85 px-5 py-3 font-mono text-[11px] text-paper/50">
                                     <span>
                                         {words} {s.words} · {text.length} {s.chars} · {Math.max(1, Math.ceil(words / 200))} {s.read}
                                     </span>
                                     {isPreview && status === 'done' ? (
-                                        <button onClick={() => openModal('login')} className="flex items-center gap-1.5 text-amber-300 hover:underline">
+                                        <button type="button" onClick={() => openModal('login')} className="flex items-center gap-1.5 text-amber-300 hover:underline">
                                             <Lock size={11} /> {s.previewNote}
                                         </button>
                                     ) : (
-                                        humanizer && (
-                                            <span className="flex items-center gap-1.5 text-human">
-                                                <span className="h-1.5 w-1.5 rounded-full bg-human" /> {s.humanizerOn || 'Humanizador activo'}
-                                            </span>
-                                        )
+                                        <span className={`flex items-center gap-1.5 ${humanizer ? 'text-human' : 'text-paper/40'}`}>
+                                            <span className={`h-1.5 w-1.5 rounded-full ${humanizer ? 'bg-human shadow-[0_0_8px_#34D399]' : 'bg-paper/30'}`} />
+                                            {humanizer ? (s.humanizerOn || 'Humanizador activo') : 'Humanizador inactivo'}
+                                        </span>
                                     )}
                                 </div>
                             </div>
