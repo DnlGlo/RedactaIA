@@ -168,76 +168,78 @@ export default function Hero() {
     };
 
     return (
-        <section id="top" ref={ref} className="relative isolate min-h-[100svh] overflow-hidden pb-24 pt-24 sm:pt-40">
+        <section id="top" ref={ref} className="relative isolate min-h-[100svh] overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-40">
             <ShaderBackground />
-            <div className="grid-lines absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,#000_20%,transparent_75%)]" />
-            <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-b from-transparent to-ink-950" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] bg-[radial-gradient(ellipse_110%_65%_at_50%_12%,rgba(84,104,255,0.52)_0%,rgba(62,224,255,0.18)_42%,rgba(124,58,237,0.10)_68%,transparent_88%)] sm:opacity-60" />
+            <div className="grid-lines absolute inset-0 opacity-35 [mask-image:radial-gradient(ellipse_at_center,#000_25%,transparent_80%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-ink-950" />
 
             <motion.div style={{ y, opacity }} className="container-x relative">
                 {/* badge */}
                 <motion.button
                     onClick={() => scrollTo('studio')}
-                    initial={{ opacity: 0, y: 14 }}
+                    initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2, duration: 0.8, ease: EASE }}
-                    className="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-[12.5px] backdrop-blur-xl transition hover:border-white/20"
+                    transition={{ delay: 0.05, duration: 0.45, ease: EASE }}
+                    className="group mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] py-1.5 pl-1.5 pr-3.5 text-[11px] backdrop-blur-xl transition hover:border-white/25 sm:mb-8 sm:pr-4 sm:text-[12.5px]"
                 >
-                    <span className="rounded-full bg-brand-500 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">v4</span>
-                    <span className="shimmer-text">{t.hero.badge}</span>
-                    <span className="text-paper/40 transition group-hover:translate-x-0.5">→</span>
+                    <span className="shrink-0 rounded-full bg-brand-500 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">v4</span>
+                    <span className="shimmer-text truncate">{t.hero.badge}</span>
+                    <span className="shrink-0 text-paper/50 transition group-hover:translate-x-0.5">→</span>
                 </motion.button>
 
                 {/* headline */}
-                <h1 className="text-[clamp(2.9rem,8.4vw,8.6rem)] font-medium leading-[0.9] tracking-tightest">
+                <h1 className="text-[clamp(2.35rem,9vw,8.6rem)] font-medium leading-[1.06] tracking-tightest sm:leading-[0.94]">
                     <span className="block">
-                        <SplitWords text={t.hero.l1a} animateNow delay={0.3} />{' '}
-                        <SplitWords text={t.hero.l1b} animateNow delay={0.45} wordClassName="serif-i text-gradient-animated pr-[0.08em]" />
+                        <SplitWords text={t.hero.l1a} animateNow delay={0.08} stagger={0.04} />{' '}
+                        <SplitWords text={t.hero.l1b} animateNow delay={0.16} stagger={0.04} wordClassName="serif-i text-gradient-animated pr-[0.08em]" />
                     </span>
-                    <span className="block text-paper/40">
-                        <SplitWords text={t.hero.l2a} animateNow delay={0.6} />{' '}
-                        <SplitWords text={t.hero.l2b} animateNow delay={0.75} wordClassName="serif-i text-paper/80" />
+                    <span className="block text-paper/55 sm:text-paper/40">
+                        <SplitWords text={t.hero.l2a} animateNow delay={0.22} stagger={0.04} />{' '}
+                        <SplitWords text={t.hero.l2b} animateNow delay={0.3} stagger={0.04} wordClassName="serif-i text-paper/90 sm:text-paper/80" />
                     </span>
                 </h1>
 
-                <div className="mt-14 grid items-end gap-14 lg:grid-cols-12 lg:gap-10">
+                <div className="mt-5 grid items-end gap-9 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
                     <div className="lg:col-span-5">
                         <motion.p
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1, duration: 0.9, ease: EASE }}
-                            className="max-w-md text-[17px] leading-relaxed text-paper/65 sm:text-[18px]"
+                            transition={{ delay: 0.28, duration: 0.5, ease: EASE }}
+                            className="max-w-md text-[15.5px] leading-relaxed text-paper/75 sm:text-[18px] sm:text-paper/65"
                         >
-                            {t.hero.sub}
+                            <span className="sm:hidden">Ensayos, TFG, guiones y correos con voz propia en segundos. Sin sonar a plantilla.</span>
+                            <span className="hidden sm:inline">{t.hero.sub}</span>
                         </motion.p>
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1.15, duration: 0.9, ease: EASE }}
-                            className="mt-8 flex flex-wrap items-center gap-3 sm:mt-9"
+                            transition={{ delay: 0.36, duration: 0.5, ease: EASE }}
+                            className="mt-6 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
                         >
-                            <Magnetic>
-                                <Button size="lg" onClick={handlePrimaryCta}>
+                            <Magnetic className="w-full sm:w-auto">
+                                <Button size="lg" className="w-full sm:w-auto" onClick={handlePrimaryCta}>
                                     {t.hero.cta}
                                 </Button>
                             </Magnetic>
-                            <Button size="lg" variant="ghost" icon={false} onClick={() => scrollTo('humanizer')}>
+                            <Button size="lg" variant="ghost" icon={false} className="w-full border-white/20 bg-white/[0.06] sm:w-auto" onClick={() => scrollTo('humanizer')}>
                                 {t.hero.cta2}
                             </Button>
                         </motion.div>
                         <motion.p
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
-                            transition={{ delay: 1.35, duration: 0.9 }}
-                            className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-paper/40"
+                            transition={{ delay: 0.45, duration: 0.45 }}
+                            className="mt-3.5 text-center font-mono text-[10.5px] uppercase tracking-[0.15em] text-paper/55 sm:mt-4 sm:text-left sm:text-[11px] sm:tracking-[0.16em] sm:text-paper/40"
                         >
                             {t.hero.note}
                         </motion.p>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1.45, duration: 0.9, ease: EASE }}
-                            className="mt-8 flex items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 sm:mt-10"
+                            transition={{ delay: 0.55, duration: 0.6, ease: EASE }}
+                            className="mt-10 hidden items-center gap-3.5 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 sm:flex"
                         >
                             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-human/15 text-human">
                                 <Sparkles size={16} />
@@ -250,9 +252,9 @@ export default function Hero() {
 
                     <motion.div
                         style={{ y: demoY }}
-                        initial={{ opacity: 0, y: 60, rotateX: 12 }}
+                        initial={{ opacity: 0, y: 36, rotateX: 8 }}
                         animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                        transition={{ delay: 0.9, duration: 1.3, ease: EASE }}
+                        transition={{ delay: 0.35, duration: 0.8, ease: EASE }}
                         className="[perspective:1400px] lg:col-span-7 lg:pl-10"
                     >
                         <HeroDemo />

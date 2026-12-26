@@ -29,12 +29,12 @@ export function SplitWords({ text, className = '', wordClassName = '', delay = 0
     return (
         <span ref={ref} className={className} aria-label={text}>
             {words.map((w, i) => (
-                <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
+                <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.22em] -mb-[0.18em] align-bottom">
                     <motion.span
                         className={`inline-block will-change-transform ${wordClassName}`}
-                        initial={{ y: '110%', rotate: 4 }}
+                        initial={{ y: '105%', rotate: 2 }}
                         animate={show ? { y: '0%', rotate: 0 } : {}}
-                        transition={{ duration: 1, delay: delay + i * stagger, ease: EASE }}
+                        transition={{ duration: 0.65, delay: delay + i * stagger, ease: EASE }}
                     >
                         {w}
                         {i < words.length - 1 ? '\u00A0' : ''}
