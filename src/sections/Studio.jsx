@@ -8,8 +8,6 @@ import {
     FileText,
     History,
     Lock,
-    Maximize2,
-    Minimize2,
     PenLine,
     Sparkles,
     Square,
@@ -27,7 +25,6 @@ const FREE_STYLE_IDX = [0, 1, 2, 3];
 const BASIC_STYLE_IDX = [0, 1, 2, 3, 4, 5];
 
 const LANG_FLAGS = ['🇪🇸', '🇬🇧', '🇫🇷', '🇩🇪', '🇮🇹', '🇵🇹', '🇳🇱', '🇷🇺', '🇨🇳', '🇯🇵', '🇸🇦'];
-const STYLE_ICONS = ['🎩', '💬', '😄', '💼', '☀️', '🎯', '⚙️', '📖', '🎨', '✨'];
 
 const historyKey = (email) => `redactaia_history_${(email || 'guest').toLowerCase().trim()}`;
 const readHistory = (email) => {
@@ -65,9 +62,7 @@ function Select({ label, value, options, icons, onChange, lockedIdx, premium, lo
                 <span className="flex min-w-0 items-center gap-2 truncate">
                     {icons?.[value] ? (
                         <span className="shrink-0 text-[14px] leading-none">{icons[value]}</span>
-                    ) : (
-                        <FileText size={13} className="shrink-0 text-paper/45" />
-                    )}
+                    ) : null}
                     <span className="truncate">{options[value]}</span>
                 </span>
                 <ChevronDown size={14} className={`shrink-0 text-paper/45 transition ${open ? 'rotate-180' : ''}`} />
@@ -178,7 +173,6 @@ export default function Studio() {
     const [copied, setCopied] = useState(false);
     const [mobileTab, setMobileTab] = useState('controls');
     const [viewMode, setViewMode] = useState('studio'); // studio | history
-    const [expanded, setExpanded] = useState(false);
     const [history, setHistory] = useState(() => readHistory(user?.email));
     const abortRef = useRef(null);
     const canvasRef = useRef(null);
@@ -326,7 +320,7 @@ export default function Studio() {
     return (
         <section id="studio" className="relative overflow-x-clip py-28 sm:py-36">
             <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[560px] w-[1080px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(84,104,255,0.16),rgba(34,211,238,0.06)_50%,transparent_75%)] blur-3xl" />
-            <div className={`container-x ${expanded ? 'max-w-[1480px]' : ''}`}>
+            <div className="container-x max-w-[1480px]">
                 <SectionHeading kicker={s.kicker} l1={s.title1} l2={s.title2} sub={s.sub} align="center" />
 
                 <Reveal delay={0.1} className="mt-14">
@@ -355,15 +349,6 @@ export default function Studio() {
                             </div>
 
                             <div className="flex items-center gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setExpanded((e) => !e)}
-                                    title={expanded ? 'Tamaño normal' : 'Ampliar estudio'}
-                                    aria-label={expanded ? 'Tamaño normal' : 'Ampliar estudio'}
-                                    className="hidden h-8 w-8 place-items-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-paper/60 transition hover:border-white/20 hover:text-paper lg:grid"
-                                >
-                                    {expanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-                                </button>
                                 <div className="flex items-center rounded-xl border border-white/[0.08] bg-[#080B16] p-0.5 text-[12px]">
                                     <button
                                         type="button"
@@ -469,7 +454,6 @@ export default function Studio() {
                                             label={s.style}
                                             value={styleIdx}
                                             options={styles}
-                                            icons={STYLE_ICONS}
                                             lockedIdx={allowedStyleIdx}
                                             premium={isUnlimited}
                                             lockedLabel={s.locked}
@@ -574,13 +558,13 @@ export default function Studio() {
                                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0B0F1E]/75 px-4 py-3 sm:px-5">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <span className="rounded-full border border-aqua/40 bg-brand-500/15 px-3 py-1 text-[12px] font-medium text-paper shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]">
+                                            {languages[langIdx]}
+                                        </span>
+                                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
                                             {types[typeIdx]}
                                         </span>
                                         <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
                                             {styles[styleIdx]}
-                                        </span>
-                                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
-                                            {languages[langIdx]}
                                         </span>
                                     </div>
                                     <div className="flex shrink-0 gap-1.5">
