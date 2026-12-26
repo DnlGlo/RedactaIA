@@ -133,7 +133,7 @@ function HeroDemo() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 1.6, duration: 0.8, ease: EASE }}
-                className="absolute -left-6 top-24 hidden animate-float items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/90 px-3.5 py-2.5 text-[12px] shadow-2xl backdrop-blur-xl xl:flex"
+                className="absolute -left-8 top-8 hidden animate-float items-center gap-2 rounded-2xl border border-white/10 bg-ink-850/90 px-3.5 py-2 text-[12px] shadow-2xl backdrop-blur-xl xl:flex"
             >
                 <ShieldCheck size={15} className="text-human" /> {t.hero.demo.chipLeft || 'Sin frases de plantilla'}
             </motion.div>
