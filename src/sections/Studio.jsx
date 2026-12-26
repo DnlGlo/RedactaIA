@@ -560,10 +560,10 @@ export default function Studio() {
                                         <span className="rounded-full border border-aqua/40 bg-brand-500/15 px-3 py-1 text-[12px] font-medium text-paper shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]">
                                             {languages[langIdx]}
                                         </span>
-                                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
+                                        <span className="rounded-full border border-aqua/40 bg-brand-500/15 px-3 py-1 text-[12px] font-medium text-paper shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]">
                                             {types[typeIdx]}
                                         </span>
-                                        <span className="rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1 text-[12px] text-paper/75">
+                                        <span className="rounded-full border border-aqua/40 bg-brand-500/15 px-3 py-1 text-[12px] font-medium text-paper shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]">
                                             {styles[styleIdx]}
                                         </span>
                                     </div>
