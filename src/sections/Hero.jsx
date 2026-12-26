@@ -200,7 +200,7 @@ export default function Hero() {
                     </span>
                 </h1>
 
-                <div className="mt-5 grid items-end gap-9 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
+                <div className="mt-7 grid items-end gap-12 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
                     <div className="lg:col-span-5">
                         <motion.p
                             initial={{ opacity: 0, y: 12 }}
@@ -215,7 +215,7 @@ export default function Hero() {
                             initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.36, duration: 0.5, ease: EASE }}
-                            className="mt-6 flex flex-col gap-2.5 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
+                            className="mt-10 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3"
                         >
                             <Magnetic className="w-full sm:w-auto">
                                 <Button size="lg" className="w-full sm:w-auto" onClick={handlePrimaryCta}>
@@ -230,7 +230,7 @@ export default function Hero() {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ delay: 0.45, duration: 0.45 }}
-                            className="mt-3.5 text-center font-mono text-[10.5px] uppercase tracking-[0.15em] text-paper/55 sm:mt-4 sm:text-left sm:text-[11px] sm:tracking-[0.16em] sm:text-paper/40"
+                            className="mt-4 text-center font-mono text-[10.5px] uppercase tracking-[0.15em] text-paper/55 sm:mt-4 sm:text-left sm:text-[11px] sm:tracking-[0.16em] sm:text-paper/40"
                         >
                             {t.hero.note}
                         </motion.p>
