@@ -45,7 +45,7 @@ export function SplitWords({ text, className = '', wordClassName = '', delay = 0
     );
 }
 
-/* Element gently follows the cursor */
+/* Element gently follows the cursor (mouse only) and always snaps back on click/release */
 export function Magnetic({ children, strength = 0.35, className = '' }) {
     const ref = useRef(null);
     const x = useMotionValue(0);
@@ -54,16 +54,26 @@ export function Magnetic({ children, strength = 0.35, className = '' }) {
     const sy = useSpring(y, { stiffness: 220, damping: 18, mass: 0.4 });
 
     const onMove = (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const r = ref.current.getBoundingClientRect();
         x.set((e.clientX - (r.left + r.width / 2)) * strength);
         y.set((e.clientY - (r.top + r.height / 2)) * strength);
     };
-    const onLeave = () => {
+    const reset = () => {
         x.set(0);
         y.set(0);
     };
     return (
-        <motion.div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={{ x: sx, y: sy }} className={`inline-block ${className}`}>
+        <motion.div
+            ref={ref}
+            onPointerMove={onMove}
+            onPointerLeave={reset}
+            onPointerUp={reset}
+            onPointerCancel={reset}
+            onClick={reset}
+            style={{ x: sx, y: sy }}
+            className={`inline-block ${className}`}
+        >
             {children}
         </motion.div>
     );

@@ -189,7 +189,7 @@ export default function Hero() {
                 </motion.button>
 
                 {/* headline */}
-                <h1 className="text-[clamp(2.35rem,9vw,8.6rem)] font-medium leading-[1.06] tracking-tightest sm:leading-[0.94]">
+                <h1 className="text-[clamp(2.85rem,10vw,8.6rem)] font-medium leading-[0.94] tracking-tightest sm:leading-[0.9]">
                     <span className="block">
                         <SplitWords text={t.hero.l1a} animateNow delay={0.08} stagger={0.04} />{' '}
                         <SplitWords text={t.hero.l1b} animateNow delay={0.16} stagger={0.04} wordClassName="serif-i text-gradient-animated pr-[0.08em]" />
@@ -200,7 +200,7 @@ export default function Hero() {
                     </span>
                 </h1>
 
-                <div className="mt-[18svh] grid items-end gap-36 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
+                <div className="mt-[15svh] grid items-end gap-36 sm:mt-14 sm:gap-14 lg:grid-cols-12 lg:gap-10">
                     <div className="pb-6 sm:pb-0 lg:col-span-5">
                         <motion.p
                             initial={{ opacity: 0, y: 12 }}
