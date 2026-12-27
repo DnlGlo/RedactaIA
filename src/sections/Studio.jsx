@@ -3,19 +3,23 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
     Check,
     ChevronDown,
+    Cloud,
     Copy,
     FileDown,
+    FileSpreadsheet,
     FileText,
     History,
     Lock,
     PenLine,
+    RefreshCw,
     Sparkles,
     Square,
     Trash2,
     Wand2,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { downloadPdf, downloadTxt, streamGenerate } from '../lib/ai';
+import { downloadDocx, downloadPdf, downloadTxt, streamGenerate } from '../lib/ai';
+import { deleteCloudHistoryItem, fetchCloudHistory, readLocalHistory, saveCloudHistoryItem } from '../lib/history';
 import { trackEvent } from '../lib/analytics';
 import { EASE, Reveal, SectionHeading } from '../components/ui';
 
@@ -25,23 +29,19 @@ const FREE_STYLE_IDX = [0, 1, 2, 3];
 const BASIC_STYLE_IDX = [0, 1, 2, 3, 4, 5];
 
 const LANG_FLAGS = ['🇪🇸', '🇬🇧', '🇫🇷', '🇩🇪', '🇮🇹', '🇵🇹', '🇳🇱', '🇷🇺', '🇨🇳', '🇯🇵', '🇸🇦'];
+const GUEST_PREVIEW_KEY = 'redactaia_guest_preview_used';
 
-const historyKey = (email) => `redactaia_history_${(email || 'guest').toLowerCase().trim()}`;
-const readHistory = (email) => {
-    try {
-        const parsed = JSON.parse(localStorage.getItem(historyKey(email)) || '[]');
-        return Array.isArray(parsed) ? parsed : [];
-    } catch {
-        return [];
-    }
-};
-const writeHistory = (email, items) => {
-    try {
-        localStorage.setItem(historyKey(email), JSON.stringify(items.slice(0, 20)));
-    } catch {
-        /* ignore */
-    }
-};
+const HUMANIZE_SAMPLES = [
+    'En el vertiginoso mundo actual, es fundamental destacar que la inteligencia artificial juega un papel crucial en la transformación del ecosistema educativo moderno.',
+    'Cabe señalar que, en conclusión, las redes sociales han revolucionado de manera significativa la forma en que los jóvenes interactúan hoy en día.',
+];
+
+const QUICK_REFINEMENTS = [
+    { key: 'more_natural', label: 'Más natural' },
+    { key: 'longer', label: 'Más largo' },
+    { key: 'shorter', label: 'Más corto' },
+    { key: 'rewrite', label: 'Reescribir' },
+];
 
 function Select({ label, value, options, icons, onChange, lockedIdx, premium, lockedLabel }) {
     const [open, setOpen] = useState(false);
@@ -210,6 +210,7 @@ export default function Studio() {
         toast,
     } = useApp();
     const s = t.studio;
+    const [studioMode, setStudioMode] = useState('write'); // write | humanize
     const [topic, setTopic] = useState('');
     const [langIdx, setLangIdx] = useState(0);
     const [typeIdx, setTypeIdx] = useState(0);
@@ -221,7 +222,7 @@ export default function Studio() {
     const [copied, setCopied] = useState(false);
     const [mobileTab, setMobileTab] = useState('controls');
     const [viewMode, setViewMode] = useState('studio'); // studio | history
-    const [history, setHistory] = useState(() => readHistory(user?.email));
+    const [history, setHistory] = useState(() => readLocalHistory(user?.email));
     const abortRef = useRef(null);
     const canvasRef = useRef(null);
 
@@ -230,8 +231,24 @@ export default function Studio() {
     const styles = L.options.styles;
 
     useEffect(() => {
-        setHistory(readHistory(user?.email));
+        let active = true;
+        setHistory(readLocalHistory(user?.email));
+        if (user?.email) {
+            fetchCloudHistory(user.email).then((items) => {
+                if (active) setHistory(items);
+            });
+        }
+        return () => {
+            active = false;
+        };
     }, [user?.email]);
+
+    // Unlock preview automatically if the guest signs in right after trying
+    useEffect(() => {
+        if (user && isPreview) {
+            setIsPreview(false);
+        }
+    }, [user, isPreview]);
 
     useEffect(() => {
         if (canvasRef.current && status === 'generating') canvasRef.current.scrollTop = canvasRef.current.scrollHeight;
@@ -241,12 +258,14 @@ export default function Studio() {
     const allowedLangIdx = isUnlimited ? null : isBasic ? BASIC_LANG_IDX : FREE_LANG_IDX;
     const allowedStyleIdx = isUnlimited ? null : isBasic ? BASIC_STYLE_IDX : FREE_STYLE_IDX;
     const remaining = isUnlimited ? Infinity : Math.max(0, monthlyLimit - usage);
+    const effectiveHumanizer = studioMode === 'humanize' ? true : humanizer;
 
     const onLocked = () => {
         toast(t.premiumOnly, 'info');
     };
 
     const toggleHumanizer = () => {
+        if (studioMode === 'humanize') return;
         if (!humanizer && user && !isUnlimited && humanizerUsage >= humanizerLimit) {
             trackEvent('limite_humanizador', { plan: planTier });
             openModal('limit', { reason: 'humanizer' });
@@ -255,78 +274,110 @@ export default function Studio() {
         setHumanizer((h) => !h);
     };
 
-    const saveToHistory = (entry) => {
-        const next = [entry, ...readHistory(user?.email)].slice(0, 20);
-        writeHistory(user?.email, next);
+    const saveToHistory = async (entry) => {
+        const next = await saveCloudHistoryItem(user?.email, entry);
         setHistory(next);
     };
 
-    const deleteHistoryItem = (id) => {
-        const next = history.filter((item) => item.id !== id);
-        writeHistory(user?.email, next);
+    const deleteHistoryItem = async (id) => {
+        const next = await deleteCloudHistoryItem(user?.email, id);
         setHistory(next);
     };
 
-    const generate = async () => {
+    const runGeneration = async ({ task = studioMode, refinement = '', sourceText = '' } = {}) => {
         if (status === 'generating') {
             abortRef.current?.abort();
             return;
         }
+
+        const isRefine = task === 'refine';
+        const needsHumanizer = task === 'humanize' || refinement === 'more_natural' || effectiveHumanizer;
+
+        if (!isRefine && topic.trim().length < 3) {
+            toast(task === 'humanize' ? 'Pega el texto que quieres humanizar primero.' : s.errorEmpty, 'error');
+            return;
+        }
+
+        // Allow 1 real guest preview without forcing login first
+        let guestPreview = false;
         if (!user) {
-            openModal('login');
-            return;
+            let used = false;
+            try {
+                used = localStorage.getItem(GUEST_PREVIEW_KEY) === '1';
+            } catch {
+                /* ignore */
+            }
+            if (used || isRefine) {
+                openModal('login');
+                return;
+            }
+            guestPreview = true;
         }
-        if (topic.trim().length < 3) {
-            toast(s.errorEmpty, 'error');
-            return;
-        }
-        if (!isUnlimited) {
+
+        if (!guestPreview && !isUnlimited) {
             const fresh = await refreshUsage();
             if (fresh.usage >= monthlyLimit) {
                 openModal('limit', { reason: 'generations' });
                 return;
             }
-            if (humanizer && fresh.humanizerUsage >= humanizerLimit) {
+            if (needsHumanizer && fresh.humanizerUsage >= humanizerLimit) {
                 trackEvent('limite_humanizador', { plan: planTier });
                 openModal('limit', {
                     reason: 'humanizer',
-                    onContinueWithout: () => setHumanizer(false),
+                    onContinueWithout: task === 'write' ? () => setHumanizer(false) : undefined,
                 });
                 return;
             }
         }
+
         setViewMode('studio');
-        setIsPreview(false);
+        setIsPreview(guestPreview);
         setText('');
         setStatus('generating');
         setMobileTab('canvas');
         const controller = new AbortController();
         abortRef.current = controller;
+
         const params = {
-            topic,
+            topic: isRefine ? topic || 'Documento refinado' : topic,
             language: legacyName(languages[langIdx]),
             type: types[typeIdx],
             style: styles[styleIdx],
-            humanizer,
-            userEmail: user.email,
-            mode: 'full',
+            humanizer: needsHumanizer,
+            userEmail: user?.email || '',
+            mode: guestPreview ? 'preview' : 'full',
+            task,
+            refinement,
+            sourceText,
         };
+
         try {
             const { text: final, recordedByServer } = await streamGenerate(params, { onChunk: setText, signal: controller.signal });
             setText(final);
             setStatus('done');
-            registerGeneration(params.type, { humanizer, recordedByServer });
+
+            if (guestPreview) {
+                try {
+                    localStorage.setItem(GUEST_PREVIEW_KEY, '1');
+                } catch {
+                    /* ignore */
+                }
+                trackEvent('primera_generacion', { guest_preview: true, task });
+                return;
+            }
+
+            registerGeneration(params.type, { humanizer: needsHumanizer, recordedByServer });
             saveToHistory({
                 id: `${Date.now()}`,
                 topic: params.topic,
                 type: params.type,
                 style: params.style,
                 language: languages[langIdx],
-                humanizer,
+                humanizer: needsHumanizer,
                 text: final,
                 createdAt: new Date().toISOString(),
             });
-            toast(s.success);
+            toast(task === 'humanize' ? 'Texto humanizado con éxito' : isRefine ? 'Texto ajustado con éxito' : s.success);
         } catch (e) {
             if (e.name === 'AbortError') {
                 setStatus('done');
@@ -338,7 +389,7 @@ export default function Studio() {
                 trackEvent('limite_humanizador', { plan: planTier });
                 openModal('limit', {
                     reason: 'humanizer',
-                    onContinueWithout: () => setHumanizer(false),
+                    onContinueWithout: task === 'write' ? () => setHumanizer(false) : undefined,
                 });
                 return;
             }
@@ -352,6 +403,8 @@ export default function Studio() {
             toast(e.message, 'error');
         }
     };
+
+    const generate = () => runGeneration({ task: studioMode });
 
     const copy = async () => {
         if (!text) return;
@@ -443,31 +496,60 @@ export default function Studio() {
                         <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[390px_1fr]">
                             {/* LEFT CONTROLS COLUMN */}
                             <div className={`flex-col gap-3.5 lg:flex ${mobileTab === 'controls' ? 'flex' : 'hidden'}`}>
-                                {/* Card 1: Instruction / Topic */}
+                                {/* Card 1: Mode Switcher + Instruction / Paste Text */}
                                 <div className="studio-card rounded-2xl p-4">
-                                    <label htmlFor="topic" className="mb-2.5 flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-paper/75">
-                                        <Wand2 size={12} className="text-violet" /> {s.topic}
+                                    <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-white/[0.08] bg-[#080B16] p-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => setStudioMode('write')}
+                                            className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[12px] font-medium transition ${studioMode === 'write' ? 'bg-brand-500/25 text-paper shadow-[0_0_16px_-4px_rgba(84,104,255,0.65)] ring-1 ring-aqua/35' : 'text-paper/55 hover:text-paper/85'}`}
+                                        >
+                                            <PenLine size={13} /> Redactar
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                setStudioMode('humanize');
+                                                setHumanizer(true);
+                                            }}
+                                            className={`flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[12px] font-medium transition ${studioMode === 'humanize' ? 'bg-human/20 text-paper shadow-[0_0_16px_-4px_rgba(52,211,153,0.65)] ring-1 ring-human/45' : 'text-paper/55 hover:text-paper/85'}`}
+                                        >
+                                            <Wand2 size={13} /> Humanizar texto
+                                        </button>
+                                    </div>
+                                    <label htmlFor="topic" className="mb-2 flex items-center justify-between gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-paper/75">
+                                        <span className="flex items-center gap-1.5">
+                                            <Wand2 size={12} className={studioMode === 'humanize' ? 'text-human' : 'text-violet'} />
+                                            {studioMode === 'humanize' ? 'Pega tu texto a humanizar' : s.topic}
+                                        </span>
+                                        {studioMode === 'humanize' && topic.length > 0 && (
+                                            <span className="text-[10px] text-paper/40">{topic.length}/8000</span>
+                                        )}
                                     </label>
                                     <textarea
                                         id="topic"
                                         value={topic}
                                         onChange={(e) => setTopic(e.target.value)}
-                                        placeholder={s.placeholder}
-                                        rows={4}
-                                        maxLength={4000}
+                                        placeholder={
+                                            studioMode === 'humanize'
+                                                ? 'Pega aquí tu texto generado con IA o borrador para que suene 100 % natural y con voz propia...'
+                                                : s.placeholder
+                                        }
+                                        rows={studioMode === 'humanize' ? 5 : 4}
+                                        maxLength={8000}
                                         data-lenis-prevent
                                         className="w-full resize-none rounded-xl border border-white/[0.09] bg-[#080B16]/90 px-3.5 py-3 text-[14px] leading-relaxed text-paper outline-none transition placeholder:text-paper/35 focus:border-aqua/50 focus:ring-2 focus:ring-aqua/15"
                                         onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && generate()}
                                     />
                                     <div className="mt-2.5 flex flex-wrap gap-1.5">
-                                        {s.ideas.map((idea, idx) => (
+                                        {(studioMode === 'humanize' ? HUMANIZE_SAMPLES : s.ideas).map((idea, idx) => (
                                             <button
                                                 key={idea}
                                                 type="button"
                                                 onClick={() => setTopic(idea)}
                                                 className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.09] bg-white/[0.03] px-2.5 py-1.5 text-[11.5px] text-paper/70 transition hover:border-aqua/40 hover:bg-white/[0.06] hover:text-paper"
                                             >
-                                                <span>{ideaPrefixes[idx] || '✨'}</span>
+                                                <span>{studioMode === 'humanize' ? '🤖→🧑' : ideaPrefixes[idx] || '✨'}</span>
                                                 <span className="truncate max-w-[230px]">{idea}</span>
                                             </button>
                                         ))}
@@ -518,22 +600,24 @@ export default function Studio() {
                                     <button
                                         type="button"
                                         onClick={toggleHumanizer}
-                                        className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-left transition ${humanizer ? 'studio-orbit studio-orbit-mint bg-human/[0.08] shadow-[0_0_30px_-10px_rgba(52,211,153,0.45)]' : 'border border-white/[0.09] bg-[#080B16]/80'}`}
+                                        className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-left transition ${effectiveHumanizer ? 'studio-orbit studio-orbit-mint bg-human/[0.08] shadow-[0_0_30px_-10px_rgba(52,211,153,0.45)]' : 'border border-white/[0.09] bg-[#080B16]/80'}`}
                                     >
                                         <span className="flex items-center gap-3">
-                                            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${humanizer ? 'border-aqua/40 bg-gradient-to-br from-violet/30 to-aqua/25 text-aqua' : 'border-white/10 bg-white/5 text-paper/45'}`}>
+                                            <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${effectiveHumanizer ? 'border-aqua/40 bg-gradient-to-br from-violet/30 to-aqua/25 text-aqua' : 'border-white/10 bg-white/5 text-paper/45'}`}>
                                                 <Wand2 size={17} />
                                             </span>
                                             <span>
                                                 <span className="block text-[13.5px] font-semibold text-paper">{s.humanizer}</span>
-                                                <span className="block text-[11.5px] text-paper/55">{s.humanizerDesc}</span>
+                                                <span className="block text-[11.5px] text-paper/55">
+                                                    {studioMode === 'humanize' ? 'Activo automáticamente en modo Humanizar' : s.humanizerDesc}
+                                                </span>
                                             </span>
                                         </span>
-                                        <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${humanizer ? 'bg-gradient-to-r from-brand-400 to-aqua' : 'bg-white/15'}`}>
+                                        <span className={`relative h-6 w-11 shrink-0 rounded-full transition ${effectiveHumanizer ? 'bg-gradient-to-r from-brand-400 to-aqua' : 'bg-white/15'}`}>
                                             <motion.span
                                                 layout
                                                 transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-                                                className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow ${humanizer ? 'right-1' : 'left-1'}`}
+                                                className={`absolute top-1 h-4 w-4 rounded-full bg-white shadow ${effectiveHumanizer ? 'right-1' : 'left-1'}`}
                                             />
                                         </span>
                                     </button>
@@ -551,7 +635,7 @@ export default function Studio() {
                                         </>
                                     ) : (
                                         <>
-                                            <Sparkles size={17} /> {s.generate}
+                                            <Sparkles size={17} /> {studioMode === 'humanize' ? 'Humanizar texto' : s.generate}
                                             <kbd className="ml-1 hidden rounded-md border border-white/25 bg-black/20 px-1.5 py-0.5 font-mono text-[10px] text-white/85 sm:inline">Ctrl ↵</kbd>
                                         </>
                                     )}
@@ -618,6 +702,7 @@ export default function Studio() {
                                     <div className="flex shrink-0 gap-1.5">
                                         {[
                                             { icon: copied ? Check : Copy, label: copied ? s.copied : s.copy, fn: copy },
+                                            { icon: FileSpreadsheet, label: 'DOCX', fn: () => downloadDocx(text, meta) },
                                             { icon: FileDown, label: s.pdf, fn: () => downloadPdf(text, meta) },
                                             { icon: FileText, label: s.txt, fn: () => downloadTxt(text, topic) },
                                         ].map(({ icon: Icon, label, fn }) => (
@@ -733,7 +818,21 @@ export default function Studio() {
                                                         {text}
                                                     </div>
                                                     {isPreview && status === 'done' && (
-                                                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B0F1D] to-transparent" />
+                                                        <div className="relative mt-6 overflow-hidden rounded-2xl border border-aqua/30 bg-gradient-to-br from-[#0E152B]/95 via-[#101833]/95 to-[#0B1124]/95 p-5 text-center shadow-[0_20px_60px_-20px_rgba(56,189,248,0.45)]">
+                                                            <p className="text-[14px] font-medium text-paper">
+                                                                Vista previa gratuita lista · Crea tu cuenta en 5 segundos para copiar y descargar en Word, PDF o TXT
+                                                            </p>
+                                                            <p className="mt-1 text-[12.5px] text-paper/55">
+                                                                Incluye 5 generaciones y 3 humanizaciones gratis cada mes, sin tarjeta.
+                                                            </p>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => openModal('login')}
+                                                                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] via-[#5468FF] to-[#2DD4BF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(84,104,255,0.75)] transition hover:brightness-110"
+                                                            >
+                                                                <Lock size={14} /> Desbloquear gratis
+                                                            </button>
+                                                        </div>
                                                     )}
                                                 </motion.div>
                                             )}
@@ -741,19 +840,43 @@ export default function Studio() {
                                     )}
                                 </div>
 
+                                {/* Quick Refinement Pills (when document is ready for signed-in users) */}
+                                {hasText && status === 'done' && !isPreview && viewMode === 'studio' && (
+                                    <div className="flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] bg-[#0B0F1E]/65 px-5 py-2.5">
+                                        <span className="mr-1 flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-paper/45">
+                                            <RefreshCw size={10} /> Ajustar:
+                                        </span>
+                                        {QUICK_REFINEMENTS.map((r) => (
+                                            <button
+                                                key={r.key}
+                                                type="button"
+                                                onClick={() => runGeneration({ task: 'refine', refinement: r.key, sourceText: text })}
+                                                className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-[11.5px] text-paper/75 transition hover:border-aqua/45 hover:bg-brand-500/15 hover:text-paper"
+                                            >
+                                                {r.label}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+
                                 {/* Bottom Status Bar */}
                                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0B0F1E]/85 px-5 py-3 font-mono text-[11px] text-paper/50">
-                                    <span>
+                                    <span className="flex items-center gap-2">
                                         {words} {s.words} · {text.length} {s.chars} · {Math.max(1, Math.ceil(words / 200))} {s.read}
+                                        {user && (
+                                            <span className="hidden items-center gap-1 text-paper/35 sm:inline-flex" title="Historial sincronizado con tu cuenta">
+                                                · <Cloud size={11} /> Sincronizado
+                                            </span>
+                                        )}
                                     </span>
                                     {isPreview && status === 'done' ? (
                                         <button type="button" onClick={() => openModal('login')} className="flex items-center gap-1.5 text-amber-300 hover:underline">
                                             <Lock size={11} /> {s.previewNote}
                                         </button>
                                     ) : (
-                                        <span className={`flex items-center gap-1.5 ${humanizer ? 'text-human' : 'text-paper/40'}`}>
-                                            <span className={`h-1.5 w-1.5 rounded-full ${humanizer ? 'bg-human shadow-[0_0_8px_#34D399]' : 'bg-paper/30'}`} />
-                                            {humanizer ? (s.humanizerOn || 'Humanizador activo') : 'Humanizador inactivo'}
+                                        <span className={`flex items-center gap-1.5 ${effectiveHumanizer ? 'text-human' : 'text-paper/40'}`}>
+                                            <span className={`h-1.5 w-1.5 rounded-full ${effectiveHumanizer ? 'bg-human shadow-[0_0_8px_#34D399]' : 'bg-paper/30'}`} />
+                                            {effectiveHumanizer ? (s.humanizerOn || 'Humanizador activo') : 'Humanizador inactivo'}
                                         </span>
                                     )}
                                 </div>

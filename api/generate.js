@@ -4,7 +4,8 @@
 
 const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
 const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
-const MAX_TOPIC = 4000;
+const MAX_TOPIC = 8000;
+const MAX_SOURCE_TEXT = 10000;
 
 export const PREMIUM_USERS = [
     'hola.redactaia@gmail.com',
@@ -172,7 +173,7 @@ const isAllowedOrigin = (origin) => {
     }
 };
 
-export function buildPrompt({ topic, language, type, style, humanizer, mode }) {
+export function buildPrompt({ topic, language, type, style, humanizer, mode, task = 'write', refinement = '', sourceText = '' }) {
     const isTechnical = /t[eé]cnico|technical/i.test(style);
     const humanizerDirective = humanizer
         ? `
@@ -189,7 +190,59 @@ REGLAS CRÍTICAS DE FORMATO:
 1. PROHIBIDO usar asteriscos (*), almohadillas (#), guiones bajos (_) o cualquier sintaxis Markdown.
 2. Texto 100% limpio: solo letras, números y puntuación normal.
 3. Si necesitas un título, escríbelo en MAYÚSCULAS sin símbolos (o omítelo si el formato es un email, carta o guion).
-4. Párrafos claros separados por saltos de línea.`;
+4. Párrafos claros separados por saltos de línea.
+5. Devuelve ÚNICAMENTE el texto final, sin comentarios previos ni despedidas.`;
+
+    if (task === 'humanize') {
+        const previewNote =
+            mode === 'preview'
+                ? 'GENERA UNA VISTA PREVIA BREVE HUMANIZADA (los primeros 2-3 párrafos).'
+                : 'Humaniza el texto completo respetando todos los datos, argumentos e ideas originales.';
+
+        return {
+            system: 'Eres un editor y redactor humano experto. Reescribes textos robóticos o generados por IA para que suenen 100% naturales, fluidos y con voz humana propia, sin perder la información original.',
+            user: `Humaniza y reescribe el siguiente texto para que suene completamente natural y escrito por una persona real:
+Idioma de salida: ${language}
+Formato deseado: ${type}
+Tono/Estilo: ${style}
+${humanizerDirective}
+${formatRules}
+${previewNote}
+
+TEXTO ORIGINAL A HUMANIZAR:
+"""
+${topic}
+"""
+
+ATENCIÓN: EL RESULTADO DEBE ESTAR OBLIGATORIAMENTE EN EL IDIOMA: ${language.toUpperCase()}.`,
+        };
+    }
+
+    if (task === 'refine' && sourceText) {
+        const refineMap = {
+            longer: 'Amplía y profundiza el siguiente texto con más desarrollo, matices y ejemplos concretos, manteniendo el mismo tema, estructura y voz natural.',
+            shorter: 'Condensa y acorta el siguiente texto para hacerlo más directo, claro y ágil, conservando todas las ideas clave.',
+            more_natural: 'Reescribe el siguiente texto para que suene todavía más humano, fluido y cercano, variando la longitud de las frases y eliminando cualquier expresión rígida o repetitiva.',
+            rewrite: 'Reescribe el siguiente texto desde cero con un enfoque y redacción distintos, manteniendo el mismo tema, rigor y objetivo.',
+        };
+        const instruction = refineMap[refinement] || refineMap.more_natural;
+        return {
+            system: 'Eres un redactor humano experto que edita y pule documentos con precisión y naturalidad.',
+            user: `${instruction}
+Idioma: ${language}
+Tipo de texto: ${type}
+Tono/Estilo: ${style}
+${humanizerDirective}
+${formatRules}
+
+TEXTO ACTUAL:
+"""
+${sourceText}
+"""
+
+ATENCIÓN: EL RESULTADO DEBE ESTAR OBLIGATORIAMENTE EN EL IDIOMA: ${language.toUpperCase()}.`,
+        };
+    }
 
     const length =
         mode === 'preview'
@@ -337,11 +390,19 @@ export async function POST(request) {
         return json(400, { error: 'Petición inválida' });
     }
 
+    const task = body.task === 'humanize' ? 'humanize' : body.task === 'refine' ? 'refine' : 'write';
+    const refinement = clean(body.refinement, 30);
+    const sourceText = clean(body.sourceText, MAX_SOURCE_TEXT);
     const topic = clean(body.topic, MAX_TOPIC);
-    if (topic.length < 3) return json(400, { error: 'Describe un tema un poco más largo' });
+
+    if (task === 'refine') {
+        if (sourceText.length < 10) return json(400, { error: 'No hay suficiente texto para ajustar.' });
+    } else if (topic.length < 3) {
+        return json(400, { error: task === 'humanize' ? 'Pega un texto más largo para humanizar' : 'Describe un tema un poco más largo' });
+    }
 
     const mode = body.mode === 'preview' ? 'preview' : 'full';
-    const humanizer = body.humanizer !== false;
+    const humanizer = task === 'humanize' || refinement === 'more_natural' ? true : body.humanizer !== false;
     const type = clean(body.type) || 'Redacción';
     const userEmail = clean(body.userEmail, 160).toLowerCase();
 
@@ -379,6 +440,9 @@ export async function POST(request) {
         style: clean(body.style) || 'Formal',
         humanizer,
         mode,
+        task,
+        refinement,
+        sourceText,
     });
 
     let stream;

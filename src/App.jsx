@@ -21,9 +21,9 @@ export default function App() {
                 <Hero />
                 <TypesMarquee />
                 <Comparison />
+                <Studio />
                 <Features />
                 <HowItWorks />
-                <Studio />
                 <Stats />
                 <Pricing />
                 <FAQ />
