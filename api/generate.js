@@ -372,12 +372,13 @@ export function buildPrompt({ topic, language, type, style, humanizer, mode, tas
     const toneDirective = buildToneDirective(style);
     const humanizerDirective = humanizer
         ? `
-MODO HUMANIZADOR ACTIVO (ESCRIBE COMO UNA PERSONA REAL, 0% IA):
-- Usa un lenguaje claro, directo y natural. ${isTechnical ? 'Puedes usar términos técnicos propios del tema, pero explicados con fluidez humana.' : 'Evita palabras rebuscadas, pomposas o demasiado técnicas cuando exista una palabra normal y cotidiana.'}
-- PROHIBIDO sonar como una enciclopedia, un libro de texto o un informe robótico. Escribe como un buen redactor humano hablando con criterio propio.
-- Ritmo variable: alterna frases cortas y directas (4-8 palabras) con frases más desarrolladas. Ve al grano desde la primera línea, sin introducciones obvias ni rodeos.
-- PROHIBIDO usar clichés y metáforas típicas de IA como: "En conclusión", "En resumen", "Cabe destacar", "Es fundamental destacar", "Hoy en día", "En el mundo actual", "En el vasto tapiz", "La arquitectura silenciosa", "No cabe duda de que", "Un viaje fascinante", "Juega un papel crucial", "Paradigma", "Ecosistema".
-- Si el tono es Formal o Profesional, sé respetuoso y riguroso, pero cercano y legible: como un artículo bien escrito o una carta real, nunca acartonado.`
+MODO HUMANIZADOR PROFUNDO ACTIVO (QUE SE NOTE DE VERDAD QUE LO ESCRIBIÓ UNA PERSONA):
+- REESCRITURA REAL, NO SINÓNIMOS: piensa como un editor humano que lee la idea y la vuelve a escribir con su propia voz, cambiando el orden y la estructura de las frases en lugar de calcar moldes de IA.
+- RITMO HUMANO VARIABLE: alterna frases cortas y contundentes (4-9 palabras) con otras más desarrolladas. Varía también el tamaño de los párrafos para que no parezcan bloques simétricos de plantilla.
+- VOZ ACTIVA Y CONCRETA: sustituye frases abstractas o pasivas ("se ha producido una transformación significativa") por verbos directos y vivos ("ha cambiado de raíz"). ${isTechnical ? 'Mantén el rigor técnico propio del ámbito, pero explicado con naturalidad humana.' : 'Usa vocabulario claro, natural y propio de una persona real; evita sonar pomposo o enciclopédico.'}
+- LISTA NEGRA ESTRICTA (PROHIBIDO USAR): "En el vertiginoso mundo actual", "En el mundo actual", "Hoy en día", "Cabe destacar", "Cabe señalar", "Es fundamental destacar", "Es importante mencionar", "Juega un papel crucial/fundamental", "Sin lugar a dudas", "No cabe duda de que", "En conclusión", "En resumen", "En definitiva", "Asimismo", "Por otro lado" repetido, "De manera significativa", "A lo largo de la historia", "Un viaje fascinante", "Paradigma", "Ecosistema" metafórico, o abusar de la estructura "No solo X, sino también Y".
+- APERTURA Y CIERRE REALES: entra directo al grano desde la primera frase (cero introducciones obvias) y cierra con una idea concreta o reflexión natural, NUNCA recapitulando lo que ya dijiste.
+- REFERENCIA DE ESTILO: en vez de "Cabe destacar que la inteligencia artificial juega un papel crucial en la transformación del entorno laboral actual", escribe algo como "La inteligencia artificial ya está cambiando cómo trabajamos cada día, y se nota sobre todo en las tareas más repetitivas."`
         : '';
 
     const formatRules = `
@@ -472,8 +473,11 @@ const json = (status, body) =>
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
 
-async function openGeminiStream(apiKey, prompt) {
+async function openGeminiStream(apiKey, prompt, { humanizer = true } = {}) {
     let lastError = 'No se pudo generar el texto con Gemini.';
+    const generationConfig = humanizer
+        ? { temperature: 0.92, topP: 0.95, maxOutputTokens: 8192 }
+        : { temperature: 0.65, topP: 0.9, maxOutputTokens: 8192 };
     for (const model of GEMINI_MODELS) {
         try {
             const res = await fetch(
@@ -487,7 +491,7 @@ async function openGeminiStream(apiKey, prompt) {
                     body: JSON.stringify({
                         systemInstruction: { parts: [{ text: prompt.system }] },
                         contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-                        generationConfig: { temperature: 0.75, maxOutputTokens: 8192 },
+                        generationConfig,
                     }),
                     signal: AbortSignal.timeout(35000),
                 }
@@ -508,7 +512,7 @@ async function openGeminiStream(apiKey, prompt) {
     throw new Error(lastError);
 }
 
-async function openGroqStream(apiKey, prompt) {
+async function openGroqStream(apiKey, prompt, { humanizer = true } = {}) {
     const messages = [
         { role: 'system', content: prompt.system },
         { role: 'user', content: prompt.user },
@@ -518,7 +522,14 @@ async function openGroqStream(apiKey, prompt) {
         const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-            body: JSON.stringify({ model, messages, temperature: 0.75, max_tokens: 6144, stream: true }),
+            body: JSON.stringify({
+                model,
+                messages,
+                temperature: humanizer ? 0.92 : 0.65,
+                top_p: humanizer ? 0.95 : 0.9,
+                max_tokens: 6144,
+                stream: true,
+            }),
         });
         if (res.ok && res.body) return res;
         let detail = '';
@@ -648,13 +659,13 @@ export async function POST(request) {
     let stream;
     try {
         if (geminiKey) {
-            const upstream = await openGeminiStream(geminiKey, prompt);
+            const upstream = await openGeminiStream(geminiKey, prompt, { humanizer });
             stream = createSseTextStream(
                 upstream.body,
                 (p) => p.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join('') || ''
             );
         } else {
-            const upstream = await openGroqStream(groqKey, prompt);
+            const upstream = await openGroqStream(groqKey, prompt, { humanizer });
             stream = createSseTextStream(upstream.body, (p) => p.choices?.[0]?.delta?.content || '');
         }
     } catch (err) {
