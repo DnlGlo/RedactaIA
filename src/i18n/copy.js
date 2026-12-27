@@ -183,7 +183,7 @@ export const copy = {
             perYear: '/año',
             billedYearly: 'Facturado anualmente',
             humanizerIncluded: 'Humanizaciones ilimitadas',
-            secure: 'Pago seguro con PayPal · Cancela cuando quieras',
+            secure: 'Pago seguro con PayPal o tarjeta · Sin permanencia',
             checkoutTitle: 'Finalizar suscripción',
             checkoutSub: 'Estás a un paso de desbloquear tu plan.',
             total: 'Total',
@@ -192,7 +192,7 @@ export const copy = {
             enterpriseThanks: '¡Gracias! Te contactaremos en breve para activar tu equipo.',
             free: 'Gratis',
             freeDesc: 'Para probar RedactaIA sin compromiso.',
-            freeFeatures: ['5 generaciones al mes', '3 humanizaciones al mes', 'Español e inglés', '4 tonos esenciales', 'Exportación en PDF y TXT'],
+            freeFeatures: ['5 generaciones al mes', '3 humanizaciones al mes', 'Español e inglés', '4 tonos esenciales', 'Exportación en Word, PDF y TXT'],
             freeCta: 'Probar gratis',
         },
         testimonials: {
@@ -233,7 +233,7 @@ export const copy = {
         login: {
             title: 'Inicia sesión para redactar',
             sub: 'Crea tu cuenta gratis en un clic con Google para probar el Estudio y el Humanizador.',
-            perks: ['5 generaciones gratis al mes', '3 humanizaciones gratis al mes', 'Exportación en PDF y TXT'],
+            perks: ['5 generaciones gratis al mes', '3 humanizaciones gratis al mes', 'Exportación en Word, PDF y TXT'],
             btn: 'Continuar con Google',
             legal: 'Al continuar aceptas los Términos y la Política de Privacidad.',
         },

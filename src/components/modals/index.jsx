@@ -274,6 +274,7 @@ function CheckoutModal({ plan }) {
                             >
                                 <div className="rounded-2xl bg-paper p-4">
                                     <PayPalButtons
+                                        forceReRender={[amount, plan.id, plan.cycle, user?.email]}
                                         style={{ layout: 'vertical', shape: 'pill', color: 'black' }}
                                         createOrder={(data, actions) => {
                                             setPayError('');
@@ -384,9 +385,10 @@ function AdminModal() {
         const activeSubs = data.subs.filter((s) => s.status === 'active');
         const planPrice = (p = '') => {
             const low = p.toLowerCase();
-            if (low.includes('empresa') || low.includes('enterprise')) return 59.99;
-            if (low.includes('premium')) return 19.99;
-            if (low.includes('básico') || low.includes('basico') || low.includes('basic')) return 9.99;
+            const isAnnual = low.includes('anual') || low.includes('annual');
+            if (low.includes('empresa') || low.includes('enterprise')) return isAnnual ? 599 / 12 : 59.99;
+            if (low.includes('premium')) return isAnnual ? 199 / 12 : 19.99;
+            if (low.includes('básico') || low.includes('basico') || low.includes('basic')) return isAnnual ? 99 / 12 : 9.99;
             return 9.99;
         };
         const mrr = activeSubs.reduce((acc, s) => acc + planPrice(s.plan), 0);
@@ -607,7 +609,7 @@ function AdminModal() {
                                 <div key={s.id || i} className="rounded-xl border border-white/[0.07] bg-ink-850 p-3.5">
                                     <div className="flex justify-between">
                                         <span className="font-mono text-[10.5px] uppercase text-brand-300">{s.plan}</span>
-                                        <span className={`font-mono text-[10.5px] uppercase ${s.status === 'active' ? 'text-human' : 'text-robot'}`}>{s.status}</span>
+                                        <span className={`font-mono text-[10.5px] uppercase ${s.status === 'active' ? 'text-human' : s.status === 'upgraded' ? 'text-paper/45' : 'text-robot'}`}>{s.status}</span>
                                     </div>
                                     <p className="mt-1.5 truncate text-[13px] font-medium">{s.user_email}</p>
                                     <p className="mt-1 font-mono text-[10px] text-paper/40">{new Date(s.created_at).toLocaleDateString('es-ES')}</p>

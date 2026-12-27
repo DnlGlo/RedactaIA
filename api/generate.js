@@ -5,7 +5,26 @@
 const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
 const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 const MAX_TOPIC = 8000;
+const MAX_PREVIEW_TOPIC = 1500;
 const MAX_SOURCE_TEXT = 10000;
+const PREVIEW_RATE_LIMIT = new Map(); // ip -> { count, resetAt }
+
+function checkPreviewRateLimit(request) {
+    const ip =
+        (request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown')
+            .split(',')[0]
+            .trim();
+    const now = Date.now();
+    const windowMs = 60 * 60 * 1000; // 1 hour
+    const entry = PREVIEW_RATE_LIMIT.get(ip);
+    if (!entry || now > entry.resetAt) {
+        PREVIEW_RATE_LIMIT.set(ip, { count: 1, resetAt: now + windowMs });
+        return true;
+    }
+    if (entry.count >= 5) return false;
+    entry.count += 1;
+    return true;
+}
 
 export const PREMIUM_USERS = [
     'hola.redactaia@gmail.com',
@@ -488,11 +507,12 @@ const json = (status, body) =>
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
 
-async function openGeminiStream(apiKey, prompt, { humanizer = true } = {}) {
+async function openGeminiStream(apiKey, prompt, { humanizer = true, preview = false } = {}) {
     let lastError = 'No se pudo generar el texto con Gemini.';
+    const maxOutputTokens = preview ? 480 : 8192;
     const generationConfig = humanizer
-        ? { temperature: 0.92, topP: 0.95, maxOutputTokens: 8192 }
-        : { temperature: 0.65, topP: 0.9, maxOutputTokens: 8192 };
+        ? { temperature: 0.92, topP: 0.95, maxOutputTokens }
+        : { temperature: 0.65, topP: 0.9, maxOutputTokens };
     for (const model of GEMINI_MODELS) {
         try {
             const res = await fetch(
@@ -527,7 +547,7 @@ async function openGeminiStream(apiKey, prompt, { humanizer = true } = {}) {
     throw new Error(lastError);
 }
 
-async function openGroqStream(apiKey, prompt, { humanizer = true } = {}) {
+async function openGroqStream(apiKey, prompt, { humanizer = true, preview = false } = {}) {
     const messages = [
         { role: 'system', content: prompt.system },
         { role: 'user', content: prompt.user },
@@ -542,7 +562,7 @@ async function openGroqStream(apiKey, prompt, { humanizer = true } = {}) {
                 messages,
                 temperature: humanizer ? 0.92 : 0.65,
                 top_p: humanizer ? 0.95 : 0.9,
-                max_tokens: 6144,
+                max_tokens: preview ? 480 : 6144,
                 stream: true,
             }),
         });
@@ -616,10 +636,15 @@ export async function POST(request) {
         return json(400, { error: 'Petición inválida' });
     }
 
+    const mode = body.mode === 'preview' ? 'preview' : 'full';
     const task = body.task === 'humanize' ? 'humanize' : body.task === 'refine' ? 'refine' : 'write';
     const refinement = clean(body.refinement, 30);
     const sourceText = clean(body.sourceText, MAX_SOURCE_TEXT);
-    const topic = clean(body.topic, MAX_TOPIC);
+    const topic = clean(body.topic, mode === 'preview' ? MAX_PREVIEW_TOPIC : MAX_TOPIC);
+
+    if (mode === 'preview' && !checkPreviewRateLimit(request)) {
+        return json(429, { error: 'Inicia sesión gratis para seguir generando documentos sin límite de vista previa.', code: 'AUTH_REQUIRED' });
+    }
 
     if (task === 'refine') {
         if (sourceText.length < 10) return json(400, { error: 'No hay suficiente texto para ajustar.' });
@@ -627,7 +652,6 @@ export async function POST(request) {
         return json(400, { error: task === 'humanize' ? 'Pega un texto más largo para humanizar' : 'Describe un tema un poco más largo' });
     }
 
-    const mode = body.mode === 'preview' ? 'preview' : 'full';
     const humanizer = task === 'humanize' || refinement === 'more_natural' ? true : body.humanizer !== false;
     const type = clean(body.type) || 'Redacción';
     const userEmail = clean(body.userEmail, 160).toLowerCase();
@@ -673,14 +697,15 @@ export async function POST(request) {
 
     let stream;
     try {
+        const preview = mode === 'preview';
         if (geminiKey) {
-            const upstream = await openGeminiStream(geminiKey, prompt, { humanizer });
+            const upstream = await openGeminiStream(geminiKey, prompt, { humanizer, preview });
             stream = createSseTextStream(
                 upstream.body,
                 (p) => p.candidates?.[0]?.content?.parts?.map((x) => x.text || '').join('') || ''
             );
         } else {
-            const upstream = await openGroqStream(groqKey, prompt, { humanizer });
+            const upstream = await openGroqStream(groqKey, prompt, { humanizer, preview });
             stream = createSseTextStream(upstream.body, (p) => p.choices?.[0]?.delta?.content || '');
         }
     } catch (err) {

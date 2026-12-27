@@ -403,7 +403,7 @@ export function Contact() {
                         </div>
                         <label className="block">
                             <span className="mb-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-paper/40">{L.contact.message}</span>
-                            <textarea name="message" required rows={6} data-lenis-prevent className="input-base resize-none" placeholder={L.contact.placeholder_msg} />
+                            <textarea name="message" required rows={6} className="input-base resize-none" placeholder={L.contact.placeholder_msg} />
                         </label>
                         <Button type="submit" variant="brand" size="lg" icon={false} disabled={sending} className="w-full">
                             <Send size={16} /> {sending ? c.sending : L.contact.btn}

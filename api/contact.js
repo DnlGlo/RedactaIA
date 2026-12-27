@@ -11,7 +11,26 @@ const json = (status, body) =>
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
     });
 
+const isAllowedOrigin = (origin) => {
+    if (!origin) return true;
+    try {
+        const { hostname } = new URL(origin);
+        return (
+            hostname === 'localhost' ||
+            hostname === '127.0.0.1' ||
+            hostname === 'redactaia.site' ||
+            hostname.endsWith('.redactaia.site') ||
+            hostname.endsWith('.vercel.app')
+        );
+    } catch {
+        return false;
+    }
+};
+
 export async function POST(request) {
+    if (!isAllowedOrigin(request.headers.get('origin'))) {
+        return json(403, { error: 'Origen no permitido' });
+    }
     let body;
     try {
         body = await request.json();

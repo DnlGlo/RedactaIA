@@ -65,7 +65,7 @@ function LangSwitch() {
 }
 
 function UserMenu() {
-    const { user, t, logout, isUnlimited, isBasic, activePlan, monthlyLimit, isAdmin, openModal, usage } = useApp();
+    const { user, t, logout, isUnlimited, isBasic, activePlan, monthlyLimit, humanizerLimit, humanizerUsage, isAdmin, openModal, usage } = useApp();
     const [open, setOpen] = useState(false);
     const ref = useRef(null);
     useOutside(ref, () => setOpen(false));
@@ -95,16 +95,22 @@ function UserMenu() {
                                 <p className="truncate text-[11px] text-paper/50">{user.email}</p>
                             </div>
                         </div>
-                        <div className="mx-3 mb-2 flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-[12px]">
+                        <div className="mx-3 mb-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-[12px]">
                             {isUnlimited ? (
                                 <span className="flex items-center gap-1.5 text-amber-300">
                                     <Crown size={13} /> {activePlan || t.nav.premium}
                                 </span>
                             ) : (
-                                <>
-                                    <span className="text-paper/60">{isBasic ? (activePlan || 'Básico') : t.nav.free}</span>
-                                    <span className="font-mono text-paper">{Math.min(usage, monthlyLimit)}/{monthlyLimit}</span>
-                                </>
+                                <div className="space-y-1">
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-paper/60">{isBasic ? (activePlan || 'Básico') : t.nav.free}</span>
+                                        <span className="font-mono text-paper">{Math.min(usage, monthlyLimit)}/{monthlyLimit} gen.</span>
+                                    </div>
+                                    <div className="flex items-center justify-between text-[11px]">
+                                        <span className="text-paper/45">Humanizador</span>
+                                        <span className="font-mono text-human">{Math.min(humanizerUsage, humanizerLimit)}/{humanizerLimit}</span>
+                                    </div>
+                                </div>
                             )}
                         </div>
                         {isAdmin && (
