@@ -173,6 +173,120 @@ const isAllowedOrigin = (origin) => {
     }
 };
 
+const SPELLED_WORDS = {
+    cien: 100,
+    doscientas: 200,
+    doscientos: 200,
+    trescientas: 300,
+    trescientos: 300,
+    cuatrocientas: 400,
+    cuatrocientos: 400,
+    quinientas: 500,
+    quinientos: 500,
+    seiscientas: 600,
+    seiscientos: 600,
+    setecientas: 700,
+    setecientos: 700,
+    ochocientas: 800,
+    ochocientos: 800,
+    novecientas: 900,
+    novecientos: 900,
+    mil: 1000,
+    'dos mil': 2000,
+    'tres mil': 3000,
+};
+
+function countWords(str) {
+    const trimmed = String(str || '').trim();
+    return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+function buildLengthDirective({ topic, type, mode }) {
+    if (mode === 'preview') {
+        return 'EXTENSIÓN: GENERA UNA VISTA PREVIA BREVE (2-3 párrafos, unas 120-180 palabras).';
+    }
+
+    const t = String(topic || '');
+    const lower = t.toLowerCase();
+
+    // 1. Explicit numeric word count: "1000 palabras", "1.000 palabras", "500 words"
+    const numWords = lower.match(/\b(\d{1,2}[.,]\d{3}|\d{2,4})\s*(?:palabras?|words?)\b/);
+    if (numWords) {
+        const raw = parseInt(numWords[1].replace(/[.,]/g, ''), 10);
+        if (raw >= 30 && raw <= 5000) {
+            const min = Math.round(raw * 0.93);
+            const max = Math.round(raw * 1.08);
+            return `EXTENSIÓN OBLIGATORIA SOLICITADA POR EL USUARIO: el texto DEBE tener aproximadamente ${raw} palabras (rango estricto: entre ${min} y ${max} palabras). Planifica suficientes secciones, argumentos y ejemplos concretos para alcanzar realmente las ${raw} palabras con contenido útil y natural; NO te quedes corto ni cierres el documento antes de llegar a esa cifra.`;
+        }
+    }
+
+    // 2. Spelled-out Spanish word counts: "mil palabras", "quinientas palabras", "dos mil palabras"
+    for (const [label, num] of Object.entries(SPELLED_WORDS)) {
+        if (new RegExp(`\\b${label}\\s+palabras?\\b`, 'i').test(lower)) {
+            const min = Math.round(num * 0.93);
+            const max = Math.round(num * 1.08);
+            return `EXTENSIÓN OBLIGATORIA SOLICITADA POR EL USUARIO: el texto DEBE tener aproximadamente ${num} palabras (rango estricto: entre ${min} y ${max} palabras). Desarrolla el contenido con suficiente profundidad y detalle para alcanzar realmente las ${num} palabras sin relleno vacío; NO te quedes corto.`;
+        }
+    }
+
+    // 3. Explicit page / folio count: "2 páginas", "3 folios", "4 pages"
+    const pagesMatch = lower.match(/\b(\d{1,2})\s*(?:p[aá]ginas?|folios?|caras?|pages?)\b/);
+    if (pagesMatch) {
+        const pages = Math.min(10, Math.max(1, parseInt(pagesMatch[1], 10)));
+        const target = pages * 450;
+        return `EXTENSIÓN OBLIGATORIA SOLICITADA POR EL USUARIO: el usuario pide ${pages} ${pages === 1 ? 'página' : 'páginas'} (equivalente a unas ${target} palabras). Desarrolla el texto completo para cubrir de verdad esa extensión (entre ${Math.round(target * 0.9)} y ${Math.round(target * 1.1)} palabras).`;
+    }
+
+    // 4. Explicit paragraph count: "3 párrafos", "5 paragraphs"
+    const paraMatch = lower.match(/\b(\d{1,2})\s*(?:p[aá]rrafos?|paragraphs?)\b/);
+    if (paraMatch) {
+        const n = Math.min(20, Math.max(1, parseInt(paraMatch[1], 10)));
+        return `EXTENSIÓN OBLIGATORIA SOLICITADA POR EL USUARIO: escribe exactamente ${n} ${n === 1 ? 'párrafo' : 'párrafos'} bien desarrollados.`;
+    }
+
+    // 5. Video/audio duration: "30 segundos", "30s", "2 minutos"
+    const secMatch = lower.match(/\b(\d{1,3})\s*(?:segundos?|seg\b|s\b|seconds?)/);
+    if (secMatch) {
+        const secs = Math.min(300, Math.max(5, parseInt(secMatch[1], 10)));
+        const target = Math.max(20, Math.round(secs * 2.5));
+        return `EXTENSIÓN OBLIGATORIA POR DURACIÓN: el usuario pide un guion de ${secs} segundos, lo que equivale a unas ${target} palabras habladas a ritmo natural (entre ${Math.round(target * 0.85)} y ${Math.round(target * 1.15)} palabras).`;
+    }
+    const minMatch = lower.match(/\b(\d{1,2})\s*(?:minutos?|min\b|minutes?)/);
+    if (minMatch) {
+        const mins = Math.min(15, Math.max(1, parseInt(minMatch[1], 10)));
+        const target = mins * 145;
+        return `EXTENSIÓN OBLIGATORIA POR DURACIÓN: el usuario pide contenido de ${mins} ${mins === 1 ? 'minuto' : 'minutos'} (~${target} palabras habladas).`;
+    }
+
+    // 6. Qualitative length hints in prompt
+    if (/\b(muy corto|muy breve|corto|breve|conciso|resumido|short|brief)\b/i.test(lower)) {
+        return 'EXTENSIÓN: el usuario pide un texto breve y directo (unas 100-200 palabras), sin relleno.';
+    }
+    if (/\b(largo|extenso|detallado|profundo|exhaustivo|completo|amplio|long|detailed)\b/i.test(lower)) {
+        return 'EXTENSIÓN: el usuario pide un texto extenso y profundo (entre 900 y 1.300 palabras), con desarrollo completo, matices y ejemplos.';
+    }
+
+    // 7. Adaptive length based on document type (so every format feels natural, never one-size-fits-all)
+    const fmt = String(type || '').toLowerCase();
+    if (/correo|email|carta|letter|mensaje/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: redacta con la longitud real de un correo o carta bien escrita (120-260 palabras), directo y claro.';
+    }
+    if (/resumen|summary/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: resumen claro y bien sintetizado (150-300 palabras).';
+    }
+    if (/guion|script/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: guion ágil con ritmo natural y gancho (150-320 palabras, adaptado al tema).';
+    }
+    if (/anuncio|post|redes|copy|social/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: texto breve, directo y con gancho (80-200 palabras).';
+    }
+    if (/tfg|tfm|tesis|informe|report|acad[eé]mic/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: desarrollo riguroso y bien estructurado en apartados (850-1.300 palabras).';
+    }
+
+    return 'EXTENSIÓN ADECUADA AL TEMA Y FORMATO: adapta la longitud de forma natural a lo que pida el tema (ni artificialmente corto ni inflado; normalmente entre 400 y 850 palabras según la complejidad del tema).';
+}
+
 export function buildPrompt({ topic, language, type, style, humanizer, mode, task = 'write', refinement = '', sourceText = '' }) {
     const isTechnical = /t[eé]cnico|technical/i.test(style);
     const humanizerDirective = humanizer
@@ -194,10 +308,11 @@ REGLAS CRÍTICAS DE FORMATO:
 5. Devuelve ÚNICAMENTE el texto final, sin comentarios previos ni despedidas.`;
 
     if (task === 'humanize') {
+        const origWords = countWords(topic);
         const previewNote =
             mode === 'preview'
                 ? 'GENERA UNA VISTA PREVIA BREVE HUMANIZADA (los primeros 2-3 párrafos).'
-                : 'Humaniza el texto completo respetando todos los datos, argumentos e ideas originales.';
+                : `Humaniza el texto completo respetando todos los datos, argumentos e ideas originales y manteniendo una extensión muy similar a la original (aproximadamente ${origWords} palabras, dentro de un ±15 %).`;
 
         return {
             system: 'Eres un editor y redactor humano experto. Reescribes textos robóticos o generados por IA para que suenen 100% naturales, fluidos y con voz humana propia, sin perder la información original.',
@@ -219,11 +334,12 @@ ATENCIÓN: EL RESULTADO DEBE ESTAR OBLIGATORIAMENTE EN EL IDIOMA: ${language.toU
     }
 
     if (task === 'refine' && sourceText) {
+        const srcWords = countWords(sourceText);
         const refineMap = {
-            longer: 'Amplía y profundiza el siguiente texto con más desarrollo, matices y ejemplos concretos, manteniendo el mismo tema, estructura y voz natural.',
-            shorter: 'Condensa y acorta el siguiente texto para hacerlo más directo, claro y ágil, conservando todas las ideas clave.',
-            more_natural: 'Reescribe el siguiente texto para que suene todavía más humano, fluido y cercano, variando la longitud de las frases y eliminando cualquier expresión rígida o repetitiva.',
-            rewrite: 'Reescribe el siguiente texto desde cero con un enfoque y redacción distintos, manteniendo el mismo tema, rigor y objetivo.',
+            longer: `Amplía y profundiza el siguiente texto hasta aproximadamente ${Math.min(4000, Math.round(srcWords * 1.55))} palabras (alrededor de un 50 % más extenso que las ${srcWords} palabras actuales), añadiendo desarrollo, matices y ejemplos concretos con voz natural.`,
+            shorter: `Condensa y acorta el siguiente texto hasta aproximadamente ${Math.max(40, Math.round(srcWords * 0.55))} palabras (casi la mitad de las ${srcWords} palabras actuales), conservando las ideas clave con claridad.`,
+            more_natural: `Reescribe el siguiente texto para que suene todavía más humano, fluido y cercano, variando la longitud de las frases y eliminando cualquier expresión rígida o repetitiva. Mantén una extensión similar (~${srcWords} palabras).`,
+            rewrite: `Reescribe el siguiente texto desde cero con un enfoque y redacción distintos, manteniendo el mismo tema, rigor y una extensión similar (~${srcWords} palabras).`,
         };
         const instruction = refineMap[refinement] || refineMap.more_natural;
         return {
@@ -244,20 +360,17 @@ ATENCIÓN: EL RESULTADO DEBE ESTAR OBLIGATORIAMENTE EN EL IDIOMA: ${language.toU
         };
     }
 
-    const length =
-        mode === 'preview'
-            ? 'GENERA UNA VISTA PREVIA BREVE (2-3 párrafos).'
-            : 'Genera el documento completo, bien estructurado y con la extensión adecuada para su tipo.';
+    const length = buildLengthDirective({ topic, type, mode });
 
     return {
         system: humanizer
-            ? 'Eres una persona real que escribe con claridad, ritmo y voz propia. Nunca suenas como una enciclopedia, un libro de texto ni un modelo de IA.'
-            : 'Eres un redactor profesional experto. Redactas con coherencia y estructura clara.',
+            ? 'Eres una persona real que escribe con claridad, ritmo y voz propia. Nunca suenas como una enciclopedia, un libro de texto ni un modelo de IA. Cumples con rigor la extensión que pide el usuario.'
+            : 'Eres un redactor profesional experto. Redactas con coherencia, estructura clara y cumples con rigor la extensión solicitada.',
         user: `Redacta el siguiente texto según estas indicaciones:
 Idioma: ${language}
 Tipo de texto: ${type}
 Tono/Estilo: ${style}
-Tema: ${topic}
+Tema e instrucciones del usuario: ${topic}
 ${humanizerDirective}
 ${formatRules}
 
@@ -287,9 +400,9 @@ async function openGeminiStream(apiKey, prompt) {
                     body: JSON.stringify({
                         systemInstruction: { parts: [{ text: prompt.system }] },
                         contents: [{ role: 'user', parts: [{ text: prompt.user }] }],
-                        generationConfig: { temperature: 0.75 },
+                        generationConfig: { temperature: 0.75, maxOutputTokens: 8192 },
                     }),
-                    signal: AbortSignal.timeout(20000),
+                    signal: AbortSignal.timeout(35000),
                 }
             );
             if (res.ok && res.body) return res;
@@ -318,7 +431,7 @@ async function openGroqStream(apiKey, prompt) {
         const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-            body: JSON.stringify({ model, messages, temperature: 0.75, stream: true }),
+            body: JSON.stringify({ model, messages, temperature: 0.75, max_tokens: 6144, stream: true }),
         });
         if (res.ok && res.body) return res;
         let detail = '';
