@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import {
     Check,
     ChevronDown,
@@ -144,6 +144,8 @@ function HoloDocumentIcon() {
 }
 
 function TypewriterHeading({ text }) {
+    const ref = useRef(null);
+    const inView = useInView(ref, { amount: 0.2 });
     const [count, setCount] = useState(0);
     const [deleting, setDeleting] = useState(false);
 
@@ -153,7 +155,7 @@ function TypewriterHeading({ text }) {
     }, [text]);
 
     useEffect(() => {
-        if (!text) return undefined;
+        if (!text || !inView) return undefined;
         let delay = deleting ? 32 : 55;
         if (!deleting && count === text.length) {
             delay = 1600;
@@ -176,10 +178,10 @@ function TypewriterHeading({ text }) {
         }, delay);
 
         return () => clearTimeout(id);
-    }, [count, deleting, text]);
+    }, [count, deleting, text, inView]);
 
     return (
-        <p className="relative font-serif text-[26px] leading-snug text-paper/90 sm:text-[30px]" aria-label={text}>
+        <p ref={ref} className="relative font-serif text-[26px] leading-snug text-paper/90 sm:text-[30px]" aria-label={text}>
             <span aria-hidden="true" className="pointer-events-none invisible select-none">
                 {text}
             </span>
@@ -419,8 +421,8 @@ export default function Studio() {
     const ideaPrefixes = ['✨', '✉️', '🎬'];
 
     return (
-        <section id="studio" className="relative overflow-x-clip py-28 sm:py-36">
-            <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[560px] w-[1080px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(84,104,255,0.16),rgba(34,211,238,0.06)_50%,transparent_75%)] blur-3xl" />
+        <section id="studio" className="relative overflow-x-clip py-28 sm:py-36" style={{ contain: 'layout style' }}>
+            <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[560px] w-[1080px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(84,104,255,0.16),rgba(34,211,238,0.06)_45%,transparent_72%)]" />
             <div className="container-x max-w-[1480px]">
                 <SectionHeading kicker={s.kicker} l1={s.title1} l2={s.title2} sub={s.sub} align="center" />
 
@@ -537,7 +539,7 @@ export default function Studio() {
                                         }
                                         rows={studioMode === 'humanize' ? 5 : 4}
                                         maxLength={8000}
-                                        data-lenis-prevent
+                                        data-lenis-prevent={topic.length > 180 ? '' : undefined}
                                         className="w-full resize-none rounded-xl border border-white/[0.09] bg-[#080B16]/90 px-3.5 py-3 text-[14px] leading-relaxed text-paper outline-none transition placeholder:text-paper/35 focus:border-aqua/50 focus:ring-2 focus:ring-aqua/15"
                                         onKeyDown={(e) => (e.metaKey || e.ctrlKey) && e.key === 'Enter' && generate()}
                                     />
@@ -600,7 +602,8 @@ export default function Studio() {
                                     <button
                                         type="button"
                                         onClick={toggleHumanizer}
-                                        className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-left transition ${effectiveHumanizer ? 'studio-orbit studio-orbit-mint bg-human/[0.08] shadow-[0_0_30px_-10px_rgba(52,211,153,0.45)]' : 'border border-white/[0.09] bg-[#080B16]/80'}`}
+                                        style={effectiveHumanizer ? { '--orbit-fill': 'linear-gradient(135deg, rgba(13, 24, 38, 0.96), rgba(10, 32, 36, 0.95))' } : undefined}
+                                        className={`flex w-full items-center justify-between gap-3 rounded-xl p-3 text-left transition ${effectiveHumanizer ? 'studio-orbit studio-orbit-mint shadow-[0_0_26px_-10px_rgba(52,211,153,0.45)]' : 'border border-white/[0.09] bg-[#080B16]/80'}`}
                                     >
                                         <span className="flex items-center gap-3">
                                             <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${effectiveHumanizer ? 'border-aqua/40 bg-gradient-to-br from-violet/30 to-aqua/25 text-aqua' : 'border-white/10 bg-white/5 text-paper/45'}`}>
@@ -627,7 +630,13 @@ export default function Studio() {
                                 <button
                                     type="button"
                                     onClick={generate}
-                                    className={`studio-orbit group relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-[15px] font-semibold transition active:scale-[0.98] ${status === 'generating' ? 'bg-white/10 text-paper' : 'bg-gradient-to-r from-[#8B5CF6] via-[#5468FF] to-[#2DD4BF] text-white shadow-[0_14px_45px_-10px_rgba(84,104,255,0.85)] hover:brightness-110'}`}
+                                    style={{
+                                        '--orbit-fill':
+                                            status === 'generating'
+                                                ? 'rgba(20, 26, 46, 0.96)'
+                                                : 'linear-gradient(90deg, #8B5CF6, #5468FF, #2DD4BF)',
+                                    }}
+                                    className={`studio-orbit group relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-xl text-[15px] font-semibold transition active:scale-[0.98] ${status === 'generating' ? 'text-paper' : 'text-white shadow-[0_14px_45px_-10px_rgba(84,104,255,0.75)] hover:brightness-110'}`}
                                 >
                                     {status === 'generating' ? (
                                         <>
@@ -643,7 +652,12 @@ export default function Studio() {
 
                                 {/* Quota / Unlimited Box with looping orbiting border light */}
                                 <div
-                                    className={`studio-orbit rounded-xl p-3.5 ${isUnlimited ? 'studio-orbit-gold bg-gradient-to-r from-amber-500/15 via-yellow-400/10 to-amber-600/15 shadow-[0_0_32px_-12px_rgba(251,191,36,0.45)]' : 'studio-orbit-mint bg-[#0D1224]/95'}`}
+                                    style={{
+                                        '--orbit-fill': isUnlimited
+                                            ? 'linear-gradient(90deg, rgba(44, 33, 14, 0.96), rgba(38, 30, 15, 0.96), rgba(46, 32, 13, 0.96))'
+                                            : '#0D1224',
+                                    }}
+                                    className={`studio-orbit rounded-xl p-3.5 ${isUnlimited ? 'studio-orbit-gold shadow-[0_0_28px_-12px_rgba(251,191,36,0.45)]' : 'studio-orbit-mint'}`}
                                 >
                                     {isUnlimited ? (
                                         <p className="flex items-center gap-2 text-[13.5px] font-medium text-amber-200">
@@ -722,7 +736,7 @@ export default function Studio() {
                                 {/* Document Canvas / History View */}
                                 <div
                                     ref={canvasRef}
-                                    data-lenis-prevent
+                                    data-lenis-prevent={(viewMode === 'history' ? history.length > 3 : hasText && text.length > 500) ? '' : undefined}
                                     className="dot-grid relative flex-1 overflow-y-auto px-6 py-8 sm:px-10 sm:py-10"
                                     style={{ maxHeight: 620 }}
                                 >
