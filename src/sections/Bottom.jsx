@@ -9,7 +9,7 @@ import { Button, EASE, Logo, Magnetic, Marquee, Reveal, SectionHeading, SplitWor
 
 /* ---------------- Pricing ---------------- */
 export function Pricing() {
-    const { t, L, openModal, scrollTo } = useApp();
+    const { t, L, openModal, scrollTo, user, planTier, activePlan } = useApp();
     const p = t.pricing;
     const [cycle, setCycle] = useState('monthly');
     const yearly = cycle === 'annual';
@@ -138,7 +138,12 @@ export function Pricing() {
                                         className="mt-10 w-full"
                                         onClick={() => openModal('checkout', { ...plan, cycle })}
                                     >
-                                        {p.choose}
+                                        {user &&
+                                        ((plan.id === 'basic' && planTier === 'basic') ||
+                                            (plan.id === 'premium' && planTier === 'unlimited' && !/empresa|enterprise/i.test(activePlan || '')) ||
+                                            (plan.id === 'enterprise' && /empresa|enterprise/i.test(activePlan || '')))
+                                            ? 'Tu plan actual ✓'
+                                            : p.choose}
                                     </Button>
                                 </SpotlightCard>
                             </Reveal>

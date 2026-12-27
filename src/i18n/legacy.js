@@ -1,4 +1,4 @@
-﻿// Legacy copy (legal, FAQ, options, etc.) preserved from v3
+// Legacy copy (legal, FAQ, options, etc.) preserved from v3
 export const legacy = {
     es: {
         nav: { features: 'Características', generator: 'Generador', pricing: 'Precios', testimonials: 'Testimonios', faq: 'FAQ', contact: 'Contacto', start: 'Empezar Gratis' },
@@ -45,8 +45,8 @@ export const legacy = {
             premium_title: 'Premium', premium_desc: 'Para creadores que necesitan potencia ilimitada.', popular: 'El más popular',
             enterprise_title: 'Empresa', enterprise_desc: 'Soluciones a medida para equipos corporativos.', enterprise_manual: 'Activación manual en menos de 2h laborables.',
             month_unit: 'mes', year_unit: 'año', start_btn: 'Empezar Ahora',
-            basic_features: ['50 generaciones al mes', '20 humanizaciones al mes', '5 idiomas disponibles', '6 tonos disponibles', 'Exportación en PDF y TXT', 'Soporte por correo'],
-            premium_features: ['Generaciones ilimitadas', 'Todos los idiomas (11)', 'Todos los tonos (10)', 'Exportación en PDF y TXT', 'Soporte prioritario'],
+            basic_features: ['50 generaciones al mes', '20 humanizaciones al mes', '5 idiomas disponibles', '6 tonos disponibles', 'Exportación en Word (DOCX), PDF y TXT', 'Soporte por correo'],
+            premium_features: ['Generaciones ilimitadas', 'Todos los idiomas (11)', 'Todos los tonos (10)', 'Exportación en Word (DOCX), PDF y TXT', 'Soporte prioritario'],
             enterprise_features: ['Humanizaciones ilimitadas', 'Cuentas múltiples (5)', 'Acceso vía API', 'Consultoría de prompts', 'Soporte dedicado']
         },
         testimonials: { title: 'Lo que dicen nuestros usuarios', subtitle: 'Más de 2.000 profesionales ya confían en RedactaIA para sus proyectos más importantes.' },

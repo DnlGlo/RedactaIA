@@ -121,13 +121,17 @@ export function AppProvider({ children }) {
         try {
             const { data, error } = await supabase
                 .from('subscriptions')
-                .select('plan,status')
+                .select('plan,status,created_at')
                 .eq('user_email', email)
                 .eq('status', 'active')
-                .limit(1);
+                .order('created_at', { ascending: false });
             if (!error && Array.isArray(data) && data.length > 0) {
-                setActivePlan(data[0].plan || 'Premium');
-                return data[0].plan || 'Premium';
+                const rank = (p = '') =>
+                    /premium|empresa|enterprise/i.test(p) ? 2 : /b[aá]sic/i.test(p) ? 1 : 0;
+                const best = data.reduce((acc, row) => (rank(row.plan) > rank(acc.plan) ? row : acc), data[0]);
+                const resolved = best.plan || 'Premium';
+                setActivePlan(resolved);
+                return resolved;
             }
         } catch {
             /* ignore */

@@ -158,61 +158,182 @@ function LegalModal({ which }) {
 }
 
 function CheckoutModal({ plan }) {
-    const { t, user, closeModal, toast, refreshSubscription } = useApp();
+    const { t, user, login, closeModal, toast, refreshSubscription, planTier, activePlan } = useApp();
     const p = t.pricing;
     const yearly = plan.cycle === 'annual';
     const amount = plan.price.toFixed(2);
+    const [activating, setActivating] = useState(false);
+    const [payError, setPayError] = useState('');
+
+    const targetRank = plan.id === 'basic' ? 1 : 2;
+    const currentRank = planTier === 'unlimited' ? 2 : planTier === 'basic' ? 1 : 0;
+    const alreadyCovered = Boolean(user && currentRank >= targetRank && plan.id !== 'enterprise');
+
     useEffect(() => {
         trackEvent('inicio_pago', { plan: plan.id, cycle: plan.cycle, price: plan.price });
     }, [plan.id, plan.cycle, plan.price]);
+
+    const activatePlanInDb = async (buyerEmail, orderId) => {
+        // Mark previous active plans for this email as upgraded so only the latest tier stays active
+        await supabase
+            .from('subscriptions')
+            .update({ status: 'upgraded' })
+            .eq('user_email', buyerEmail)
+            .eq('status', 'active');
+
+        const payload = {
+            user_email: buyerEmail,
+            plan: `${plan.name}${yearly ? ' (Anual)' : ''}`,
+            status: 'active',
+            paypal_order_id: orderId,
+        };
+
+        let { error } = await supabase.from('subscriptions').insert(payload);
+        if (error) {
+            // One automatic retry on transient network error
+            const retry = await supabase.from('subscriptions').insert(payload);
+            error = retry.error;
+        }
+        return error;
+    };
+
     return (
         <Shell onClose={closeModal}>
             <div className="p-8 sm:p-10">
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-paper/40">{p.checkoutTitle}</p>
                 <h3 className="mt-3 text-3xl font-medium tracking-tightest">RedactaIA {plan.name}</h3>
                 <p className="mt-2 text-[14px] text-paper/55">{p.checkoutSub}</p>
-                <div className="my-7 flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
+                <div className="my-6 flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
                     <span className="text-[14px] text-paper/60">
                         {p.total} · {yearly ? p.perYear.replace('/', '') : p.perMonth.replace('/', '')}
                     </span>
                     <span className="text-3xl font-medium tracking-tightest">{amount.replace('.', ',')}€</span>
                 </div>
-                <PayPalScriptProvider options={{ clientId: PAYPAL_CLIENT_ID, currency: 'EUR', intent: 'capture' }}>
-                    <div className="rounded-2xl bg-paper p-4">
-                        <PayPalButtons
-                            style={{ layout: 'vertical', shape: 'pill', color: 'black' }}
-                            createOrder={(data, actions) =>
-                                actions.order.create({
-                                    purchase_units: [{ amount: { value: amount, currency_code: 'EUR' }, description: `RedactaIA ${plan.name} (${yearly ? 'Anual' : 'Mensual'})` }],
-                                })
-                            }
-                            onApprove={(data, actions) =>
-                                actions.order.capture().then(async (details) => {
-                                    const buyerEmail = (user?.email || details.payer?.email_address || '').toLowerCase().trim();
-                                    await supabase.from('subscriptions').insert({
-                                        user_email: buyerEmail,
-                                        plan: plan.name,
-                                        status: 'active',
-                                        paypal_order_id: details.id,
-                                    });
-                                    fetch('/api/contact', {
-                                        method: 'POST',
-                                        headers: { 'Content-Type': 'application/json' },
-                                        body: JSON.stringify({
-                                            name: `Nueva venta: ${plan.name}`,
-                                            email: buyerEmail || 'hola.redactaia@gmail.com',
-                                            message: `Plan: ${plan.name} (${yearly ? 'Anual' : 'Mensual'})\nImporte: ${amount} EUR\nUsuario: ${buyerEmail}\nOrder ID: ${details.id}`,
-                                        }),
-                                    }).catch(() => {});
-                                    await refreshSubscription();
-                                    trackEvent('compra', { plan: plan.id, cycle: plan.cycle, price: plan.price, order_id: details.id });
-                                    toast(plan.id === 'enterprise' ? p.enterpriseThanks : p.thanks);
-                                    closeModal();
-                                })
-                            }
-                        />
+
+                {!user ? (
+                    <div className="rounded-2xl border border-brand-400/25 bg-brand-500/10 p-5 text-center">
+                        <p className="text-[14px] font-medium text-paper">
+                            Paso 1 · Inicia sesión con Google para activar el plan en tu cuenta al instante
+                        </p>
+                        <p className="mt-1.5 text-[12.5px] text-paper/60">
+                            Así nos aseguramos de que tu suscripción quede vinculada a tu correo nada más pagar.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => login()}
+                            className="mt-4 flex h-12 w-full items-center justify-center gap-3 rounded-xl bg-paper text-[14px] font-semibold text-ink-950 transition hover:bg-white active:scale-[0.98]"
+                        >
+                            <GoogleIcon /> Continuar con Google
+                        </button>
                     </div>
-                </PayPalScriptProvider>
+                ) : alreadyCovered ? (
+                    <div className="rounded-2xl border border-human/30 bg-human/10 p-5 text-center">
+                        <p className="flex items-center justify-center gap-2 text-[14.5px] font-medium text-human">
+                            <CheckCircle2 size={17} /> Ya tienes el plan {activePlan || 'Premium'} activo
+                        </p>
+                        <p className="mt-1.5 text-[13px] text-paper/65">
+                            Tu cuenta <span className="text-paper">{user.email}</span> ya disfruta de estas ventajas. No necesitas volver a pagar.
+                        </p>
+                        <Button variant="ghost" size="md" className="mt-4 w-full" onClick={closeModal}>
+                            Volver al Estudio
+                        </Button>
+                    </div>
+                ) : (
+                    <>
+                        <div className="mb-4 flex items-center justify-between gap-2 rounded-xl border border-human/25 bg-human/[0.07] px-3.5 py-2.5 text-[12.5px]">
+                            <span className="text-paper/70">Se activará en:</span>
+                            <span className="truncate font-mono text-[12px] font-medium text-human">{user.email}</span>
+                        </div>
+
+                        {payError && (
+                            <div className="mb-4 flex items-start gap-2 rounded-xl border border-robot/35 bg-robot/10 p-3.5 text-[12.5px] text-robot">
+                                <AlertCircle size={15} className="mt-0.5 shrink-0" />
+                                <span>{payError}</span>
+                            </div>
+                        )}
+
+                        {activating ? (
+                            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center">
+                                <RefreshCw size={22} className="mx-auto animate-spin text-aqua" />
+                                <p className="mt-3 text-[14px] font-medium text-paper">Activando tu plan {plan.name}…</p>
+                                <p className="mt-1 text-[12px] text-paper/50">No cierres esta ventana, solo tarda un segundo.</p>
+                            </div>
+                        ) : PAYPAL_CLIENT_ID === 'test' ? (
+                            <div className="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-center text-[13px] text-amber-200">
+                                Pasarela de pago en modo prueba. Configura <code>VITE_PAYPAL_CLIENT_ID</code> en producción.
+                            </div>
+                        ) : (
+                            <PayPalScriptProvider
+                                options={{
+                                    clientId: PAYPAL_CLIENT_ID,
+                                    currency: 'EUR',
+                                    intent: 'capture',
+                                    enableFunding: 'card',
+                                    locale: 'es_ES',
+                                }}
+                            >
+                                <div className="rounded-2xl bg-paper p-4">
+                                    <PayPalButtons
+                                        style={{ layout: 'vertical', shape: 'pill', color: 'black' }}
+                                        createOrder={(data, actions) => {
+                                            setPayError('');
+                                            return actions.order.create({
+                                                purchase_units: [
+                                                    {
+                                                        amount: { value: amount, currency_code: 'EUR' },
+                                                        description: `RedactaIA ${plan.name} (${yearly ? 'Anual' : 'Mensual'})`,
+                                                    },
+                                                ],
+                                            });
+                                        }}
+                                        onApprove={async (data, actions) => {
+                                            setActivating(true);
+                                            setPayError('');
+                                            try {
+                                                const details = await actions.order.capture();
+                                                const buyerEmail = user.email.toLowerCase().trim();
+                                                const dbErr = await activatePlanInDb(buyerEmail, details.id);
+
+                                                fetch('/api/contact', {
+                                                    method: 'POST',
+                                                    headers: { 'Content-Type': 'application/json' },
+                                                    body: JSON.stringify({
+                                                        name: `Nueva venta: ${plan.name}`,
+                                                        email: buyerEmail,
+                                                        message: `Plan: ${plan.name} (${yearly ? 'Anual' : 'Mensual'})\nImporte: ${amount} EUR\nUsuario: ${buyerEmail}\nOrder ID: ${details.id}\nDB status: ${dbErr ? 'ERROR: ' + dbErr.message : 'OK'}`,
+                                                    }),
+                                                }).catch(() => {});
+
+                                                if (dbErr) {
+                                                    setPayError(
+                                                        `Pago recibido (ID ${details.id}), pero hubo un retraso al activar tu cuenta. Escríbenos a hola.redactaia@gmail.com con ese ID y lo activamos al momento.`
+                                                    );
+                                                    setActivating(false);
+                                                    return;
+                                                }
+
+                                                await refreshSubscription();
+                                                trackEvent('compra', { plan: plan.id, cycle: plan.cycle, price: plan.price, order_id: details.id });
+                                                toast(plan.id === 'enterprise' ? p.enterpriseThanks : p.thanks);
+                                                closeModal();
+                                            } catch (err) {
+                                                setPayError('No se pudo completar el cobro con PayPal. No se ha realizado ningún cargo; inténtalo de nuevo.');
+                                                setActivating(false);
+                                            }
+                                        }}
+                                        onCancel={() => {
+                                            toast('Pago cancelado. Puedes intentarlo de nuevo cuando quieras.', 'info');
+                                        }}
+                                        onError={() => {
+                                            setPayError('Hubo un problema al conectar con PayPal o con la tarjeta. Revisa los datos e inténtalo de nuevo.');
+                                        }}
+                                    />
+                                </div>
+                            </PayPalScriptProvider>
+                        )}
+                    </>
+                )}
+
                 <p className="mt-4 flex items-center justify-center gap-2 text-[12px] text-paper/40">
                     <Zap size={12} /> {p.activation}
                 </p>

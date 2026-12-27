@@ -36,6 +36,23 @@ export function resolvePlanTier(email, activePlan) {
     return 'free';
 }
 
+const TIER_RANK = { free: 0, basic: 1, unlimited: 2 };
+
+export function resolveHighestActivePlan(email, activeRows = []) {
+    const normalized = (email || '').toLowerCase().trim();
+    if (PREMIUM_USERS.includes(normalized)) return { tier: 'unlimited', plan: 'Premium' };
+    let bestTier = 'free';
+    let bestPlan = null;
+    for (const row of activeRows) {
+        const t = resolvePlanTier(normalized, row?.plan);
+        if (TIER_RANK[t] > TIER_RANK[bestTier]) {
+            bestTier = t;
+            bestPlan = row?.plan || null;
+        }
+    }
+    return { tier: bestTier, plan: bestPlan };
+}
+
 function getMonthStartIso() {
     const d = new Date();
     d.setUTCDate(1);
@@ -62,21 +79,19 @@ async function checkAndEnforceQuota({ email, humanizer }) {
     };
 
     try {
-        let activePlan = null;
+        let activeRows = [];
         if (!PREMIUM_USERS.includes(email)) {
             const subRes = await fetch(
-                `${sb.url}/rest/v1/subscriptions?user_email=eq.${encodeURIComponent(email)}&status=eq.active&select=plan&limit=1`,
+                `${sb.url}/rest/v1/subscriptions?user_email=eq.${encodeURIComponent(email)}&status=eq.active&select=plan,created_at&order=created_at.desc`,
                 { headers, signal: AbortSignal.timeout(5000) }
             );
             if (subRes.ok) {
                 const subRows = await subRes.json();
-                if (Array.isArray(subRows) && subRows.length > 0) {
-                    activePlan = subRows[0].plan || 'Premium';
-                }
+                if (Array.isArray(subRows)) activeRows = subRows;
             }
         }
 
-        const tier = resolvePlanTier(email, activePlan);
+        const { tier } = resolveHighestActivePlan(email, activeRows);
         const limits = PLAN_QUOTAS[tier];
 
         const genRes = await fetch(
