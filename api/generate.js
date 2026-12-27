@@ -268,27 +268,108 @@ function buildLengthDirective({ topic, type, mode }) {
 
     // 7. Adaptive length based on document type (so every format feels natural, never one-size-fits-all)
     const fmt = String(type || '').toLowerCase();
+    if (/poema|poem/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: escribe entre 3 y 6 estrofas con ritmo cuidado (salvo que el tema indique otra extensión).';
+    }
+    if (/di[aá]logo|dialogue/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: desarrolla una conversación viva de unas 12 a 20 intervenciones bien diferenciadas.';
+    }
     if (/correo|email|carta|letter|mensaje/.test(fmt)) {
         return 'EXTENSIÓN ADECUADA AL FORMATO: redacta con la longitud real de un correo o carta bien escrita (120-260 palabras), directo y claro.';
     }
     if (/resumen|summary/.test(fmt)) {
-        return 'EXTENSIÓN ADECUADA AL FORMATO: resumen claro y bien sintetizado (150-300 palabras).';
+        return 'EXTENSIÓN ADECUADA AL FORMATO: resumen ejecutivo claro y bien sintetizado (180-320 palabras).';
     }
     if (/guion|script/.test(fmt)) {
         return 'EXTENSIÓN ADECUADA AL FORMATO: guion ágil con ritmo natural y gancho (150-320 palabras, adaptado al tema).';
     }
     if (/anuncio|post|redes|copy|social/.test(fmt)) {
-        return 'EXTENSIÓN ADECUADA AL FORMATO: texto breve, directo y con gancho (80-200 palabras).';
+        return 'EXTENSIÓN ADECUADA AL FORMATO: texto breve, directo y con gancho para redes sociales (80-200 palabras).';
+    }
+    if (/bolet[ií]n|newsletter/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: boletín ágil y fácil de leer (250-450 palabras).';
+    }
+    if (/blog|art[ií]culo|article/.test(fmt)) {
+        return 'EXTENSIÓN ADECUADA AL FORMATO: artículo completo y ameno con apartados claros (550-900 palabras).';
     }
     if (/tfg|tfm|tesis|informe|report|acad[eé]mic/.test(fmt)) {
-        return 'EXTENSIÓN ADECUADA AL FORMATO: desarrollo riguroso y bien estructurado en apartados (850-1.300 palabras).';
+        return 'EXTENSIÓN ADECUADA AL FORMATO: desarrollo riguroso y bien estructurado en apartados (800-1.250 palabras).';
     }
 
     return 'EXTENSIÓN ADECUADA AL TEMA Y FORMATO: adapta la longitud de forma natural a lo que pida el tema (ni artificialmente corto ni inflado; normalmente entre 400 y 850 palabras según la complejidad del tema).';
 }
 
+function buildFormatDirective(type) {
+    const fmt = String(type || '').toLowerCase();
+    if (/informe|report/.test(fmt)) {
+        return 'ESTRUCTURA DE INFORME: organiza el documento con título en MAYÚSCULAS, contexto breve, análisis dividido en apartados claros en MAYÚSCULAS, hallazgos concretos y recomendaciones prácticas al final.';
+    }
+    if (/guion|script/.test(fmt)) {
+        return 'ESTRUCTURA DE GUION: abre con un gancho fuerte en la primera línea, escribe para ser leído en voz alta con frases cortas y ritmo real, incluye indicaciones breves de acción o tono entre paréntesis solo donde aporten valor y remata con un cierre memorable.';
+    }
+    if (/correo|email/.test(fmt)) {
+        return 'ESTRUCTURA DE CORREO ELECTRÓNICO: empieza con una línea "Asunto: ..." clara y atractiva, saludo natural acorde al tono, cuerpo directo en párrafos cortos, petición o siguiente paso concreto y despedida con firma ("[Tu nombre]").';
+    }
+    if (/redes|social/.test(fmt)) {
+        return 'ESTRUCTURA DE REDES SOCIALES: primera línea tipo gancho que frene el scroll, párrafos muy breves de 1-2 líneas, tono vivo y cercano, pregunta o llamada a la interacción al final y de 3 a 5 hashtags relevantes en la última línea.';
+    }
+    if (/blog|art[ií]culo|article/.test(fmt)) {
+        return 'ESTRUCTURA DE ARTÍCULO DE BLOG: titular atractivo en MAYÚSCULAS, introducción que enganche sin rodeos, subtítulos claros en MAYÚSCULAS para facilitar la lectura rápida, ejemplos concretos y un cierre con conclusión útil.';
+    }
+    if (/bolet[ií]n|newsletter/.test(fmt)) {
+        return 'ESTRUCTURA DE BOLETÍN (NEWSLETTER): empieza con "Asunto: ...", saludo directo al suscriptor, contenido dividido en 2 o 3 bloques ágiles con títulos breves en MAYÚSCULAS, una llamada a la acción clara y despedida cercana.';
+    }
+    if (/resumen|summary/.test(fmt)) {
+        return 'ESTRUCTURA DE RESUMEN EJECUTIVO: síntesis directa en el primer párrafo con la idea central, luego puntos clave o hallazgos ordenados con guiones simples (-), impacto principal y recomendación o decisión sugerida. Cero paja.';
+    }
+    if (/carta|letter/.test(fmt)) {
+        return 'ESTRUCTURA DE CARTA FORMAL: incluye lugar y fecha (o marcador breve), saludo formal de cortesía, exposición ordenada del motivo y argumentos en párrafos bien hilados, cierre agradeciendo la atención y despedida formal con firma.';
+    }
+    if (/poema|poem/.test(fmt)) {
+        return 'ESTRUCTURA DE POEMA: escribe EXCLUSIVAMENTE en versos agrupados en estrofas (nunca en prosa). Cuida la musicalidad, el ritmo, las imágenes poéticas y la emoción acorde al tono elegido.';
+    }
+    if (/di[aá]logo|dialogue/.test(fmt)) {
+        return 'ESTRUCTURA DE DIÁLOGO: escribe una conversación real entre personajes diferenciados, cada intervención en su propia línea encabezada por el nombre seguido de dos puntos (ej. "Marta: ...") o raya de diálogo. Réplicas naturales, ritmo ágil y subtexto real, sin bloques largos de narración.';
+    }
+    return 'ESTRUCTURA DE REDACCIÓN / ENSAYO: introducción directa que plantee el enfoque sin clichés, desarrollo en párrafos bien conectados con argumentos y ejemplos concretos, y un cierre sólido con criterio propio.';
+}
+
+function buildToneDirective(style) {
+    const st = String(style || '').toLowerCase();
+    if (/informal|casual/.test(st)) {
+        return 'TONO INFORMAL: tutea al lector, usa lenguaje cotidiano, fluido y cercano, como una conversación natural con alguien de confianza, sin perder claridad.';
+    }
+    if (/humor|gracioso|c[oó]mico/.test(st)) {
+        return 'TONO HUMORÍSTICO: aplica ingenio real, ironía fina, comparaciones ocurrentes y remates inesperados que saquen una sonrisa de verdad, sin chistes forzados ni relleno.';
+    }
+    if (/profesional|professional/.test(st)) {
+        return 'TONO PROFESIONAL: claro, seguro, resolutivo y orientado a resultados; vocabulario laboral limpio y preciso, sin burocracia innecesaria ni muletillas vacías.';
+    }
+    if (/optimista|optimistic/.test(st)) {
+        return 'TONO OPTIMISTA: enfoque constructivo y luminoso, energía positiva genuina orientada a oportunidades, avances y soluciones reales, sin sonar ingenuo ni empalagoso.';
+    }
+    if (/persuasivo|persuasive/.test(st)) {
+        return 'TONO PERSUASIVO: habla directamente a las necesidades del lector, destaca beneficios concretos, usa argumentos sólidos y ejemplos convincentes, y cierra moviendo a la acción.';
+    }
+    if (/t[eé]cnico|technical/.test(st)) {
+        return 'TONO TÉCNICO: máximo rigor conceptual y terminología precisa del ámbito tratado, explicando causas, procesos o datos con exactitud y sin adornos superfluos.';
+    }
+    if (/narrativo|narrative/.test(st)) {
+        return 'TONO NARRATIVO: cuenta el contenido como un relato con hilo conductor, ritmo envolvente, escenas concretas y progresión que enganche de principio a fin.';
+    }
+    if (/descriptivo|descriptive/.test(st)) {
+        return 'TONO DESCRIPTIVO: riqueza sensorial y precisión en los detalles (imágenes, texturas, ambientes, matices) para que el lector visualice claramente lo que se cuenta.';
+    }
+    if (/inspiracional|inspirational/.test(st)) {
+        return 'TONO INSPIRACIONAL: voz auténtica, emotiva y motivadora, con frases memorables y ritmo ascendente que conecten con la experiencia real sin caer en tópicos vacíos.';
+    }
+    return 'TONO FORMAL: registro cuidado y respetuoso, vocabulario preciso y redacción impecable, elegante y clara, sin coloquialismos pero nunca acartonada.';
+}
+
 export function buildPrompt({ topic, language, type, style, humanizer, mode, task = 'write', refinement = '', sourceText = '' }) {
     const isTechnical = /t[eé]cnico|technical/i.test(style);
+    const formatDirective = buildFormatDirective(type);
+    const toneDirective = buildToneDirective(style);
     const humanizerDirective = humanizer
         ? `
 MODO HUMANIZADOR ACTIVO (ESCRIBE COMO UNA PERSONA REAL, 0% IA):
@@ -320,6 +401,8 @@ REGLAS CRÍTICAS DE FORMATO:
 Idioma de salida: ${language}
 Formato deseado: ${type}
 Tono/Estilo: ${style}
+${formatDirective}
+${toneDirective}
 ${humanizerDirective}
 ${formatRules}
 ${previewNote}
@@ -348,6 +431,8 @@ ATENCIÓN: EL RESULTADO DEBE ESTAR OBLIGATORIAMENTE EN EL IDIOMA: ${language.toU
 Idioma: ${language}
 Tipo de texto: ${type}
 Tono/Estilo: ${style}
+${formatDirective}
+${toneDirective}
 ${humanizerDirective}
 ${formatRules}
 
@@ -371,6 +456,8 @@ Idioma: ${language}
 Tipo de texto: ${type}
 Tono/Estilo: ${style}
 Tema e instrucciones del usuario: ${topic}
+${formatDirective}
+${toneDirective}
 ${humanizerDirective}
 ${formatRules}
 
